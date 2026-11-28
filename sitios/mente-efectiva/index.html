@@ -170,6 +170,7 @@ p { margin: 0; }
 .sol { transform-box: fill-box; transform-origin: center; animation: amanecer 2.6s var(--ease-salida) .3s both, respirar 7s ease-in-out 3s infinite; }
 @keyframes amanecer { from { transform: translateY(70%) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes respirar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+/* (olas antiguas) */
 .ola { animation: deriva var(--dur, 26s) ease-in-out infinite alternate; }
 @keyframes deriva { from { transform: translateX(0); } to { transform: translateX(var(--dx, -60px)); } }
 
@@ -200,6 +201,17 @@ p { margin: 0; }
   .respira .aro-caja { --tam: min(300px, 82vw); --foto: 54px; }
 }
 @media (prefers-reduced-motion: reduce) { .respira .palabra-guia span + span { display: none; } }
+
+/* Mar en movimiento: cada capa avanza en un bucle continuo y sube y baja como un oleaje */
+.mar-izq, .mar-der { animation: var(--dur) linear infinite; will-change: transform; }
+.mar-izq { animation-name: mar-izq; }
+.mar-der { animation-name: mar-der; }
+@keyframes mar-izq { from { transform: translateX(0); } to { transform: translateX(calc(var(--p) * -1px)); } }
+@keyframes mar-der { from { transform: translateX(calc(var(--p) * -1px)); } to { transform: translateX(0); } }
+.vaiven { animation: vaiven var(--bdur) ease-in-out infinite alternate; }
+@keyframes vaiven { from { transform: translateY(calc(var(--bob) * -1px)); } to { transform: translateY(calc(var(--bob) * 1px)); } }
+.destellos ellipse { opacity: 0; animation: destello 3.2s ease-in-out infinite; animation-delay: var(--dd); }
+@keyframes destello { 0%, 100% { opacity: 0; } 40%, 60% { opacity: .85; } }
 
 /* ---------- Encuentra (cuestionario) ---------- */
 .encuentra { background: var(--bruma); }
@@ -276,6 +288,7 @@ p { margin: 0; }
 .grupo + .grupo { margin-top: 26px; }
 .grupo-titulo { font-size: 1rem; font-weight: 500; color: var(--petroleo); }
 .pildoras { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+.pildora[hidden] { display: none; }
 .pildora label { display: flex; flex-direction: column; justify-content: center; min-height: 58px; padding: 8px 14px; border-radius: 14px; background: var(--cielo); cursor: pointer; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow var(--t-rapido), background-color var(--t-rapido); }
 .pildora label:hover { box-shadow: inset 0 0 0 1.5px var(--marea-clara); }
 .pildora strong { font-weight: 500; color: var(--petroleo); font-size: .97rem; }
@@ -392,7 +405,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 .sedes { background: var(--bruma); }
 .mapa-sedes { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr); gap: 20px; align-items: stretch; }
 .mapa-marco { position: relative; border-radius: var(--radio-l); overflow: hidden; background: #CFE3E1; box-shadow: 0 30px 60px -36px rgba(15,69,83,.5), 0 0 0 1px rgba(15,69,83,.08); min-height: 0; }
-.mapa-lienzo { position: relative; aspect-ratio: 600 / 520; transform-origin: 0 0; transition: transform 900ms var(--ease-salida); }
+.mapa-lienzo { position: relative; aspect-ratio: 600 / 620; transform-origin: 0 0; transition: transform 900ms var(--ease-salida); }
 .mapa-lienzo > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mapa-lienzo .distrito { transition: fill var(--t-medio); }
 .mapa-lienzo .distrito.activo { fill: #FFFFFF; }
@@ -437,6 +450,12 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 .ficha .detalles svg { width: 20px; height: 20px; color: var(--marea); margin-top: 3px; }
 .ficha .acciones-ficha { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
 .ficha .acciones-ficha .boton { min-height: 46px; font-size: .95rem; }
+.quienes { padding-top: 14px; border-top: 1px dashed var(--linea); }
+.quienes p { font-size: .9rem; color: var(--texto-suave); }
+.quienes ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.quienes li { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--petroleo); animation: pop 420ms var(--ease-salida) both; }
+.quienes li:nth-child(2) { animation-delay: 60ms; } .quienes li:nth-child(3) { animation-delay: 120ms; } .quienes li:nth-child(4) { animation-delay: 180ms; } .quienes li:nth-child(5) { animation-delay: 240ms; } .quienes li:nth-child(6) { animation-delay: 300ms; }
+.quienes img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blanco); box-shadow: 0 4px 10px -4px rgba(15,69,83,.5); }
 .aviso-horario { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--texto-suave); font-size: .97rem; }
 .aviso-horario strong { color: var(--petroleo); font-weight: 500; }
 @media (max-width: 960px) { .mapa-sedes { grid-template-columns: 1fr; } }
@@ -563,14 +582,14 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   <div class="envoltura">
     <div class="hero-texto">
     <h1 id="titulo-hero" data-palabras>Hablar con alguien también es cuidarte.</h1>
-    <p class="bajada entra" style="--i:7">Psicólogos colegiados que te escuchan sin juzgarte. Atendemos a niños, adolescentes, adultos y parejas, en tres sedes de Lima o desde donde estés.</p>
+    <p class="bajada entra" style="--i:7">Psicólogos colegiados que te escuchan sin juzgarte. Atendemos a niños, adolescentes, adultos y parejas, en cuatro sedes de Lima o desde donde estés.</p>
     <div class="acciones entra" style="--i:9">
       <a class="boton boton-principal boton-grande" href="#encuentra">Encuentra a tu psicólogo/a</a>
       <a class="enlace-wa" data-wa href="https://wa.me/51901309473"><svg aria-hidden="true"><use href="#i-wa"/></svg>o escríbenos por WhatsApp</a>
     </div>
     <ul class="hechos entra" style="--i:11">
       <li><svg aria-hidden="true"><use href="#i-insignia"/></svg>Psicólogos colegiados (C.Ps.P.)</li>
-      <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Barranco, San Borja y Miraflores</li>
+      <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Barranco, Jesús María, Miraflores y San Borja</li>
       <li><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Atención virtual</li>
       <li><svg aria-hidden="true"><use href="#i-reloj"/></svg>De 9 a. m. a 9 p. m.</li>
     </ul>
@@ -594,10 +613,15 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         </radialGradient>
       </defs>
       <circle class="sol" cx="1060" cy="170" r="125" fill="url(#g-sol)"/>
-      <path class="ola" style="--dur:34s;--dx:-70px" d="M-100 200 C 120 150 300 160 480 185 S 860 220 1060 180 S 1350 140 1600 160 V340 H-100Z" fill="#CFE3E1"/>
-      <path class="ola" style="--dur:26s;--dx:60px" d="M-100 240 C 100 210 300 215 500 238 S 920 275 1150 240 S 1380 215 1600 225 V340 H-100Z" fill="#8EC3C9" opacity=".75"/>
-      <path class="ola" style="--dur:21s;--dx:-50px" d="M-100 278 C 160 256 400 266 660 284 S 1100 306 1600 270 V340 H-100Z" fill="#2A7484"/>
-      <path class="ola" style="--dur:17s;--dx:40px" d="M-100 310 C 200 298 480 304 740 316 S 1180 328 1600 308 V340 H-100Z" fill="#0F4553"/>
+      <g class="vaiven" style="--bob:5px;--bdur:7.0s"><g class="mar-izq" style="--p:520;--dur:26s"><path d="M-1040 196 q 130 -16 260 0 t 260 0 t 260 0 t 260 0 t 260 0 t 260 0 t 260 0 t 260 0 t 260 0 t 260 0 t 260 0 t 260 0 t 260 0 V340 H-1040Z" fill="#CFE3E1"/></g></g>
+      <g class="destellos" fill="#FFF3DF">
+        <ellipse cx="1010" cy="214" rx="26" ry="2.2" style="--dd:0s"/><ellipse cx="1090" cy="222" rx="18" ry="2" style="--dd:1.1s"/>
+        <ellipse cx="1050" cy="246" rx="30" ry="2.4" style="--dd:.5s"/><ellipse cx="1120" cy="252" rx="14" ry="1.8" style="--dd:1.7s"/>
+        <ellipse cx="985" cy="258" rx="16" ry="1.8" style="--dd:2.3s"/>
+      </g>
+      <g class="vaiven" style="--bob:6px;--bdur:5.6s"><g class="mar-der" style="--p:400;--dur:17s"><path d="M-800 234 q 100 -13 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 V340 H-800Z" fill="#8EC3C9" opacity=".8"/><path d="M-800 234 q 100 -13 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".35"/></g></g>
+      <g class="vaiven" style="--bob:4px;--bdur:4.8s"><g class="mar-izq" style="--p:320;--dur:12s"><path d="M-640 270 q 80 -11 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 V340 H-640Z" fill="#2A7484"/><path d="M-640 270 q 80 -11 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".35"/></g></g>
+      <g class="vaiven" style="--bob:3px;--bdur:4.2s"><g class="mar-der" style="--p:260;--dur:9s"><path d="M-520 304 q 65 -8 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 V340 H-520Z" fill="#0F4553"/></g></g>
     </svg>
   </div>
 </section>
@@ -656,25 +680,27 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
           <p class="ayuda" id="ayuda-personas">Si no conoces a nadie del equipo, deja que la central te recomiende según lo que nos contaste.</p>
           <div class="personas" id="personas">
             <div class="persona central"><input type="radio" name="profesional" id="p0" value="que la central me recomiende"><label for="p0"><span class="inicial"><svg aria-hidden="true"><use href="#i-central"/></svg></span><span><strong>Prefiero que la central me recomiende</strong><small>Te sugerimos a quien mejor encaje con tu caso</small></span></label></div>
-            <div class="persona" data-atiende="adultos"><input type="radio" name="profesional" id="p1" value="Andrea Arias Hurtado"><label for="p1"><img class="inicial foto" src="img/andrea-arias.webp" alt="" width="44" height="44"><span><strong>Andrea Arias Hurtado</strong><small>Ansiedad, depresión y duelo</small></span></label></div>
-            <div class="persona" data-atiende="ninos adolescentes adultos parejas"><input type="radio" name="profesional" id="p2" value="Marcell Zárate Chacón"><label for="p2"><img class="inicial foto" src="img/marcell-zarate.webp" alt="" width="44" height="44"><span><strong>Marcell Zárate Chacón</strong><small>Niños, adolescentes y orientación vocacional</small></span></label></div>
-            <div class="persona" data-atiende="ninos adultos"><input type="radio" name="profesional" id="p3" value="Cristina Chuquizuta Garriazo"><label for="p3"><img class="inicial foto" src="img/cristina-chuquizuta.webp" alt="" width="44" height="44"><span><strong>Cristina Chuquizuta Garriazo</strong><small>Adultos, y conducta y lenguaje en niños</small></span></label></div>
-            <div class="persona" data-atiende="adolescentes adultos parejas"><input type="radio" name="profesional" id="p4" value="Alejandro Alfaro Huamaní"><label for="p4"><img class="inicial foto" src="img/alejandro-alfaro.webp" alt="" width="44" height="44"><span><strong>Alejandro Alfaro Huamaní</strong><small>Regulación emocional y rupturas amorosas</small></span></label></div>
-            <div class="persona" data-atiende="adultos parejas"><input type="radio" name="profesional" id="p5" value="Miguel Mallqui Cárdenas"><label for="p5"><img class="inicial foto" src="img/miguel-mallqui.webp" alt="" width="44" height="44"><span><strong>Miguel Mallqui Cárdenas</strong><small>Parejas, familias y ansiedad</small></span></label></div>
-            <div class="persona" data-atiende="adolescentes adultos parejas"><input type="radio" name="profesional" id="p6" value="César Rojas Ruiz"><label for="p6"><img class="inicial foto" src="img/cesar-rojas.webp" alt="" width="44" height="44"><span><strong>César Rojas Ruiz</strong><small>Pareja, ansiedad y conducta</small></span></label></div>
+            <div class="persona" data-atiende="adultos" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p1" value="Andrea Arias Hurtado"><label for="p1"><img class="inicial foto" src="img/andrea-arias.webp" alt="" width="44" height="44"><span><strong>Andrea Arias Hurtado</strong><small>Ansiedad, depresión y duelo</small></span></label></div>
+            <div class="persona" data-atiende="ninos adolescentes adultos parejas" data-sedes="virtual"><input type="radio" name="profesional" id="p2" value="Marcell Zárate Chacón"><label for="p2"><img class="inicial foto" src="img/marcell-zarate.webp" alt="" width="44" height="44"><span><strong>Marcell Zárate Chacón</strong><small>Niños, adolescentes y orientación vocacional</small></span></label></div>
+            <div class="persona" data-atiende="ninos adultos" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p3" value="Cristina Chuquizuta Garriazo"><label for="p3"><img class="inicial foto" src="img/cristina-chuquizuta.webp" alt="" width="44" height="44"><span><strong>Cristina Chuquizuta Garriazo</strong><small>Adultos, y conducta y lenguaje en niños</small></span></label></div>
+            <div class="persona" data-atiende="adolescentes adultos parejas" data-sedes="barranco sanborja miraflores virtual"><input type="radio" name="profesional" id="p4" value="Alejandro Alfaro Huamaní"><label for="p4"><img class="inicial foto" src="img/alejandro-alfaro.webp" alt="" width="44" height="44"><span><strong>Alejandro Alfaro Huamaní</strong><small>Regulación emocional y rupturas amorosas</small></span></label></div>
+            <div class="persona" data-atiende="adultos parejas" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p5" value="Miguel Mallqui Cárdenas"><label for="p5"><img class="inicial foto" src="img/miguel-mallqui.webp" alt="" width="44" height="44"><span><strong>Miguel Mallqui Cárdenas</strong><small>Parejas, familias y ansiedad</small></span></label></div>
+            <div class="persona" data-atiende="adolescentes adultos parejas" data-sedes="virtual"><input type="radio" name="profesional" id="p6" value="César Rojas Ruiz"><label for="p6"><img class="inicial foto" src="img/cesar-rojas.webp" alt="" width="44" height="44"><span><strong>César Rojas Ruiz</strong><small>Pareja, ansiedad y conducta</small></span></label></div>
           </div>
         </fieldset>
 
         <!-- Paso 4 -->
         <fieldset class="paso" data-paso="4" hidden>
           <legend>¿Dónde y cuándo te queda mejor?</legend>
+          <p class="ayuda" id="ayuda-lugar" hidden></p>
           <div class="grupo">
             <p class="grupo-titulo" id="g-modalidad">Modalidad</p>
             <div class="pildoras" role="radiogroup" aria-labelledby="g-modalidad">
-              <span class="pildora"><input type="radio" name="lugar" id="l1" value="virtual"><label for="l1"><strong>Virtual</strong><small>Google Meet</small></label></span>
-              <span class="pildora"><input type="radio" name="lugar" id="l2" value="presencial en Barranco"><label for="l2"><strong>Barranco</strong><small>Presencial</small></label></span>
-              <span class="pildora"><input type="radio" name="lugar" id="l3" value="presencial en San Borja"><label for="l3"><strong>San Borja</strong><small>Presencial</small></label></span>
-              <span class="pildora"><input type="radio" name="lugar" id="l4" value="presencial en Miraflores"><label for="l4"><strong>Miraflores</strong><small>Presencial</small></label></span>
+              <span class="pildora" data-sede="virtual"><input type="radio" name="lugar" id="l1" value="virtual"><label for="l1"><strong>Virtual</strong><small>Google Meet</small></label></span>
+              <span class="pildora" data-sede="barranco"><input type="radio" name="lugar" id="l2" value="presencial en Barranco"><label for="l2"><strong>Barranco</strong><small>Presencial</small></label></span>
+              <span class="pildora" data-sede="jesusmaria"><input type="radio" name="lugar" id="l5" value="presencial en Jesús María"><label for="l5"><strong>Jesús María</strong><small>Presencial</small></label></span>
+              <span class="pildora" data-sede="miraflores"><input type="radio" name="lugar" id="l4" value="presencial en Miraflores"><label for="l4"><strong>Miraflores</strong><small>Presencial</small></label></span>
+              <span class="pildora" data-sede="sanborja"><input type="radio" name="lugar" id="l3" value="presencial en San Borja"><label for="l3"><strong>San Borja</strong><small>Presencial</small></label></span>
             </div>
           </div>
           <div class="grupo">
@@ -768,7 +794,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   <div class="envoltura">
     <div class="intro aparece">
       <h2 id="titulo-equipo">Conoce al equipo</h2>
-      <p>Seis psicólogos y psicoterapeutas con formación en terapias basadas en evidencia. Elige con quién quieres empezar y lo dejamos marcado en tu cuestionario.</p>
+      <p>Seis psicólogos y psicoterapeutas con formación en terapias basadas en evidencia, en sede o por videollamada. Elige con quién quieres empezar y lo dejamos marcado en tu cuestionario.</p>
     </div>
     <div class="filtro aparece" role="group" aria-label="Filtrar equipo por a quién atiende">
       <button type="button" data-filtro="todos" aria-pressed="true">Todo el equipo</button>
@@ -779,51 +805,57 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </div>
     <p class="sr" id="filtro-estado" aria-live="polite"></p>
     <div class="equipo-rejilla" id="equipo-rejilla">
-      <article class="terapeuta" data-atiende="adultos" style="view-transition-name:p1">
+      <article class="terapeuta" data-atiende="adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p1">
         <div class="cabeza"><div class="avatar" style="--c:#2A7484"><img src="img/andrea-arias.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Andrea Arias Hurtado</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54910</p></div></div>
         <p class="bio">Trabaja desde el modelo contextual, con un enfoque en el autocuidado y la autogestión.</p>
         <p class="atiende"><span>Atiende a</span> adultos</p>
+        <p class="atiende"><span>Dónde</span> Jesús María y virtual</p>
         <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Duelo</li><li>Regulación emocional</li><li>Autovalía</li><li>Búsqueda de sentido</li></ul>
         <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología Clínica. Formada en Terapia de Aceptación y Compromiso (ACT), Activación Conductual (BATD), Mindfulness y Terapia Analítica Funcional (FACT), con entrenamiento en Terapia Dialéctica Conductual (DBT).</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p1">Quiero atenderme con Andrea</button>
       </article>
-      <article class="terapeuta" data-atiende="ninos adolescentes adultos parejas" style="view-transition-name:p2">
+      <article class="terapeuta" data-atiende="ninos adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p2">
         <div class="cabeza"><div class="avatar" style="--c:#0F4553"><img src="img/marcell-zarate.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Marcell Zárate Chacón</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 45227</p></div></div>
         <p class="bio">Acompaña a niños, adolescentes, adultos y parejas, también en contextos de maltrato y consumo de sustancias.</p>
         <p class="atiende"><span>Atiende a</span> niños, adolescentes, adultos, parejas</p>
+        <p class="atiende"><span>Dónde</span> Solo virtual</p>
         <ul class="etiquetas"><li>Infancia y adolescencia</li><li>Orientación vocacional profesional</li><li>Terapia de pareja</li><li>Maltrato</li><li>Consumo de sustancias</li></ul>
         <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC) y egresada de la maestría en Clínica-Educativa Infantil y Adolescencia. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p2">Quiero atenderme con Marcell</button>
       </article>
-      <article class="terapeuta" data-atiende="ninos adultos" style="view-transition-name:p3">
+      <article class="terapeuta" data-atiende="ninos adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p3">
         <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><img src="img/cristina-chuquizuta.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Cristina Chuquizuta Garriazo</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54931</p></div></div>
         <p class="bio">Con niños trabaja conducta, habilidades de aprendizaje, regulación emocional y dificultades de lenguaje.</p>
         <p class="atiende"><span>Atiende a</span> niños, adultos</p>
+        <p class="atiende"><span>Dónde</span> Jesús María y virtual</p>
         <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Autoestima</li><li>Habilidades sociales</li><li>Duelo y separación</li><li>Conducta y lenguaje en niños</li></ul>
         <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC), Modificación y Terapia de Conducta, intervención en trauma y activación conductual para la depresión. Diplomado en Terapia de Lenguaje. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p3">Quiero atenderme con Cristina</button>
       </article>
-      <article class="terapeuta" data-atiende="adolescentes adultos parejas" style="view-transition-name:p4">
+      <article class="terapeuta" data-atiende="adolescentes adultos parejas" data-sedes="barranco sanborja miraflores virtual" style="view-transition-name:p4">
         <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><img src="img/alejandro-alfaro.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Alejandro Alfaro Huamaní</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 53112</p></div></div>
-        <p class="bio">Atiende en Barranco, San Borja y Miraflores. Trabaja con un enfoque conductual-contextual.</p>
+        <p class="bio">Trabaja con un enfoque conductual-contextual con adolescentes, parejas y adultos.</p>
         <p class="atiende"><span>Atiende a</span> adolescentes, adultos, parejas</p>
+        <p class="atiende"><span>Dónde</span> Barranco, Miraflores, San Borja y virtual</p>
         <ul class="etiquetas"><li>Desregulación emocional</li><li>Ansiedad</li><li>Depresión</li><li>Rupturas amorosas</li><li>Adicciones</li><li>Diversidad sexual</li></ul>
         <details class="perfil"><summary>Formación</summary><p>Licenciado en Psicología, formado en Terapia Dialéctica Conductual (DBT) y Terapia de Aceptación y Compromiso (ACT). Entrenado en el protocolo L-RAMP para conducta suicida, Activación Conductual (BATD), Terapia Integral de Pareja (IBCT) y FAP. Hizo su SERUMS en un Centro de Salud Mental Comunitario.</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p4">Quiero atenderme con Alejandro</button>
       </article>
-      <article class="terapeuta" data-atiende="adultos parejas" style="view-transition-name:p5">
-        <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><img src="img/miguel-mallqui.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Miguel Mallqui Cárdenas</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
+      <article class="terapeuta" data-atiende="adultos parejas" data-sedes="jesusmaria virtual" style="view-transition-name:p5">
+        <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><img src="img/miguel-mallqui.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Miguel Mallqui Cárdenas</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por confirmar</span></p></div></div>
         <p class="bio">Ayuda a parejas y familias a mejorar la comunicación y recuperar la confianza.</p>
         <p class="atiende"><span>Atiende a</span> adultos, parejas</p>
+        <p class="atiende"><span>Dónde</span> Jesús María y virtual</p>
         <ul class="etiquetas"><li>Comunicación en pareja</li><li>Crisis relacionales</li><li>Familia</li><li>Ansiedad</li><li>Depresión</li><li>Duelo</li></ul>
         <details class="perfil"><summary>Formación</summary><p>Psicólogo con enfoque en Terapia Cognitivo-Conductual (TCC) y terapias contextuales como ACT y DBT, con formación en Terapia Sistémica. Trabajó más de un año en el Consultorio Psicológico de la UNMSM (COPSI).</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p5">Quiero atenderme con Miguel</button>
       </article>
-      <article class="terapeuta" data-atiende="adolescentes adultos parejas" style="view-transition-name:p6">
+      <article class="terapeuta" data-atiende="adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p6">
         <div class="cabeza"><div class="avatar" style="--c:#14505F"><img src="img/cesar-rojas.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>César Rojas Ruiz</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 36191</p></div></div>
         <p class="bio">Miembro de la Sociedad Peruana de Suicidología y ponente nacional e internacional.</p>
         <p class="atiende"><span>Atiende a</span> adolescentes, adultos, parejas</p>
-        <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li>Problemas de conducta</li><li>Autolesiones</li><li>Prevención del suicidio</li></ul>
+        <p class="atiende"><span>Dónde</span> Solo virtual</p>
+        <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li>Problemas de conducta</li><li>Crisis emocionales</li></ul>
         <details class="perfil"><summary>Formación</summary><p>Licenciado en Psicología y magíster en Psicología Educativa. Terapeuta cognitivo-conductual con enfoque en Terapia Racional Emotiva (TCC-TREC), con diplomado en intervención en conductas suicidas y especialización en modificación de conducta.</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p6">Quiero atenderme con César</button>
       </article>
@@ -835,18 +867,19 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 <section class="sedes bloque" id="sedes" aria-labelledby="titulo-sedes">
   <div class="envoltura">
     <div class="intro aparece">
-      <h2 id="titulo-sedes">Tres sedes en Lima, o desde tu casa</h2>
+      <h2 id="titulo-sedes">Cuatro sedes en Lima, o desde tu casa</h2>
       <p>Toca una sede en el mapa para ver cómo llegar. El mismo horario en todas las sedes y en la central.</p>
     </div>
     <div class="mapa-sedes" id="mapa-sedes">
       <div class="mapa-marco">
         <div class="mapa-lienzo" id="mapa-lienzo">
-          <svg viewBox="0 0 600 520" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <svg viewBox="0 -100 600 620" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
             <defs>
               <linearGradient id="g-mar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A7484"/><stop offset="1" stop-color="#5FA3AD"/></linearGradient>
               <pattern id="p-manzanas" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="22" height="22" fill="#E6F0EE"/><rect x="2" y="2" width="18" height="18" rx="3" fill="#EEF5F3"/></pattern>
             </defs>
-            <rect width="600" height="520" fill="url(#p-manzanas)"/>
+            <rect y="-100" width="600" height="620" fill="url(#p-manzanas)"/>
+            <path class="distrito" data-d="jesusmaria" d="M70 -70 L215 -82 L240 30 L130 58 L60 20Z" fill="#DCEBE8" stroke="#fff" stroke-width="3"/>
             <!-- distritos (aproximados) -->
             <path class="distrito" data-d="sanborja" d="M360 40 L560 30 L590 160 L520 230 L380 220 L350 130Z" fill="#DCEBE8" stroke="#fff" stroke-width="3"/>
             <path class="distrito" data-d="miraflores" d="M160 210 L330 200 L350 300 L300 370 L200 360 L150 290Z" fill="#DCEBE8" stroke="#fff" stroke-width="3"/>
@@ -861,9 +894,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <!-- avenidas -->
             <path d="M150 88 L600 92" stroke="#fff" stroke-width="11"/>
             <path d="M150 88 L600 92" stroke="#F4C08A" stroke-width="2" stroke-dasharray="8 8"/>
-            <path d="M414 0 L414 320" stroke="#fff" stroke-width="8"/>
-            <path d="M262 0 C 260 120 258 260 262 360 C 266 410 280 440 290 470" stroke="#fff" stroke-width="9" fill="none"/>
-            <path d="M262 0 C 260 120 258 260 262 360 C 266 410 280 440 290 470" stroke="#2A7484" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/>
+            <path d="M414 -100 L414 320" stroke="#fff" stroke-width="8"/>
+            <path d="M262 -100 C 262 -40 260 40 260 120 258 260 262 360 C 266 410 280 440 290 470" stroke="#fff" stroke-width="9" fill="none"/>
+            <path d="M262 -100 C 262 -40 260 40 260 120 258 260 262 360 C 266 410 280 440 290 470" stroke="#2A7484" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/>
             <path d="M330 250 L600 300" stroke="#fff" stroke-width="6"/>
             <circle cx="414" cy="76" r="6" fill="#2A7484" stroke="#fff" stroke-width="2"/>
             <circle cx="284" cy="452" r="5" fill="#2A7484" stroke="#fff" stroke-width="2"/>
@@ -876,21 +909,26 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <text class="rotulo-d" x="180" y="232">MIRAFLORES</text>
             <text class="rotulo-d" x="300" y="505">BARRANCO</text>
             <text class="rotulo-d" x="190" y="140">SAN ISIDRO</text>
+            <text class="rotulo-d" x="120" y="-50">JESÚS MARÍA</text>
+            <path d="M30 -100 L120 130" stroke="#fff" stroke-width="7"/>
+            <text class="rotulo-v" x="92" y="70" transform="rotate(68 92 70)">Av. Salaverry</text>
             <text class="rotulo-d" x="470" y="400">SURCO</text>
             <text class="rotulo-d" x="350" y="330">SURQUILLO</text>
           </svg>
-          <button class="pin-sede" type="button" data-sede="barranco" style="--x:48%;--y:86.5%;--k:0" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">Barranco</span></button>
-          <button class="pin-sede pendiente-dir" type="button" data-sede="miraflores" style="--x:41%;--y:53%;--k:1" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">Miraflores</span></button>
-          <button class="pin-sede" type="button" data-sede="sanborja" style="--x:68%;--y:16.2%;--k:2" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">San Borja</span></button>
+          <button class="pin-sede" type="button" data-sede="barranco" style="--x:48%;--y:88.7%;--k:0" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">Barranco</span></button>
+          <button class="pin-sede pendiente-dir" type="button" data-sede="miraflores" style="--x:41%;--y:60.6%;--k:1" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">Miraflores</span></button>
+          <button class="pin-sede pendiente-dir" type="button" data-sede="jesusmaria" style="--x:25%;--y:18.1%;--k:2" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">Jesús María</span></button>
+          <button class="pin-sede" type="button" data-sede="sanborja" style="--x:68%;--y:29.7%;--k:3" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">San Borja</span></button>
         </div>
         <span class="mapa-ayuda" aria-hidden="true">Mapa ilustrativo</span>
-        <div class="mapa-controles"><button type="button" id="ver-todas">Ver las tres sedes</button></div>
+        <div class="mapa-controles"><button type="button" id="ver-todas">Ver todas las sedes</button></div>
       </div>
 
       <div class="panel-sede">
         <div class="pestanas" role="tablist" aria-label="Sedes">
           <button role="tab" type="button" id="tab-barranco" data-sede="barranco" aria-selected="true" aria-controls="ficha-sede">Barranco</button>
           <button role="tab" type="button" id="tab-sanborja" data-sede="sanborja" aria-selected="false" aria-controls="ficha-sede" tabindex="-1">San Borja</button>
+          <button role="tab" type="button" id="tab-jesusmaria" data-sede="jesusmaria" aria-selected="false" aria-controls="ficha-sede" tabindex="-1">Jesús María</button>
           <button role="tab" type="button" id="tab-miraflores" data-sede="miraflores" aria-selected="false" aria-controls="ficha-sede" tabindex="-1">Miraflores</button>
           <button role="tab" type="button" id="tab-virtual" data-sede="virtual" aria-selected="false" aria-controls="ficha-sede" tabindex="-1">Virtual</button>
         </div>
@@ -959,9 +997,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   </div>
   <div class="horizonte" aria-hidden="true">
     <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
-      <path class="ola" style="--dur:30s;--dx:-40px" d="M-100 80 C 260 50 520 60 760 85 S 1200 110 1600 70 V180 H-100Z" fill="#CFE3E1"/>
-      <path class="ola" style="--dur:22s;--dx:40px" d="M-100 120 C 300 100 600 110 860 128 S 1260 140 1600 115 V180 H-100Z" fill="#2A7484"/>
-      <path d="M0 155 C 320 145 640 150 920 162 S 1300 168 1440 150 V180 H0Z" fill="#0A3340"/>
+      <g class="vaiven" style="--bob:4px;--bdur:6.5s"><g class="mar-izq" style="--p:480;--dur:24s"><path d="M-960 80 q 120 -10 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 V180 H-960Z" fill="#CFE3E1"/></g></g>
+      <g class="vaiven" style="--bob:4px;--bdur:5.0s"><g class="mar-der" style="--p:360;--dur:15s"><path d="M-720 120 q 90 -9 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 V180 H-720Z" fill="#2A7484"/><path d="M-720 120 q 90 -9 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".35"/></g></g>
+      <g class="vaiven" style="--bob:2px;--bdur:4.4s"><g class="mar-izq" style="--p:280;--dur:10s"><path d="M-560 154 q 70 -6 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 t 140 0 V180 H-560Z" fill="#0A3340"/></g></g>
     </svg>
   </div>
 </section>
@@ -987,6 +1025,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <h3>Sedes</h3>
       <ul>
         <li>Barranco: Jr. Libertad 198B</li>
+        <li>Jesús María</li>
         <li>San Borja: Jr. Leonardo da Vinci 249</li>
         <li>Miraflores</li>
         <li>Virtual por Google Meet</li>
@@ -1080,7 +1119,47 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     }
   }
 
+  const SEDE_DE_LUGAR = { "virtual": "virtual", "presencial en Barranco": "barranco", "presencial en Jesús María": "jesusmaria", "presencial en Miraflores": "miraflores", "presencial en San Borja": "sanborja" };
+  const NOMBRE_SEDE = { virtual: "virtual", barranco: "Barranco", jesusmaria: "Jesús María", miraflores: "Miraflores", sanborja: "San Borja" };
+  function filtrarPersonas() {
+    const q = valor("quien");
+    const clave = { "mi pareja y yo": "parejas", "mi hijo o hija": "menores" }[q] || (q ? "adultos" : null);
+    const sede = SEDE_DE_LUGAR[valor("lugar")];
+    let n = 0;
+    $$(".persona[data-atiende]", form).forEach((p) => {
+      const a = p.dataset.atiende.split(" ");
+      const okQ = !clave || (clave === "menores" ? (a.includes("ninos") || a.includes("adolescentes")) : a.includes(clave));
+      const okS = !sede || p.dataset.sedes.split(" ").includes(sede);
+      const elegido = p.querySelector("input").checked;
+      p.hidden = !(okQ && okS) && !elegido;
+      if (!p.hidden) n++;
+    });
+    const quien = clave === "menores" ? "a niños o adolescentes" : clave === "parejas" ? "a parejas" : clave ? "a adultos" : "";
+    const donde = sede && sede !== "virtual" ? ` en ${NOMBRE_SEDE[sede]}` : sede === "virtual" ? " en línea" : "";
+    $("#ayuda-personas").textContent = `Te mostramos a ${n === 1 ? "la persona" : `los ${n} profesionales`} que atiende${n === 1 ? "" : "n"} ${quien}${donde}. Si no conoces a nadie, deja que la central te recomiende.`;
+  }
+  function filtrarLugares() {
+    const r = form.querySelector('input[name="profesional"]:checked');
+    const persona = r && r.closest(".persona[data-sedes]");
+    const sedes = persona ? persona.dataset.sedes.split(" ") : null;
+    const visibles = [];
+    $$('.pildora[data-sede]', form).forEach((p) => {
+      const ok = !sedes || sedes.includes(p.dataset.sede);
+      p.hidden = !ok;
+      if (!ok) p.querySelector("input").checked = false; else visibles.push(p);
+    });
+    if (visibles.length === 1) visibles[0].querySelector("input").checked = true;
+    const ayuda = $("#ayuda-lugar");
+    if (sedes) {
+      const nombre = r.value.split(" ")[0];
+      ayuda.textContent = sedes.length === 1 ? `${nombre} atiende solo en modalidad virtual.` : `${nombre} atiende en ${sedes.map((x) => NOMBRE_SEDE[x]).join(", ").replace(/, ([^,]*)$/, " y $1")}.`;
+      ayuda.hidden = false;
+    } else ayuda.hidden = true;
+  }
+
   function irA(n, opciones = {}) {
+    if (n === 3) filtrarPersonas();
+    if (n === 4) filtrarLugares();
     const atras = n < actual;
     pasos.forEach((p) => { p.hidden = Number(p.dataset.paso) !== n; p.classList.remove("entrando", "entrando-atras"); });
     const visible = pasos[n - 1];
@@ -1106,15 +1185,6 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     const nombre = e.target.name;
     // Sugerencias suaves según para quién
     if (nombre === "quien") {
-      const clave = { "mi pareja y yo": "parejas", "mi hijo o hija": "menores" }[e.target.value] || "adultos";
-      let n = 0;
-      $$(".persona[data-atiende]", form).forEach((p) => {
-        const a = p.dataset.atiende.split(" ");
-        const ok = clave === "menores" ? (a.includes("ninos") || a.includes("adolescentes")) : a.includes(clave);
-        p.hidden = !ok; if (ok) n++;
-        if (!ok && p.querySelector("input").checked) p.querySelector("input").checked = false;
-      });
-      $("#ayuda-personas").textContent = `Te mostramos a los ${n} profesionales que atienden ${clave === "menores" ? "a niños o adolescentes" : clave === "parejas" ? "a parejas" : "a adultos"}. Si no conoces a nadie, deja que la central te recomiende.`;
       const sugerido = { "mi pareja y yo": "mo6", "mi hijo o hija": "mo7" }[e.target.value];
       if (sugerido && !valores("motivo").length) $("#" + sugerido).checked = true;
     }
@@ -1161,10 +1231,11 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
   /* ---------- Mapa de sedes ---------- */
   const SEDES = {
-    barranco: { nombre: "Barranco", dir: "Jr. Libertad 198B", ref: "A una cuadra del Museo Pedro de Osma o a dos cuadras de la estación Unión del Metropolitano.", mapa: "Jr. Libertad 198B, Barranco, Lima", x: .48, y: .865 },
-    sanborja: { nombre: "San Borja", dir: "Jr. Leonardo da Vinci 249", ref: "Baja en el paradero Javier Prado con Aviación, frente a la Estación La Cultura de la Línea 1.", mapa: "Jr. Leonardo da Vinci 249, San Borja, Lima", x: .68, y: .162 },
-    miraflores: { nombre: "Miraflores", dir: null, ref: "Te compartimos la ubicación exacta al confirmar tu cita.", mapa: null, x: .41, y: .53 },
-    virtual: { nombre: "Virtual", dir: "Por Google Meet", ref: "Conéctate desde un lugar privado y sin ruido. Te enviamos el enlace antes de tu cita.", mapa: null }
+    barranco: { nombre: "Barranco", dir: "Jr. Libertad 198B", ref: "A una cuadra del Museo Pedro de Osma o a dos cuadras de la estación Unión del Metropolitano.", mapa: "Jr. Libertad 198B, Barranco, Lima", x: .48, y: 0.887, equipo: ["p4"] },
+    sanborja: { nombre: "San Borja", dir: "Jr. Leonardo da Vinci 249", ref: "Baja en el paradero Javier Prado con Aviación, frente a la Estación La Cultura de la Línea 1.", mapa: "Jr. Leonardo da Vinci 249, San Borja, Lima", x: .68, y: 0.297, equipo: ["p4"] },
+    miraflores: { nombre: "Miraflores", dir: null, ref: "Te compartimos la ubicación exacta al confirmar tu cita.", mapa: null, x: .41, y: 0.606, equipo: ["p4"] },
+    jesusmaria: { nombre: "Jesús María", dir: null, ref: "Te compartimos la ubicación exacta al confirmar tu cita.", mapa: null, x: .25, y: 0.181, equipo: ["p1", "p3", "p5"] },
+    virtual: { nombre: "Virtual", dir: "Por Google Meet", ref: "Conéctate desde un lugar privado y sin ruido. Te enviamos el enlace antes de tu cita.", mapa: null, equipo: ["p1", "p2", "p3", "p4", "p5", "p6"] }
   };
   const lienzo = $("#mapa-lienzo");
   const ficha = $("#ficha-sede");
@@ -1182,8 +1253,12 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <p class="ref">${d.ref}</p>
       <ul class="detalles">
         <li>${icono("i-reloj")}<span>De 9:00 a. m. a 9:00 p. m.</span></li>
-        <li>${icono(clave === "virtual" ? "i-pantalla" : "i-pin")}<span>${clave === "virtual" ? "Desde cualquier lugar del Perú o del extranjero" : "Te confirmamos qué profesionales atienden en esta sede"}</span></li>
+        ${clave === "virtual" ? `<li>${icono("i-pantalla")}<span>Desde cualquier lugar del Perú o del extranjero</span></li>` : ""}
       </ul>
+      <div class="quienes">
+        <p>${d.equipo.length === 1 ? "Atiende aquí" : clave === "virtual" ? "Todo el equipo atiende en línea" : "Atienden aquí"}</p>
+        <ul>${d.equipo.map((id) => { const r = $("#" + id); const nom = r.value.split(" ").slice(0, 2).join(" "); return `<li><img src="${r.closest(".persona").querySelector("img").getAttribute("src")}" alt="" width="44" height="44"><span>${nom}</span></li>`; }).join("")}</ul>
+      </div>
       <div class="acciones-ficha">
         <button class="boton boton-principal" type="button" data-agendar="${lugar}">Agendar aquí</button>
         ${d.mapa ? `<a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.mapa)}">Cómo llegar</a>` : ""}
