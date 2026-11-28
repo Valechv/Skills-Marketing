@@ -345,7 +345,6 @@ p { margin: 0; }
 .terapeuta .cabeza { display: flex; align-items: center; gap: 16px; }
 .avatar { position: relative; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex: none; background: var(--c, var(--marea)); display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 1.25rem; }
 .avatar svg { position: absolute; inset: auto -20% -8% -20%; width: 140%; height: 50%; opacity: .35; transition: transform 1.2s var(--ease-salida); }
-.terapeuta:hover .avatar svg { transform: translateX(-14%); }
 .avatar span { position: relative; }
 .terapeuta h3 { font-size: 1.15rem; }
 .terapeuta .colegiatura { font-size: .85rem; color: var(--texto-suave); }
@@ -371,6 +370,10 @@ p { margin: 0; }
 .equipo-rejilla { margin-top: 28px; }
 ::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
 .persona[hidden] { display: none; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; transition: transform 900ms var(--ease-salida); }
+.terapeuta .avatar { width: 88px; height: 88px; padding: 3px; background: conic-gradient(from 200deg, var(--c, var(--marea)), var(--marea-clara), var(--amanecer), var(--c, var(--marea))); }
+.terapeuta:hover .avatar img { transform: scale(1.06) rotate(-2deg); }
+img.inicial.foto { object-fit: cover; background: var(--bruma); }
 @media (max-width: 960px) { .equipo-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .equipo-rejilla { grid-template-columns: 1fr; } }
 
@@ -606,12 +609,12 @@ p { margin: 0; }
           <p class="ayuda" id="ayuda-personas">Si no conoces a nadie del equipo, deja que la central te recomiende según lo que nos contaste.</p>
           <div class="personas" id="personas">
             <div class="persona central"><input type="radio" name="profesional" id="p0" value="que la central me recomiende"><label for="p0"><span class="inicial"><svg aria-hidden="true"><use href="#i-central"/></svg></span><span><strong>Prefiero que la central me recomiende</strong><small>Te sugerimos a quien mejor encaje con tu caso</small></span></label></div>
-            <div class="persona" data-atiende="adultos"><input type="radio" name="profesional" id="p1" value="Andrea Arias Hurtado"><label for="p1"><span class="inicial" style="--c:#2A7484">AA</span><span><strong>Andrea Arias Hurtado</strong><small>Ansiedad, depresión y duelo</small></span></label></div>
-            <div class="persona" data-atiende="ninos adolescentes adultos parejas"><input type="radio" name="profesional" id="p2" value="Marcell Zárate Chacón"><label for="p2"><span class="inicial" style="--c:#0F4553">MZ</span><span><strong>Marcell Zárate Chacón</strong><small>Niños, adolescentes y orientación vocacional</small></span></label></div>
-            <div class="persona" data-atiende="ninos adultos"><input type="radio" name="profesional" id="p3" value="Cristina Chuquizuta Garriazo"><label for="p3"><span class="inicial" style="--c:#3D8A8F">CC</span><span><strong>Cristina Chuquizuta Garriazo</strong><small>Adultos, y conducta y lenguaje en niños</small></span></label></div>
-            <div class="persona" data-atiende="adolescentes adultos parejas"><input type="radio" name="profesional" id="p4" value="Alejandro Alfaro Huamaní"><label for="p4"><span class="inicial" style="--c:#1D5D6C">AA</span><span><strong>Alejandro Alfaro Huamaní</strong><small>Regulación emocional y rupturas amorosas</small></span></label></div>
-            <div class="persona" data-atiende="adultos parejas"><input type="radio" name="profesional" id="p5" value="Miguel Mallqui Cárdenas"><label for="p5"><span class="inicial" style="--c:#2F6F7A">MM</span><span><strong>Miguel Mallqui Cárdenas</strong><small>Parejas, familias y ansiedad</small></span></label></div>
-            <div class="persona" data-atiende="adolescentes adultos parejas"><input type="radio" name="profesional" id="p6" value="César Rojas Ruiz"><label for="p6"><span class="inicial" style="--c:#14505F">CR</span><span><strong>César Rojas Ruiz</strong><small>Pareja, ansiedad y conducta</small></span></label></div>
+            <div class="persona" data-atiende="adultos"><input type="radio" name="profesional" id="p1" value="Andrea Arias Hurtado"><label for="p1"><img class="inicial foto" src="img/andrea-arias.webp" alt="" width="44" height="44"><span><strong>Andrea Arias Hurtado</strong><small>Ansiedad, depresión y duelo</small></span></label></div>
+            <div class="persona" data-atiende="ninos adolescentes adultos parejas"><input type="radio" name="profesional" id="p2" value="Marcell Zárate Chacón"><label for="p2"><img class="inicial foto" src="img/marcell-zarate.webp" alt="" width="44" height="44"><span><strong>Marcell Zárate Chacón</strong><small>Niños, adolescentes y orientación vocacional</small></span></label></div>
+            <div class="persona" data-atiende="ninos adultos"><input type="radio" name="profesional" id="p3" value="Cristina Chuquizuta Garriazo"><label for="p3"><img class="inicial foto" src="img/cristina-chuquizuta.webp" alt="" width="44" height="44"><span><strong>Cristina Chuquizuta Garriazo</strong><small>Adultos, y conducta y lenguaje en niños</small></span></label></div>
+            <div class="persona" data-atiende="adolescentes adultos parejas"><input type="radio" name="profesional" id="p4" value="Alejandro Alfaro Huamaní"><label for="p4"><img class="inicial foto" src="img/alejandro-alfaro.webp" alt="" width="44" height="44"><span><strong>Alejandro Alfaro Huamaní</strong><small>Regulación emocional y rupturas amorosas</small></span></label></div>
+            <div class="persona" data-atiende="adultos parejas"><input type="radio" name="profesional" id="p5" value="Miguel Mallqui Cárdenas"><label for="p5"><img class="inicial foto" src="img/miguel-mallqui.webp" alt="" width="44" height="44"><span><strong>Miguel Mallqui Cárdenas</strong><small>Parejas, familias y ansiedad</small></span></label></div>
+            <div class="persona" data-atiende="adolescentes adultos parejas"><input type="radio" name="profesional" id="p6" value="César Rojas Ruiz"><label for="p6"><img class="inicial foto" src="img/cesar-rojas.webp" alt="" width="44" height="44"><span><strong>César Rojas Ruiz</strong><small>Pareja, ansiedad y conducta</small></span></label></div>
           </div>
         </fieldset>
 
@@ -730,7 +733,7 @@ p { margin: 0; }
     <p class="sr" id="filtro-estado" aria-live="polite"></p>
     <div class="equipo-rejilla" id="equipo-rejilla">
       <article class="terapeuta" data-atiende="adultos" style="view-transition-name:p1">
-        <div class="cabeza"><div class="avatar" style="--c:#2A7484"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>AA</span></div><div><h3>Andrea Arias Hurtado</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54910</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#2A7484"><img src="img/andrea-arias.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Andrea Arias Hurtado</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54910</p></div></div>
         <p class="bio">Trabaja desde el modelo contextual, con un enfoque en el autocuidado y la autogestión.</p>
         <p class="atiende"><span>Atiende a</span> adultos</p>
         <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Duelo</li><li>Regulación emocional</li><li>Autovalía</li><li>Búsqueda de sentido</li></ul>
@@ -738,7 +741,7 @@ p { margin: 0; }
         <button class="boton boton-claro" type="button" data-elegir="p1">Quiero atenderme con Andrea</button>
       </article>
       <article class="terapeuta" data-atiende="ninos adolescentes adultos parejas" style="view-transition-name:p2">
-        <div class="cabeza"><div class="avatar" style="--c:#0F4553"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>MZ</span></div><div><h3>Marcell Zárate Chacón</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 45227</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#0F4553"><img src="img/marcell-zarate.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Marcell Zárate Chacón</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 45227</p></div></div>
         <p class="bio">Acompaña a niños, adolescentes, adultos y parejas, también en contextos de maltrato y consumo de sustancias.</p>
         <p class="atiende"><span>Atiende a</span> niños, adolescentes, adultos, parejas</p>
         <ul class="etiquetas"><li>Infancia y adolescencia</li><li>Orientación vocacional profesional</li><li>Terapia de pareja</li><li>Maltrato</li><li>Consumo de sustancias</li></ul>
@@ -746,7 +749,7 @@ p { margin: 0; }
         <button class="boton boton-claro" type="button" data-elegir="p2">Quiero atenderme con Marcell</button>
       </article>
       <article class="terapeuta" data-atiende="ninos adultos" style="view-transition-name:p3">
-        <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>CC</span></div><div><h3>Cristina Chuquizuta Garriazo</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54931</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><img src="img/cristina-chuquizuta.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Cristina Chuquizuta Garriazo</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54931</p></div></div>
         <p class="bio">Con niños trabaja conducta, habilidades de aprendizaje, regulación emocional y dificultades de lenguaje.</p>
         <p class="atiende"><span>Atiende a</span> niños, adultos</p>
         <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Autoestima</li><li>Habilidades sociales</li><li>Duelo y separación</li><li>Conducta y lenguaje en niños</li></ul>
@@ -754,7 +757,7 @@ p { margin: 0; }
         <button class="boton boton-claro" type="button" data-elegir="p3">Quiero atenderme con Cristina</button>
       </article>
       <article class="terapeuta" data-atiende="adolescentes adultos parejas" style="view-transition-name:p4">
-        <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>AA</span></div><div><h3>Alejandro Alfaro Huamaní</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 53112</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><img src="img/alejandro-alfaro.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Alejandro Alfaro Huamaní</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 53112</p></div></div>
         <p class="bio">Atiende en Barranco, San Borja y Miraflores. Trabaja con un enfoque conductual-contextual.</p>
         <p class="atiende"><span>Atiende a</span> adolescentes, adultos, parejas</p>
         <ul class="etiquetas"><li>Desregulación emocional</li><li>Ansiedad</li><li>Depresión</li><li>Rupturas amorosas</li><li>Adicciones</li><li>Diversidad sexual</li></ul>
@@ -762,7 +765,7 @@ p { margin: 0; }
         <button class="boton boton-claro" type="button" data-elegir="p4">Quiero atenderme con Alejandro</button>
       </article>
       <article class="terapeuta" data-atiende="adultos parejas" style="view-transition-name:p5">
-        <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>MM</span></div><div><h3>Miguel Mallqui Cárdenas</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><img src="img/miguel-mallqui.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>Miguel Mallqui Cárdenas</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
         <p class="bio">Ayuda a parejas y familias a mejorar la comunicación y recuperar la confianza.</p>
         <p class="atiende"><span>Atiende a</span> adultos, parejas</p>
         <ul class="etiquetas"><li>Comunicación en pareja</li><li>Crisis relacionales</li><li>Familia</li><li>Ansiedad</li><li>Depresión</li><li>Duelo</li></ul>
@@ -770,7 +773,7 @@ p { margin: 0; }
         <button class="boton boton-claro" type="button" data-elegir="p5">Quiero atenderme con Miguel</button>
       </article>
       <article class="terapeuta" data-atiende="adolescentes adultos parejas" style="view-transition-name:p6">
-        <div class="cabeza"><div class="avatar" style="--c:#14505F"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>CR</span></div><div><h3>César Rojas Ruiz</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 36191</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#14505F"><img src="img/cesar-rojas.webp" alt="" width="96" height="96" loading="lazy"></div><div><h3>César Rojas Ruiz</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 36191</p></div></div>
         <p class="bio">Miembro de la Sociedad Peruana de Suicidología y ponente nacional e internacional.</p>
         <p class="atiende"><span>Atiende a</span> adolescentes, adultos, parejas</p>
         <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li>Problemas de conducta</li><li>Autolesiones</li><li>Prevención del suicidio</li></ul>
