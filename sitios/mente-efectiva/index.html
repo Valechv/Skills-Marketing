@@ -316,6 +316,46 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
   .post-ig { flex: 0 0 62%; scroll-snap-align: start; }
 }
 
+
+/* ---------- Propósito, misión y visión ---------- */
+.esencia { background: var(--blanco); }
+.etiqueta-esencia { font-size: .95rem; font-weight: 500; color: var(--marea); }
+.proposito { max-width: 58rem; }
+.proposito-texto { margin-top: 14px; font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.25; font-weight: 500; letter-spacing: -0.02em; color: var(--petroleo); text-wrap: pretty; }
+/* El propósito se "llena" de color mientras lo lees al bajar (solo si el navegador lo soporta) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proposito-texto span { background: linear-gradient(90deg, var(--petroleo) 0 50%, #A8C7CB 50% 100%); background-size: 200% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: llenarTexto linear both; animation-timeline: view(); animation-range: entry 40% cover 55%; }
+  }
+}
+@keyframes llenarTexto { to { background-position: 0 0; } }
+.mision-vision { margin-top: clamp(40px, 6vw, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mv { position: relative; padding: clamp(24px, 3vw, 36px); border-radius: var(--radio-l); background: var(--cielo); box-shadow: inset 0 0 0 1px rgba(15,69,83,.06); overflow: hidden; }
+.mv::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(244,192,138,.28), transparent 70%); pointer-events: none; }
+.mv-ico { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--petroleo); color: #fff; }
+.mv-ico svg { width: 24px; height: 24px; }
+.mv h3 { margin-top: 18px; font-size: 1.5rem; font-weight: 600; }
+.mv p { margin-top: 10px; color: var(--texto); font-size: 1.05rem; max-width: 36rem; }
+.valores-marca { margin-top: clamp(40px, 6vw, 72px); }
+.valores-lista { margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--petroleo); }
+.valores-lista li { padding: 20px 20px 4px 0; display: grid; gap: 6px; }
+.valores-lista li + li { padding-left: 20px; border-left: 1px solid var(--linea); }
+.valores-lista strong { font-size: 1.15rem; font-weight: 600; color: var(--petroleo); }
+.valores-lista span { color: var(--texto-suave); font-size: .97rem; }
+.voces { margin-top: clamp(40px, 6vw, 72px); }
+.voces-lista { margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.voz { margin: 0; padding: 24px; border-radius: var(--radio-s); background: var(--bruma); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.voz blockquote { margin: 0; font-size: 1.08rem; line-height: 1.5; color: var(--petroleo); }
+.voz figcaption { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--texto-suave); }
+.voz figcaption img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blanco); }
+.voz figcaption strong { display: block; color: var(--petroleo); font-weight: 500; }
+@media (max-width: 900px) {
+  .mision-vision, .voces-lista { grid-template-columns: 1fr; }
+  .valores-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .valores-lista li:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 480px) { .valores-lista { grid-template-columns: 1fr; } .valores-lista li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--linea); } }
+
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
 section[id] { scroll-margin-top: 76px; }
@@ -735,6 +775,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     <nav aria-label="Principal">
       <ul class="menu">
         <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#encuentra">Cómo empezar</a></li>
         <li><a href="#equipo">Equipo</a></li>
         <li><a href="#sedes">Sedes</a></li>
@@ -816,6 +857,57 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         <li style="--v:10"><div class="fila"><span>Enfrentar poco a poco lo que evitas</span><span>53 %</span></div><div class="riel"><div class="relleno"></div></div></li>
         <li class="otro" style="--v:7"><div class="fila"><span>Principalmente conversar</span><span>37 %</span></div><div class="riel"><div class="relleno"></div></div></li>
       </ul>
+    </div>
+  </div>
+</section>
+<!-- ============ PROPÓSITO, MISIÓN, VISIÓN ============ -->
+<section class="esencia bloque" id="s-nosotros" aria-labelledby="titulo-esencia">
+  <div class="envoltura">
+    <h2 class="sr" id="titulo-esencia">Propósito, misión y visión</h2>
+    <div class="proposito aparece">
+      <p class="etiqueta-esencia">Nuestro propósito</p>
+      <p class="proposito-texto"><span>Que las personas en Lima accedan a salud mental de calidad sin estigma ni burocracia, en un espacio donde el bienestar mental se trata con la misma seriedad que la salud física.</span></p>
+    </div>
+
+    <div class="mision-vision aparece-lista">
+      <article class="mv">
+        <span class="mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span>
+        <h3>Misión</h3>
+        <p>Brindar psicoterapia basada en evidencia, cercana y accesible, presencial y virtual, con un acompañamiento integral: un diagnóstico claro, un plan hecho para cada persona y seguimiento constante, para lograr cambios concretos en su bienestar.</p>
+      </article>
+      <article class="mv">
+        <span class="mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <h3>Visión</h3>
+        <p>Ser el centro de psicología de referencia en Lima para quienes buscan terapia basada en evidencia con un trato humano, y acercar la salud mental de calidad a más personas, parejas y familias.</p>
+      </article>
+    </div>
+
+    <div class="valores-marca">
+      <p class="etiqueta-esencia">Lo que nos define</p>
+      <ul class="valores-lista aparece-lista">
+        <li><strong>Especializada</strong><span>Psicólogos con formación clínica, no coaches motivacionales.</span></li>
+        <li><strong>Accesible</strong><span>Un proceso claro desde el primer mensaje, sin laberintos.</span></li>
+        <li><strong>Humana</strong><span>Eres una persona, no un expediente.</span></li>
+        <li><strong>Transformadora</strong><span>Buscamos cambios concretos que puedas notar.</span></li>
+      </ul>
+    </div>
+
+    <div class="voces">
+      <p class="etiqueta-esencia">Por qué lo hacemos, en palabras del equipo</p>
+      <div class="voces-lista aparece-lista">
+        <figure class="voz">
+          <blockquote>“Lograr dar acceso y visibilidad a la salud mental de calidad.”</blockquote>
+          <figcaption><img src="img/marcell-zarate.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Marcell Zárate</strong>Psicóloga y psicoterapeuta</span></figcaption>
+        </figure>
+        <figure class="voz">
+          <blockquote>“Crear puentes hacia las distintas poblaciones que requieren de un servicio de salud mental digno y accesible.”</blockquote>
+          <figcaption><img src="img/alejandro-alfaro.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Alejandro Alfaro</strong>Psicólogo y psicoterapeuta</span></figcaption>
+        </figure>
+        <figure class="voz">
+          <blockquote>“Que cada persona, pareja o familia encuentre un lugar seguro para sanar, crecer y reconectarse con su bienestar.”</blockquote>
+          <figcaption><img src="img/miguel-mallqui.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Miguel Mallqui</strong>Psicólogo y psicoterapeuta</span></figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
@@ -1372,7 +1464,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     if (location.hash === "#" + nombre) mostrarVista(nombre);
     else location.hash = nombre;
   }
-  const ANCLAS_INICIO = { preguntas: "s-preguntas" };
+  const ANCLAS_INICIO = { preguntas: "s-preguntas", nosotros: "s-nosotros" };
   function irAncla(h) {
     mostrarVista("inicio", { scroll: false }).then(() => {
       const el = document.getElementById(ANCLAS_INICIO[h]);
