@@ -6,6 +6,7 @@
 <title>Mente Efectiva · Psicólogos en San Borja y online</title>
 <meta name="description" content="Centro de psicología en San Borja, Lima. Terapia individual y de pareja, presencial y virtual, con psicólogos clínicos. Primera consulta desde S/ 50. Agenda por WhatsApp.">
 <meta name="theme-color" content="#0F4553">
+<meta name="claude:viewport-fit-sides" content="cover">
 <meta property="og:title" content="Mente Efectiva · Centro de Psicología en San Borja">
 <meta property="og:description" content="Terapia individual y de pareja, presencial en San Borja y virtual. Primera consulta desde S/ 50.">
 <meta property="og:type" content="website">
@@ -90,7 +91,8 @@ h2 { font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
 h3 { font-weight: 500; font-size: 1.25rem; letter-spacing: -0.01em; }
 p { margin: 0; }
 
-.envoltura { max-width: var(--ancho); margin: 0 auto; padding-inline: var(--gutter); }
+.envoltura { max-width: var(--ancho); margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--cielo); }
 .bloque { padding-block: clamp(72px, 10vw, 128px); }
 .intro { max-width: 40rem; }
 .intro p { margin-top: 18px; color: var(--texto-suave); font-size: 1.125rem; }
@@ -116,7 +118,7 @@ p { margin: 0; }
 
 /* ---------- Cabecera ---------- */
 .cabecera {
-  position: sticky; top: 0; z-index: 40;
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 40;
   background: rgba(245, 249, 248, .86);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
@@ -336,7 +338,7 @@ p { margin: 0; }
 
 /* ---------- WhatsApp flotante (móvil) ---------- */
 .flotante {
-  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 50;
   display: none; align-items: center; gap: 10px;
   min-height: 56px; padding: 0 22px 0 18px; border-radius: 999px;
   background: var(--petroleo); color: #fff; text-decoration: none; font-weight: 500;
@@ -425,10 +427,10 @@ p { margin: 0; }
         <strong id="precio-monto">S/ 50</strong>
       </div>
 
-      <button class="boton boton-principal" type="submit">
+      <a class="boton boton-principal" data-wa="form" href="https://wa.me/51901309473">
         <svg aria-hidden="true"><use href="#i-wa"/></svg>
         Escribir por WhatsApp
-      </button>
+      </a>
       <p class="nota">Te respondemos con horarios disponibles. Tu mensaje es confidencial.</p>
     </form>
   </div>
@@ -779,16 +781,17 @@ p { margin: 0; }
     etiqueta.textContent = `Primera consulta individual ${modo}`;
     monto.textContent = `S/ ${precios[modo]}`;
   }
-  form.addEventListener("change", (e) => { if (e.target.name === "modo") { actualizarPrecio(); sincronizarModo(e.target.value, false); } });
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    window.open(wa(mensajeDesdeFormulario()), "_blank", "noopener");
+  form.addEventListener("change", (e) => {
+    if (e.target.name === "modo") { actualizarPrecio(); sincronizarModo(e.target.value, false); }
+    else actualizarEnlaces();
   });
+  form.addEventListener("submit", (e) => e.preventDefault());
 
   // Enlaces de WhatsApp con mensaje prellenado
   let modoActual = "virtual";
   const textos = {
     "": () => "Hola, quisiera información para agendar una consulta.",
+    form: mensajeDesdeFormulario,
     individual: () => `Hola, quisiera agendar una primera consulta individual ${modoActual}.`,
     pareja: () => `Hola, quisiéramos agendar una primera consulta de pareja ${modoActual}.`,
     paquetes: () => "Hola, quisiera información sobre los paquetes de terapia.",
