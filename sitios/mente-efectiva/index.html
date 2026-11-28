@@ -145,7 +145,14 @@ p { margin: 0; }
 .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px; background: var(--marea); transform: scaleX(0); transform-origin: left; transition: transform var(--t-medio) var(--ease-salida); }
 .menu a:hover::after { transform: scaleX(1); }
 .cabecera .boton { min-height: 44px; padding: 0 20px; font-size: .95rem; }
-@media (max-width: 900px) { .menu { display: none; } }
+@media (max-width: 900px) {
+  .cabecera .envoltura { flex-wrap: wrap; height: auto; padding-block: 10px 0; row-gap: 4px; }
+  .cabecera nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .cabecera nav::-webkit-scrollbar { display: none; }
+  .menu { gap: 22px; white-space: nowrap; padding: 6px 24px 10px 0; }
+  .menu a { font-size: .92rem; display: inline-block; padding: 6px 0; }
+  .menu a::after { bottom: 0; }
+}
 .cabecera .corto { display: none; }
 @media (max-width: 520px) { .cabecera .largo { display: none; } .cabecera .corto { display: inline; } .logo span { font-size: 1.05rem; } }
 
@@ -212,6 +219,36 @@ p { margin: 0; }
 @keyframes vaiven { from { transform: translateY(calc(var(--bob) * -1px)); } to { transform: translateY(calc(var(--bob) * 1px)); } }
 .destellos ellipse { opacity: 0; animation: destello 3.2s ease-in-out infinite; animation-delay: var(--dd); }
 @keyframes destello { 0%, 100% { opacity: 0; } 40%, 60% { opacity: .85; } }
+
+/* ---------- Vistas ---------- */
+.vista[hidden] { display: none; }
+.vista.entrando-vista { animation: vistaEntra 560ms var(--ease-salida) both; }
+@keyframes vistaEntra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.vista:not([data-vista="inicio"]) > section:first-child { padding-top: clamp(48px, 7vw, 88px); }
+.menu a[aria-current="page"] { color: var(--petroleo); font-weight: 500; }
+.menu a[aria-current="page"]::after { transform: scaleX(1); }
+body.en-encuentra #cierre-compartido { display: none; }
+
+/* ---------- Explora (accesos del inicio) ---------- */
+.explora-rejilla { margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.acceso { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: var(--radio-l); background: var(--blanco); text-decoration: none; color: var(--texto); box-shadow: 0 0 0 1px rgba(15,69,83,.07); transition: transform var(--t-medio) var(--ease-salida), box-shadow var(--t-medio); }
+.acceso:hover { transform: translateY(-5px); box-shadow: 0 26px 44px -30px rgba(15,69,83,.55), 0 0 0 1px rgba(15,69,83,.1); color: var(--texto); }
+.acceso-titulo { font-size: 1.3rem; font-weight: 600; color: var(--petroleo); letter-spacing: -0.015em; margin-top: 8px; }
+.acceso-texto { color: var(--texto-suave); font-size: .98rem; }
+.acceso-ir { margin-top: auto; padding-top: 8px; color: var(--marea); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.acceso-ir::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); transition: transform var(--t-medio) var(--ease-salida); }
+.acceso:hover .acceso-ir::after { transform: translateX(5px) rotate(45deg); }
+.caras { display: flex; height: 56px; align-items: center; }
+.caras img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 3px solid var(--blanco); margin-left: -12px; box-shadow: 0 6px 12px -8px rgba(15,69,83,.6); transition: transform var(--t-medio) var(--ease-salida); }
+.caras img:first-child { margin-left: 0; }
+.acceso:hover .caras img { transform: translateY(-4px); }
+.acceso:hover .caras img:nth-child(2) { transition-delay: 40ms; } .acceso:hover .caras img:nth-child(3) { transition-delay: 80ms; } .acceso:hover .caras img:nth-child(4) { transition-delay: 120ms; } .acceso:hover .caras img:nth-child(5) { transition-delay: 160ms; } .acceso:hover .caras img:nth-child(6) { transition-delay: 200ms; }
+.mini-mapa { display: block; height: 56px; width: 120px; border-radius: 12px; overflow: hidden; background: #DDEBE8; }
+.mini-mapa svg { width: 100%; height: 100%; }
+.burbujas { display: flex; flex-direction: column; gap: 6px; height: 56px; justify-content: center; }
+.burbujas span { align-self: flex-start; font-size: .78rem; padding: 4px 10px; border-radius: 12px 12px 12px 4px; background: var(--bruma); color: var(--petroleo); }
+.burbujas span + span { align-self: flex-end; border-radius: 12px 12px 4px 12px; background: var(--petroleo); color: #fff; }
+@media (max-width: 900px) { .explora-rejilla { grid-template-columns: 1fr; } }
 
 /* ---------- Encuentra (cuestionario) ---------- */
 .encuentra { background: var(--bruma); }
@@ -565,6 +602,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </a>
     <nav aria-label="Principal">
       <ul class="menu">
+        <li><a href="#inicio">Inicio</a></li>
         <li><a href="#encuentra">Cómo empezar</a></li>
         <li><a href="#equipo">Equipo</a></li>
         <li><a href="#sedes">Sedes</a></li>
@@ -577,8 +615,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
 <main id="contenido">
 
+<div class="vista" data-vista="inicio" data-titulo="Inicio">
 <!-- ============ HERO ============ -->
-<section class="hero" id="inicio" aria-labelledby="titulo-hero">
+<section class="hero" id="s-inicio" aria-labelledby="titulo-hero">
   <div class="envoltura">
     <div class="hero-texto">
     <h1 id="titulo-hero" data-palabras>Hablar con alguien también es cuidarte.</h1>
@@ -625,9 +664,98 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </svg>
   </div>
 </section>
+<!-- ============ SIN JUICIOS ============ -->
+<section class="escucha bloque" aria-labelledby="titulo-escucha">
+  <div class="envoltura">
+    <div class="aparece">
+      <h2 id="titulo-escucha">Aquí te escuchan sin juzgarte</h2>
+      <div class="cifra" aria-hidden="true"><span class="numero" id="cifra" data-meta="5.0">5.0</span><span class="de">de 5</span></div>
+      <div class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></div>
+      <p class="cifra-texto"><span class="sr">5.0 de 5. </span>Es la nota que nos dan nuestros pacientes en «me siento escuchado/a, respetado/a y sin ser juzgado/a».</p>
+      <p class="fuente">Encuesta «Evaluación de tu proceso terapéutico», 19 respuestas, noviembre de 2026.</p>
+    </div>
+    <div class="sesion aparece">
+      <h3>Una terapia activa, no solo conversación</h3>
+      <p>Porcentaje de pacientes que dicen hacer esto en sesión. En cada proceso hay ejercicios, registros y tareas para tu semana.</p>
+      <ul class="barras">
+        <li style="--v:13"><div class="fila"><span>Identificar lo que valoras</span><span>68 %</span></div><div class="riel"><div class="relleno"></div></div></li>
+        <li style="--v:12"><div class="fila"><span>Practicar habilidades nuevas</span><span>63 %</span></div><div class="riel"><div class="relleno"></div></div></li>
+        <li style="--v:11"><div class="fila"><span>Llevar registros entre sesiones</span><span>58 %</span></div><div class="riel"><div class="relleno"></div></div></li>
+        <li style="--v:10"><div class="fila"><span>Enfrentar poco a poco lo que evitas</span><span>53 %</span></div><div class="riel"><div class="relleno"></div></div></li>
+        <li class="otro" style="--v:7"><div class="fila"><span>Principalmente conversar</span><span>37 %</span></div><div class="riel"><div class="relleno"></div></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ============ MITOS ============ -->
+<section class="mitos bloque" aria-labelledby="titulo-mitos">
+  <div class="envoltura">
+    <div class="intro aparece">
+      <h2 id="titulo-mitos">Lo que se dice de ir al psicólogo</h2>
+      <p>Toca cada tarjeta para ver qué pasa en realidad.</p>
+    </div>
+    <div class="mitos-lista aparece-lista">
+      <button class="giro" type="button" aria-pressed="false">
+        <span class="caras">
+          <span class="cara frente"><span class="rotulo">Se dice</span><span class="frase">“La terapia es solo para crisis.”</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Ver la realidad</span></span>
+          <span class="cara reverso"><span class="rotulo">En realidad</span><span class="frase">También es para entenderte mejor, decidir con más claridad o tener un espacio solo para ti.</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Volver</span></span>
+        </span>
+      </button>
+      <button class="giro" type="button" aria-pressed="false">
+        <span class="caras">
+          <span class="cara frente"><span class="rotulo">Se dice</span><span class="frase">“Ir al psicólogo es de débiles.”</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Ver la realidad</span></span>
+          <span class="cara reverso"><span class="rotulo">En realidad</span><span class="frase">Pedir ayuda es una decisión valiente y una forma de cuidarte.</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Volver</span></span>
+        </span>
+      </button>
+      <button class="giro" type="button" aria-pressed="false">
+        <span class="caras">
+          <span class="cara frente"><span class="rotulo">Se dice</span><span class="frase">“Si recaíste, perdiste todo tu avance.”</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Ver la realidad</span></span>
+          <span class="cara reverso"><span class="rotulo">En realidad</span><span class="frase">El proceso no es lineal. Lo que aprendiste sigue contigo.</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Volver</span></span>
+        </span>
+      </button>
+      <button class="giro" type="button" aria-pressed="false">
+        <span class="caras">
+          <span class="cara frente"><span class="rotulo">Se dice</span><span class="frase">“La terapia dura años.”</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Ver la realidad</span></span>
+          <span class="cara reverso"><span class="rotulo">En realidad</span><span class="frase">Cada proceso tiene su ritmo, y los objetivos se definen contigo desde la primera sesión.</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Volver</span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+<!-- ============ EXPLORA ============ -->
+<section class="explora bloque" aria-labelledby="titulo-explora">
+  <div class="envoltura">
+    <div class="intro aparece">
+      <h2 id="titulo-explora">Conócenos con calma</h2>
+      <p>Todo lo demás está a un toque, cuando lo necesites.</p>
+    </div>
+    <div class="explora-rejilla aparece-lista">
+      <a class="acceso" href="#equipo">
+        <span class="caras" aria-hidden="true"><img src="img/andrea-arias.webp" alt="" width="44" height="44"><img src="img/marcell-zarate.webp" alt="" width="44" height="44"><img src="img/cristina-chuquizuta.webp" alt="" width="44" height="44"><img src="img/alejandro-alfaro.webp" alt="" width="44" height="44"><img src="img/miguel-mallqui.webp" alt="" width="44" height="44"><img src="img/cesar-rojas.webp" alt="" width="44" height="44"></span>
+        <span class="acceso-titulo">El equipo</span>
+        <span class="acceso-texto">Seis psicólogos y psicoterapeutas. Filtra por niños, adolescentes, adultos o parejas.</span>
+        <span class="acceso-ir">Conocer al equipo</span>
+      </a>
+      <a class="acceso" href="#sedes">
+        <span class="mini-mapa" aria-hidden="true"><svg viewBox="0 0 120 56"><path d="M0 0 C 18 14 30 30 38 56 H0Z" fill="#2A7484"/><path d="M0 0 C 18 14 30 30 38 56" fill="none" stroke="#F4E2C6" stroke-width="2"/><path d="M38 14 H120" stroke="#fff" stroke-width="3"/><path d="M80 0 V56" stroke="#fff" stroke-width="2.5"/><g fill="#0F4553"><circle cx="50" cy="8" r="4"/><circle cx="86" cy="18" r="4"/><circle cx="58" cy="32" r="4"/><circle cx="62" cy="48" r="4"/></g></svg></span>
+        <span class="acceso-titulo">Las sedes</span>
+        <span class="acceso-texto">Barranco, Jesús María, Miraflores y San Borja, o por videollamada.</span>
+        <span class="acceso-ir">Ver el mapa</span>
+      </a>
+      <a class="acceso" href="#preguntas">
+        <span class="burbujas" aria-hidden="true"><span>¿Cómo es la primera sesión?</span><span>¿Puedo cambiar de terapeuta?</span></span>
+        <span class="acceso-titulo">Preguntas frecuentes</span>
+        <span class="acceso-texto">Primera sesión, modalidad virtual, horarios y cómo reprogramar.</span>
+        <span class="acceso-ir">Ver las preguntas</span>
+      </a>
+    </div>
+  </div>
+</section>
+</div>
 
+<div class="vista" data-vista="encuentra" data-titulo="Encuentra a tu psicólogo/a" hidden>
 <!-- ============ ENCUENTRA A TU PSICÓLOGO/A ============ -->
-<section class="encuentra bloque" id="encuentra" aria-labelledby="titulo-encuentra">
+<section class="encuentra bloque" id="s-encuentra" aria-labelledby="titulo-encuentra">
   <div class="envoltura">
     <div class="intro aparece">
       <h2 id="titulo-encuentra">Encuentra a tu psicólogo/a</h2>
@@ -728,69 +856,11 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </form>
   </div>
 </section>
+</div>
 
-<!-- ============ SIN JUICIOS ============ -->
-<section class="escucha bloque" aria-labelledby="titulo-escucha">
-  <div class="envoltura">
-    <div class="aparece">
-      <h2 id="titulo-escucha">Aquí te escuchan sin juzgarte</h2>
-      <div class="cifra" aria-hidden="true"><span class="numero" id="cifra" data-meta="5.0">5.0</span><span class="de">de 5</span></div>
-      <div class="estrellas" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></div>
-      <p class="cifra-texto"><span class="sr">5.0 de 5. </span>Es la nota que nos dan nuestros pacientes en «me siento escuchado/a, respetado/a y sin ser juzgado/a».</p>
-      <p class="fuente">Encuesta «Evaluación de tu proceso terapéutico», 19 respuestas, noviembre de 2026.</p>
-    </div>
-    <div class="sesion aparece">
-      <h3>Una terapia activa, no solo conversación</h3>
-      <p>Porcentaje de pacientes que dicen hacer esto en sesión. En cada proceso hay ejercicios, registros y tareas para tu semana.</p>
-      <ul class="barras">
-        <li style="--v:13"><div class="fila"><span>Identificar lo que valoras</span><span>68 %</span></div><div class="riel"><div class="relleno"></div></div></li>
-        <li style="--v:12"><div class="fila"><span>Practicar habilidades nuevas</span><span>63 %</span></div><div class="riel"><div class="relleno"></div></div></li>
-        <li style="--v:11"><div class="fila"><span>Llevar registros entre sesiones</span><span>58 %</span></div><div class="riel"><div class="relleno"></div></div></li>
-        <li style="--v:10"><div class="fila"><span>Enfrentar poco a poco lo que evitas</span><span>53 %</span></div><div class="riel"><div class="relleno"></div></div></li>
-        <li class="otro" style="--v:7"><div class="fila"><span>Principalmente conversar</span><span>37 %</span></div><div class="riel"><div class="relleno"></div></div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ============ MITOS ============ -->
-<section class="mitos bloque" aria-labelledby="titulo-mitos">
-  <div class="envoltura">
-    <div class="intro aparece">
-      <h2 id="titulo-mitos">Lo que se dice de ir al psicólogo</h2>
-      <p>Toca cada tarjeta para ver qué pasa en realidad.</p>
-    </div>
-    <div class="mitos-lista aparece-lista">
-      <button class="giro" type="button" aria-pressed="false">
-        <span class="caras">
-          <span class="cara frente"><span class="rotulo">Se dice</span><span class="frase">“La terapia es solo para crisis.”</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Ver la realidad</span></span>
-          <span class="cara reverso"><span class="rotulo">En realidad</span><span class="frase">También es para entenderte mejor, decidir con más claridad o tener un espacio solo para ti.</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Volver</span></span>
-        </span>
-      </button>
-      <button class="giro" type="button" aria-pressed="false">
-        <span class="caras">
-          <span class="cara frente"><span class="rotulo">Se dice</span><span class="frase">“Ir al psicólogo es de débiles.”</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Ver la realidad</span></span>
-          <span class="cara reverso"><span class="rotulo">En realidad</span><span class="frase">Pedir ayuda es una decisión valiente y una forma de cuidarte.</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Volver</span></span>
-        </span>
-      </button>
-      <button class="giro" type="button" aria-pressed="false">
-        <span class="caras">
-          <span class="cara frente"><span class="rotulo">Se dice</span><span class="frase">“Si recaíste, perdiste todo tu avance.”</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Ver la realidad</span></span>
-          <span class="cara reverso"><span class="rotulo">En realidad</span><span class="frase">El proceso no es lineal. Lo que aprendiste sigue contigo.</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Volver</span></span>
-        </span>
-      </button>
-      <button class="giro" type="button" aria-pressed="false">
-        <span class="caras">
-          <span class="cara frente"><span class="rotulo">Se dice</span><span class="frase">“La terapia dura años.”</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Ver la realidad</span></span>
-          <span class="cara reverso"><span class="rotulo">En realidad</span><span class="frase">Cada proceso tiene su ritmo, y los objetivos se definen contigo desde la primera sesión.</span><span class="accion"><svg aria-hidden="true"><use href="#i-giro"/></svg>Volver</span></span>
-        </span>
-      </button>
-    </div>
-  </div>
-</section>
-
+<div class="vista" data-vista="equipo" data-titulo="Equipo" hidden>
 <!-- ============ EQUIPO ============ -->
-<section class="bloque" id="equipo" aria-labelledby="titulo-equipo">
+<section class="bloque" id="s-equipo" aria-labelledby="titulo-equipo">
   <div class="envoltura">
     <div class="intro aparece">
       <h2 id="titulo-equipo">Conoce al equipo</h2>
@@ -862,9 +932,11 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </div>
   </div>
 </section>
+</div>
 
+<div class="vista" data-vista="sedes" data-titulo="Sedes" hidden>
 <!-- ============ SEDES ============ -->
-<section class="sedes bloque" id="sedes" aria-labelledby="titulo-sedes">
+<section class="sedes bloque" id="s-sedes" aria-labelledby="titulo-sedes">
   <div class="envoltura">
     <div class="intro aparece">
       <h2 id="titulo-sedes">Cuatro sedes en Lima, o desde tu casa</h2>
@@ -938,9 +1010,11 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     <p class="aviso-horario aparece"><span><strong>De 9:00 a. m. a 9:00 p. m.</strong> en todas las sedes y en la central.</span><span>La central no atiende los feriados de diciembre.</span></p>
   </div>
 </section>
+</div>
 
+<div class="vista" data-vista="preguntas" data-titulo="Preguntas frecuentes" hidden>
 <!-- ============ PREGUNTAS ============ -->
-<section class="preguntas bloque" id="preguntas" aria-labelledby="titulo-preguntas">
+<section class="preguntas bloque" id="s-preguntas" aria-labelledby="titulo-preguntas">
   <div class="envoltura">
     <div class="intro aparece">
       <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
@@ -987,7 +1061,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </div>
   </div>
 </section>
+</div>
 
+<div id="cierre-compartido">
 <!-- ============ CIERRE ============ -->
 <section class="cierre bloque" aria-labelledby="titulo-cierre">
   <div class="envoltura aparece">
@@ -1003,6 +1079,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </svg>
   </div>
 </section>
+</div>
 
 </main>
 
@@ -1059,6 +1136,35 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     document.body.classList.add("listo");
     document.body.classList.remove("cargando");
   }));
+
+
+  /* ---------- Vistas (una sección por pantalla) ---------- */
+  const VISTAS = $$(".vista").map((v) => v.dataset.vista);
+  const tituloBase = document.title;
+  let vistaActual = null;
+  function mostrarVista(nombre, opciones = {}) {
+    if (!VISTAS.includes(nombre)) nombre = "inicio";
+    const cambiar = () => {
+      $$(".vista").forEach((v) => { v.hidden = v.dataset.vista !== nombre; v.classList.remove("entrando-vista"); });
+      const v = $(`.vista[data-vista="${nombre}"]`);
+      if (!reducido && vistaActual !== null && !document.startViewTransition) { void v.offsetWidth; v.classList.add("entrando-vista"); }
+      $$(".menu a").forEach((a) => { if (a.getAttribute("href") === "#" + nombre) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      document.body.classList.toggle("en-encuentra", nombre === "encuentra");
+      document.title = nombre === "inicio" ? tituloBase : `${v.dataset.titulo} · Mente Efectiva`;
+      if (opciones.scroll !== false) window.scrollTo(0, 0);
+      vistaActual = nombre;
+      if (typeof alDesplazar === "function") alDesplazar();
+    };
+    if (vistaActual !== null && vistaActual !== nombre && document.startViewTransition && !reducido) document.startViewTransition(cambiar); else cambiar();
+  }
+  function irVista(nombre) {
+    if (location.hash === "#" + nombre) mostrarVista(nombre);
+    else location.hash = nombre;
+  }
+  window.addEventListener("hashchange", () => {
+    const h = location.hash.slice(1);
+    if (VISTAS.includes(h) || h === "") mostrarVista(h || "inicio");
+  });
 
   /* ---------- Cuestionario ---------- */
   const form = $("#cuestionario");
@@ -1200,7 +1306,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     const radio = $("#" + b.dataset.elegir);
     radio.closest(".persona").hidden = false;
     radio.checked = true;
-    $("#encuentra").scrollIntoView({ behavior: reducido ? "auto" : "smooth" });
+    irVista("encuentra");
     const destino = !valor("quien") ? 1 : !valores("motivo").length ? 2 : 4;
     setTimeout(() => irA(destino), reducido ? 0 : 500);
   }));
@@ -1289,7 +1395,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     const b = e.target.closest("[data-agendar]"); if (!b) return;
     const radio = $$('input[name="lugar"]', form).find((r) => r.value === b.dataset.agendar);
     if (radio) radio.checked = true;
-    $("#encuentra").scrollIntoView({ behavior: reducido ? "auto" : "smooth" });
+    irVista("encuentra");
     setTimeout(() => irA(!valor("quien") ? 1 : !valores("motivo").length ? 2 : !valor("profesional") ? 3 : 4), reducido ? 0 : 500);
   });
   mostrarSede("barranco", { zoom: false });
@@ -1333,6 +1439,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   };
   window.addEventListener("scroll", alDesplazar, { passive: true });
   alDesplazar();
+  mostrarVista(location.hash.slice(1) || "inicio", { scroll: false });
 
   $("#anio").textContent = new Date().getFullYear();
 })();
