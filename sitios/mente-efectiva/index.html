@@ -174,20 +174,31 @@ p { margin: 0; }
 @keyframes deriva { from { transform: translateX(0); } to { transform: translateX(var(--dx, -60px)); } }
 
 
-/* Guía de respiración (solo escritorio) */
-.hero .envoltura { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: center; }
-.respira { justify-self: center; display: grid; justify-items: center; gap: 22px; }
-.respira .aro-caja { position: relative; width: clamp(220px, 24vw, 320px); aspect-ratio: 1; display: grid; place-items: center; }
-.respira .aro { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--marea-clara); animation: inhalar 10s ease-in-out infinite; }
-.respira .aro:nth-child(2) { inset: 12%; border-color: var(--marea); opacity: .6; animation-delay: .25s; }
-.respira .aro:nth-child(3) { inset: 26%; background: radial-gradient(circle at 40% 35%, var(--blanco), var(--bruma)); border: 0; box-shadow: 0 20px 50px -20px rgba(15,69,83,.45); animation-delay: .5s; }
-@keyframes inhalar { 0%, 100% { transform: scale(.82); } 40%, 50% { transform: scale(1); } }
-.respira .palabra-guia { position: relative; font-weight: 500; font-size: 1.15rem; color: var(--petroleo); height: 1.6em; width: 7em; text-align: center; }
+/* Guía de respiración rodeada por el equipo */
+.hero .envoltura { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; }
+.respira { justify-self: center; display: grid; justify-items: center; gap: 26px; }
+.respira .aro-caja { --tam: clamp(320px, 33vw, 440px); --foto: clamp(60px, 5.6vw, 78px); position: relative; width: var(--tam); aspect-ratio: 1; display: grid; place-items: center; }
+.respira .aro { position: absolute; border-radius: 50%; animation: inhalar 10s ease-in-out infinite; }
+.respira .aro-1 { inset: 9%; border: 1.5px dashed var(--marea-clara); }
+.respira .aro-2 { inset: 21%; background: radial-gradient(circle, rgba(244,192,138,.28), rgba(244,192,138,0) 70%); animation-delay: .2s; }
+.respira .aro-3 { inset: 29%; background: radial-gradient(circle at 38% 32%, #FFF8EE, var(--amanecer-claro) 55%, var(--amanecer)); box-shadow: 0 26px 60px -22px rgba(212,140,70,.65), inset 0 -10px 30px rgba(255,255,255,.5); animation-delay: .35s; }
+@keyframes inhalar { 0%, 100% { transform: scale(.84); } 40%, 50% { transform: scale(1); } }
+.respira .palabra-guia { position: relative; font-weight: 600; font-size: clamp(1.25rem, 1.8vw, 1.6rem); letter-spacing: -0.02em; color: var(--petroleo-hondo); height: 1.5em; width: 7em; text-align: center; }
 .respira .palabra-guia span { position: absolute; inset: 0; animation: guia 10s ease-in-out infinite; }
 .respira .palabra-guia span + span { animation-delay: -5s; }
 @keyframes guia { 0%, 40% { opacity: 1; transform: none; } 48%, 92% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
-.respira p { font-size: .92rem; color: var(--texto-suave); text-align: center; max-width: 16rem; }
-@media (max-width: 900px) { .hero .envoltura { grid-template-columns: 1fr; } .respira { display: none; } }
+.orbita { position: absolute; inset: 0; animation: orbitar 80s linear infinite; }
+.respira:hover .orbita, .respira:hover .orbita img { animation-play-state: paused; }
+.orbita .cara-eq { position: absolute; left: 50%; top: 50%; width: var(--foto); height: var(--foto); margin: calc(var(--foto) / -2); transform: rotate(var(--a)) translateY(calc(var(--tam) / -2 + var(--foto) / 2)) rotate(calc(var(--a) * -1)); }
+.orbita img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--blanco); box-shadow: 0 12px 26px -12px rgba(15,69,83,.55); background: var(--bruma); animation: orbitar 80s linear infinite reverse; }
+@keyframes orbitar { to { transform: rotate(360deg); } }
+.respira p { font-size: .98rem; color: var(--texto); text-align: center; max-width: 22rem; }
+.respira p strong { font-weight: 500; color: var(--petroleo); }
+@media (max-width: 900px) {
+  .hero .envoltura { grid-template-columns: 1fr; }
+  .respira { justify-self: center; margin-top: 8px; }
+  .respira .aro-caja { --tam: min(300px, 82vw); --foto: 54px; }
+}
 @media (prefers-reduced-motion: reduce) { .respira .palabra-guia span + span { display: none; } }
 
 /* ---------- Encuentra (cuestionario) ---------- */
@@ -529,11 +540,12 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <li><svg aria-hidden="true"><use href="#i-reloj"/></svg>De 9 a. m. a 9 p. m.</li>
     </ul>
     </div>
-    <div class="respira entra" style="--i:13" aria-hidden="true">
-      <div class="aro-caja"><span class="aro"></span><span class="aro"></span><span class="aro"></span>
+    <div class="respira entra" style="--i:13">
+      <div class="aro-caja" aria-hidden="true"><span class="aro aro-1"></span><span class="aro aro-2"></span><span class="aro aro-3"></span>
+        <div class="orbita"><span class="cara-eq" style="--a:0deg"><img src="img/andrea-arias.webp" alt="" width="78" height="78"></span><span class="cara-eq" style="--a:60deg"><img src="img/marcell-zarate.webp" alt="" width="78" height="78"></span><span class="cara-eq" style="--a:120deg"><img src="img/cristina-chuquizuta.webp" alt="" width="78" height="78"></span><span class="cara-eq" style="--a:180deg"><img src="img/alejandro-alfaro.webp" alt="" width="78" height="78"></span><span class="cara-eq" style="--a:240deg"><img src="img/miguel-mallqui.webp" alt="" width="78" height="78"></span><span class="cara-eq" style="--a:300deg"><img src="img/cesar-rojas.webp" alt="" width="78" height="78"></span></div>
         <div class="palabra-guia"><span>Inhala</span><span>Exhala</span></div>
       </div>
-      <p>Respira con el círculo un momento antes de empezar.</p>
+      <p><strong>Seis psicólogos listos para escucharte.</strong> Respira con el círculo un momento antes de empezar.</p>
     </div>
   </div>
 
