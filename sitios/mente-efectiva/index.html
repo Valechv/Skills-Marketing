@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mente Efectiva · Psicólogos en San Borja y online</title>
+<meta name="description" content="Centro de psicología en San Borja, Lima. Terapia individual y de pareja, presencial y virtual, con psicólogos clínicos. Primera consulta desde S/ 50. Agenda por WhatsApp.">
+<meta name="theme-color" content="#0F4553">
+<meta property="og:title" content="Mente Efectiva · Centro de Psicología en San Borja">
+<meta property="og:description" content="Terapia individual y de pareja, presencial en San Borja y virtual. Primera consulta desde S/ 50.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "name": "Mente Efectiva",
+  "description": "Centro de psicología en San Borja, Lima. Terapia individual y de pareja, presencial y virtual.",
+  "telephone": "+51 901 309 473",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jr. Leonardo da Vinci 249",
+    "addressLocality": "San Borja",
+    "addressRegion": "Lima",
+    "addressCountry": "PE"
+  },
+  "priceRange": "S/ 50 – S/ 85",
+  "areaServed": "Lima"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"¿Cuál es la diferencia entre la consulta y la terapia?","acceptedAnswer":{"@type":"Answer","text":"La consulta es la primera sesión: el terapeuta conoce tu caso, te da observaciones y una orientación sobre el trabajo a realizar. La terapia es el proceso a profundidad, con sesiones continuas y un enfoque basado en evidencia, hasta alcanzar las metas que se propongan juntos."}},
+    {"@type":"Question","name":"¿Cuánto cuesta la primera consulta?","acceptedAnswer":{"@type":"Answer","text":"Consulta individual: S/ 65 presencial y S/ 50 virtual. Consulta de pareja: S/ 75 presencial y S/ 60 virtual."}},
+    {"@type":"Question","name":"¿Puedo reprogramar mi sesión?","acceptedAnswer":{"@type":"Answer","text":"Sí. Las sesiones virtuales se pueden reprogramar una vez sin costo avisando hasta 1 hora antes. Las presenciales, avisando con al menos 2 horas de anticipación."}}
+  ]
+}
+</script>
+
+<style>
+:root {
+  --petroleo: #0F4553;
+  --petroleo-hondo: #0A3340;
+  --marea: #2A7484;
+  --marea-clara: #8EC3C9;
+  --bruma: #E7F1EF;
+  --cielo: #F5F9F8;
+  --amanecer: #F4C08A;
+  --texto: #1F3A42;
+  --texto-suave: #4E6870;
+  --linea: #CFE0DD;
+  --blanco: #FFFFFF;
+
+  --radio-s: 10px;
+  --radio-l: 28px;
+  --ancho: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--cielo);
+  color: var(--texto);
+  font-family: "Lexend", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--marea); text-underline-offset: 3px; }
+a:hover { color: var(--petroleo); }
+:focus-visible { outline: 3px solid var(--marea); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2, h3 { color: var(--petroleo); line-height: 1.12; margin: 0; letter-spacing: -0.02em; }
+h1 { font-weight: 600; font-size: clamp(2.5rem, 6.2vw, 4.6rem); letter-spacing: -0.035em; }
+h2 { font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 2.75rem); }
+h3 { font-weight: 500; font-size: 1.25rem; letter-spacing: -0.01em; }
+p { margin: 0; }
+
+.envoltura { max-width: var(--ancho); margin: 0 auto; padding-inline: var(--gutter); }
+.bloque { padding-block: clamp(72px, 10vw, 128px); }
+.intro { max-width: 40rem; }
+.intro p { margin-top: 18px; color: var(--texto-suave); font-size: 1.125rem; }
+
+.saltar { position: absolute; left: -999px; top: 8px; background: var(--petroleo); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 100; }
+.saltar:focus { left: 8px; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px;
+  border-radius: 999px; border: 0;
+  font: 500 1rem/1 "Lexend", sans-serif;
+  text-decoration: none; cursor: pointer;
+  transition: background-color .2s, transform .2s;
+}
+.boton svg { width: 20px; height: 20px; flex: none; }
+.boton-principal { background: var(--petroleo); color: #fff; }
+.boton-principal:hover { background: var(--petroleo-hondo); color: #fff; }
+.boton-principal:active { transform: scale(.98); }
+.boton-secundario { background: transparent; color: var(--petroleo); box-shadow: inset 0 0 0 1.5px var(--petroleo); }
+.boton-secundario:hover { background: var(--bruma); color: var(--petroleo); }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(245, 249, 248, .86);
+  backdrop-filter: saturate(1.4) blur(12px);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+.cabecera.con-borde { border-bottom-color: var(--linea); }
+.cabecera .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 72px; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--petroleo); }
+.logo svg { width: 38px; height: 38px; }
+.logo span { white-space: nowrap; font-weight: 500; font-size: 1.2rem; letter-spacing: -0.02em; padding-left: 12px; border-left: 2px solid var(--petroleo); line-height: 1.1; }
+.menu { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+.menu a { color: var(--texto); text-decoration: none; font-weight: 400; font-size: .95rem; }
+.menu a:hover { color: var(--marea); }
+.cabecera .boton { min-height: 44px; padding: 0 20px; font-size: .95rem; }
+@media (max-width: 900px) { .menu { display: none; } }
+@media (max-width: 520px) { .cabecera .boton span.largo { display: none; } }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--cielo) 0%, #EEF5F3 60%, var(--bruma) 100%); }
+.hero .envoltura { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 72px); align-items: center; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(150px, 18vw, 230px); }
+.hero h1 { max-width: 11ch; }
+.hero .bajada { margin-top: 24px; font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--texto-suave); max-width: 32rem; }
+.hechos { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 32px 0 0; padding: 0; list-style: none; font-size: .95rem; color: var(--texto); }
+.hechos li { display: flex; align-items: center; gap: 8px; }
+.hechos svg { width: 18px; height: 18px; color: var(--marea); flex: none; }
+
+/* Tarjeta de primer paso (el elemento memorable) */
+.primer-paso {
+  background: var(--blanco);
+  border-radius: var(--radio-l);
+  padding: clamp(24px, 3vw, 36px);
+  box-shadow: 0 30px 60px -30px rgba(15, 69, 83, .35), 0 0 0 1px rgba(15, 69, 83, .06);
+}
+.primer-paso h2 { font-size: 1.45rem; font-weight: 500; letter-spacing: -0.015em; }
+.primer-paso > p { margin-top: 8px; color: var(--texto-suave); font-size: .98rem; }
+.temas { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; border: 0; }
+.temas legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.tema input { position: absolute; opacity: 0; pointer-events: none; }
+.tema label {
+  display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px;
+  border-radius: 999px; background: var(--bruma); color: var(--petroleo);
+  font-size: .95rem; font-weight: 400; cursor: pointer; user-select: none;
+  transition: background-color .18s, color .18s, box-shadow .18s;
+}
+.tema label:hover { box-shadow: inset 0 0 0 1.5px var(--marea-clara); }
+.tema input:checked + label { background: var(--petroleo); color: #fff; }
+.tema input:focus-visible + label { outline: 3px solid var(--marea); outline-offset: 2px; }
+.modalidad { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 22px; padding: 5px; background: var(--cielo); border-radius: 999px; border: 1px solid var(--linea); }
+.modalidad input { position: absolute; opacity: 0; pointer-events: none; }
+.modalidad label { display: flex; align-items: center; justify-content: center; min-height: 40px; border-radius: 999px; cursor: pointer; font-size: .93rem; color: var(--texto-suave); transition: background-color .18s, color .18s; }
+.modalidad input:checked + label { background: var(--blanco); color: var(--petroleo); font-weight: 500; box-shadow: 0 2px 8px rgba(15,69,83,.12); }
+.modalidad input:focus-visible + label { outline: 3px solid var(--marea); outline-offset: 1px; }
+.precio-vivo { margin-top: 18px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px dashed var(--linea); font-size: .95rem; color: var(--texto-suave); }
+.precio-vivo strong { white-space: nowrap; font-size: 1.6rem; font-weight: 600; color: var(--petroleo); letter-spacing: -0.02em; }
+.primer-paso .boton { width: 100%; margin-top: 18px; }
+.primer-paso .nota { margin-top: 12px; font-size: .85rem; color: var(--texto-suave); text-align: center; }
+
+/* Horizonte */
+.horizonte { position: absolute; inset: auto 0 0 0; z-index: 1; pointer-events: none; }
+.horizonte svg { width: 100%; height: clamp(180px, 24vw, 320px); }
+.sol { transform-box: fill-box; transform-origin: center; animation: amanecer 2.4s cubic-bezier(.2,.7,.2,1) .2s both; }
+@keyframes amanecer { from { transform: translateY(60%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sol { animation: none; } }
+
+@media (max-width: 900px) {
+  .hero .envoltura { grid-template-columns: 1fr; }
+  .hero h1 { max-width: 13ch; }
+}
+
+/* ---------- Mitos ---------- */
+.mitos { background: var(--bruma); }
+.mitos-lista { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.mito {
+  position: relative; text-align: left; width: 100%;
+  background: var(--blanco); border: 0; border-radius: var(--radio-s);
+  padding: 28px 28px 26px; cursor: pointer; font: inherit; color: inherit;
+  display: grid; grid-template-rows: auto 1fr; min-height: 210px;
+  box-shadow: 0 0 0 1px rgba(15,69,83,.06);
+  transition: box-shadow .2s;
+}
+.mito:hover { box-shadow: 0 0 0 1.5px var(--marea-clara); }
+.mito .etiqueta { font-size: .85rem; font-weight: 500; color: var(--texto-suave); display: flex; justify-content: space-between; align-items: center; }
+.mito .etiqueta .girar { font-weight: 400; color: var(--marea); }
+.mito .cara { margin-top: 14px; }
+.mito .frase { font-size: clamp(1.3rem, 2.2vw, 1.6rem); font-weight: 500; color: var(--petroleo); line-height: 1.25; letter-spacing: -0.015em; }
+.mito .frase.tachada { text-decoration: line-through; text-decoration-color: rgba(15,69,83,.35); text-decoration-thickness: 2px; }
+.mito .realidad { display: none; font-size: 1.1rem; line-height: 1.55; color: var(--texto); }
+.mito[aria-pressed="true"] { background: var(--petroleo); }
+.mito[aria-pressed="true"] .etiqueta, .mito[aria-pressed="true"] .etiqueta .girar { color: var(--marea-clara); }
+.mito[aria-pressed="true"] .mito-texto { display: none; }
+.mito[aria-pressed="true"] .realidad { display: block; color: #fff; animation: aparecer .35s ease both; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mito[aria-pressed="true"] .realidad { animation: none; } }
+@media (max-width: 720px) { .mitos-lista { grid-template-columns: 1fr; } .mito { min-height: 0; } }
+
+/* ---------- Proceso ---------- */
+.proceso-lista { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: paso; position: relative; }
+.proceso-lista::before { content: ""; position: absolute; left: 22px; right: 22px; top: 22px; height: 2px; background: repeating-linear-gradient(90deg, var(--marea-clara) 0 8px, transparent 8px 16px); }
+.paso { position: relative; padding-right: 28px; counter-increment: paso; }
+.paso::before {
+  content: counter(paso); position: relative; z-index: 1;
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  background: var(--cielo); box-shadow: inset 0 0 0 2px var(--marea); color: var(--petroleo);
+  font-weight: 600; font-size: 1.05rem;
+}
+.paso:first-child::before { background: var(--petroleo); color: #fff; box-shadow: none; }
+.paso h3 { margin-top: 22px; }
+.paso p { margin-top: 10px; color: var(--texto-suave); font-size: 1rem; }
+@media (max-width: 900px) {
+  .proceso-lista { grid-template-columns: 1fr; gap: 34px; }
+  .proceso-lista::before { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--marea-clara) 0 8px, transparent 8px 16px); }
+  .paso { padding: 0 0 0 70px; }
+  .paso::before { position: absolute; left: 0; top: 0; }
+  .paso h3 { margin-top: 8px; }
+}
+
+/* ---------- Qué trabajamos ---------- */
+.areas { background: var(--blanco); }
+.areas-rejilla { margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
+.area { border-top: 2px solid var(--petroleo); padding-top: 22px; }
+.area p { margin-top: 10px; color: var(--texto-suave); }
+.area ul { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.area li { font-size: .9rem; padding: 6px 12px; border-radius: 999px; background: var(--bruma); color: var(--petroleo); }
+@media (max-width: 900px) { .areas-rejilla { grid-template-columns: 1fr; } }
+
+/* ---------- Precios ---------- */
+.precios-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+.conmutador { display: inline-grid; grid-template-columns: 1fr 1fr; padding: 5px; background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; }
+.conmutador button { font: 400 .95rem "Lexend", sans-serif; border: 0; background: transparent; color: var(--texto-suave); min-height: 42px; padding: 0 22px; border-radius: 999px; cursor: pointer; }
+.conmutador button[aria-pressed="true"] { background: var(--petroleo); color: #fff; font-weight: 500; }
+.precios-rejilla { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 18px; align-items: stretch; }
+.plan { background: var(--blanco); border-radius: var(--radio-s); padding: 32px 28px; box-shadow: 0 0 0 1px rgba(15,69,83,.07); display: flex; flex-direction: column; }
+.plan .tipo { font-size: .95rem; color: var(--texto-suave); }
+.plan h3 { margin-top: 4px; font-size: 1.4rem; }
+.plan .monto { margin-top: 22px; font-size: 3rem; font-weight: 600; color: var(--petroleo); letter-spacing: -0.04em; line-height: 1; }
+.plan .monto small { font-size: 1.2rem; font-weight: 500; letter-spacing: 0; margin-right: 4px; }
+.plan .por { margin-top: 8px; font-size: .9rem; color: var(--texto-suave); }
+.plan ul { margin: 24px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: .97rem; }
+.plan li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
+.plan li svg { width: 18px; height: 18px; margin-top: 4px; color: var(--marea); }
+.plan .boton { margin-top: auto; }
+.plan ul + .boton { margin-top: 28px; }
+.plan-terapia { background: var(--petroleo); color: #E4EFEE; box-shadow: none; }
+.plan-terapia h3, .plan-terapia .monto { color: #fff; }
+.plan-terapia .tipo, .plan-terapia .por { color: var(--marea-clara); }
+.plan-terapia li svg { color: var(--amanecer); }
+.plan-terapia .tabla { margin-top: 22px; display: grid; gap: 0; }
+.plan-terapia .fila { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+.plan-terapia .fila strong { color: #fff; font-weight: 500; white-space: nowrap; }
+.plan-terapia .boton { background: var(--amanecer); color: var(--petroleo-hondo); }
+.plan-terapia .boton:hover { background: #F7CFA5; color: var(--petroleo-hondo); }
+.aclaracion { margin-top: 28px; max-width: 46rem; color: var(--texto-suave); font-size: .97rem; }
+@media (max-width: 960px) { .precios-rejilla { grid-template-columns: 1fr; } }
+
+/* ---------- Compromiso ---------- */
+.compromiso { background: var(--petroleo); color: #DCEBEA; position: relative; overflow: hidden; }
+.compromiso h2 { color: #fff; max-width: 18ch; }
+.compromiso .envoltura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.compromiso .cita { font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.55; font-weight: 300; color: #fff; margin-top: 28px; }
+.compromiso .firma { margin-top: 18px; color: var(--marea-clara); font-size: .95rem; }
+.valores { display: grid; gap: 0; margin: 0; }
+.valor { padding: 22px 0; border-top: 1px solid rgba(255,255,255,.16); display: grid; grid-template-columns: 9.5rem 1fr; gap: 20px; }
+.valor:last-child { border-bottom: 1px solid rgba(255,255,255,.16); }
+.valor dt { color: #fff; font-weight: 500; }
+.valor dd { margin: 0; color: #C5DCDB; }
+@media (max-width: 900px) { .compromiso .envoltura { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .valor { grid-template-columns: 1fr; gap: 4px; } }
+
+/* ---------- Preguntas ---------- */
+.preguntas .envoltura { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); }
+.preguntas .intro { position: sticky; top: 110px; align-self: start; }
+.faq details { border-bottom: 1px solid var(--linea); }
+.faq details:first-child { border-top: 1px solid var(--linea); }
+.faq summary { list-style: none; cursor: pointer; padding: 24px 44px 24px 0; position: relative; font-size: 1.1rem; font-weight: 500; color: var(--petroleo); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 14px; margin-top: -9px; border-right: 2px solid var(--marea); border-bottom: 2px solid var(--marea); transform: rotate(45deg); transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.faq .respuesta { padding: 0 0 26px; color: var(--texto); max-width: 40rem; }
+.faq .respuesta p + p { margin-top: 12px; }
+@media (max-width: 900px) { .preguntas .envoltura { grid-template-columns: 1fr; } .preguntas .intro { position: static; } }
+
+/* ---------- Ubicación ---------- */
+.ubicacion { background: var(--bruma); }
+.ubicacion .envoltura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+.datos { margin-top: 32px; display: grid; gap: 22px; }
+.dato { display: grid; grid-template-columns: 26px 1fr; gap: 14px; }
+.dato svg { width: 22px; height: 22px; color: var(--marea); margin-top: 3px; }
+.dato strong { display: block; color: var(--petroleo); font-weight: 500; }
+.dato span { color: var(--texto-suave); }
+.mapa { position: relative; aspect-ratio: 5 / 4; border-radius: var(--radio-l); overflow: hidden; background: #DDEBE8; }
+.mapa svg { width: 100%; height: 100%; }
+.mapa a.boton { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); white-space: nowrap; box-shadow: 0 10px 30px -10px rgba(15,69,83,.5); }
+.mapa a.boton:active { transform: translateX(-50%) scale(.98); }
+@media (max-width: 900px) { .ubicacion .envoltura { grid-template-columns: 1fr; } }
+
+/* ---------- Cierre ---------- */
+.cierre { text-align: center; position: relative; overflow: hidden; background: linear-gradient(180deg, var(--cielo), #FDF3E8); padding-bottom: clamp(140px, 16vw, 210px); }
+.cierre h2 { max-width: 16ch; margin-inline: auto; font-size: clamp(2.1rem, 4.6vw, 3.4rem); }
+.cierre p { margin: 20px auto 0; max-width: 34rem; color: var(--texto-suave); font-size: 1.125rem; }
+.cierre .acciones { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.cierre .horizonte svg { height: clamp(110px, 14vw, 180px); }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--petroleo-hondo); color: #B9D2D1; font-size: .95rem; padding-block: 56px 40px; }
+.pie .envoltura { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+.pie .logo { color: #fff; }
+.pie .logo span { border-left-color: #fff; }
+.pie h3 { color: #fff; font-size: 1rem; font-weight: 500; margin-bottom: 12px; }
+.pie a { color: #DCEBEA; }
+.pie a:hover { color: #fff; }
+.pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ayuda-urgente { grid-column: 1 / -1; margin-top: 8px; padding: 18px 20px; border-radius: var(--radio-s); background: rgba(255,255,255,.06); color: #DCEBEA; }
+.ayuda-urgente strong { color: #fff; font-weight: 500; }
+.legal { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; color: #8FB0B1; }
+@media (max-width: 800px) { .pie .envoltura { grid-template-columns: 1fr; } }
+
+/* ---------- WhatsApp flotante (móvil) ---------- */
+.flotante {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  display: none; align-items: center; gap: 10px;
+  min-height: 56px; padding: 0 22px 0 18px; border-radius: 999px;
+  background: var(--petroleo); color: #fff; text-decoration: none; font-weight: 500;
+  box-shadow: 0 14px 30px -10px rgba(10, 51, 64, .6);
+  transform: translateY(calc(100% + 40px)); visibility: hidden; transition: transform .3s, visibility 0s .3s;
+}
+.flotante svg { width: 22px; height: 22px; }
+.flotante.visible { transform: none; visibility: visible; transition: transform .3s; }
+.flotante:hover { color: #fff; }
+@media (max-width: 900px) { .flotante { display: inline-flex; } }
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91A9.92 9.92 0 0 0 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.24c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48a.92.92 0 0 0-.67.31c-.23.25-.87.86-.87 2.09 0 1.23.9 2.42 1.02 2.59.12.16 1.77 2.7 4.28 3.79.6.26 1.07.41 1.43.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.2 4.2L19 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-pantalla" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 20h8M12 16.5V20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11h14M8 20.5v-3M16 20.5v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.5" cy="14.3" r="1" fill="currentColor"/><circle cx="15.5" cy="14.3" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#0F4553"/><path d="M4 27c6-6 13-7.5 20-3s14 3.5 20-2.5v6c-6 6-13 7-20 2.5S10 25 4 31Z" fill="#fff"/><path d="M6 35c6-4.5 12-5.2 18-2s12.5 2.5 18-1.5c-2.8 7.4-10 12.5-18 12.5-7.2 0-13.5-3.6-18-9Z" fill="#8EC3C9"/></symbol>
+</svg>
+
+<header class="cabecera" id="cabecera">
+  <div class="envoltura">
+    <a class="logo" href="#inicio" aria-label="Mente Efectiva, inicio">
+      <svg aria-hidden="true"><use href="#i-logo"/></svg>
+      <span>mente efectiva</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#que-trabajamos">Qué trabajamos</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+      </ul>
+    </nav>
+    <a class="boton boton-principal" data-wa href="https://wa.me/51901309473">
+      <svg aria-hidden="true"><use href="#i-wa"/></svg>
+      <span>Agendar <span class="largo">consulta</span></span>
+    </a>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio" aria-labelledby="titulo-hero">
+  <div class="envoltura">
+    <div>
+      <h1 id="titulo-hero">Hablar con alguien también es cuidarte.</h1>
+      <p class="bajada">Psicólogos clínicos en San Borja y online. Empiezas con una consulta de 45 a 50 minutos y sales con un diagnóstico claro y un plan hecho para ti.</p>
+      <ul class="hechos">
+        <li><svg aria-hidden="true"><use href="#i-pin"/></svg>Presencial en San Borja</li>
+        <li><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual por Google Meet</li>
+        <li><svg aria-hidden="true"><use href="#i-reloj"/></svg>De 9 am a 9 pm</li>
+      </ul>
+    </div>
+
+    <form class="primer-paso" id="primer-paso" aria-labelledby="titulo-paso">
+      <h2 id="titulo-paso">¿Qué te gustaría trabajar?</h2>
+      <p>Elige lo que más se acerque. Nos sirve para orientarte mejor; no tienes que tenerlo claro.</p>
+
+      <fieldset class="temas">
+        <legend>Tema</legend>
+        <span class="tema"><input type="radio" name="tema" id="t1" value="ansiedad o estrés" checked><label for="t1">Ansiedad o estrés</label></span>
+        <span class="tema"><input type="radio" name="tema" id="t2" value="mi estado de ánimo"><label for="t2">Ánimo bajo</label></span>
+        <span class="tema"><input type="radio" name="tema" id="t3" value="mi relación de pareja"><label for="t3">Mi relación de pareja</label></span>
+        <span class="tema"><input type="radio" name="tema" id="t4" value="mi autoestima"><label for="t4">Autoestima</label></span>
+        <span class="tema"><input type="radio" name="tema" id="t5" value="una pérdida o duelo"><label for="t5">Una pérdida</label></span>
+        <span class="tema"><input type="radio" name="tema" id="t6" value="el trabajo o los estudios"><label for="t6">Trabajo o estudios</label></span>
+        <span class="tema"><input type="radio" name="tema" id="t7" value="algo que prefiero contar por chat"><label for="t7">Prefiero contarlo</label></span>
+      </fieldset>
+
+      <fieldset class="modalidad" style="border:0;margin-inline:0">
+        <legend class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Modalidad</legend>
+        <input type="radio" name="modo" id="m-virtual" value="virtual" checked><label for="m-virtual">Virtual</label>
+        <input type="radio" name="modo" id="m-presencial" value="presencial"><label for="m-presencial">Presencial</label>
+      </fieldset>
+
+      <div class="precio-vivo" aria-live="polite">
+        <span id="precio-etiqueta">Primera consulta individual virtual</span>
+        <strong id="precio-monto">S/ 50</strong>
+      </div>
+
+      <button class="boton boton-principal" type="submit">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg>
+        Escribir por WhatsApp
+      </button>
+      <p class="nota">Te respondemos con horarios disponibles. Tu mensaje es confidencial.</p>
+    </form>
+  </div>
+
+  <div class="horizonte" aria-hidden="true">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <radialGradient id="g-sol" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#FCE3C2"/>
+          <stop offset=".55" stop-color="#F4C08A"/>
+          <stop offset="1" stop-color="#F4C08A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle class="sol" cx="735" cy="175" r="110" fill="url(#g-sol)"/>
+      <path d="M0 190 C 220 140 380 150 560 175 S 920 210 1110 170 S 1350 130 1440 150 V320 H0Z" fill="#CFE3E1"/>
+      <path d="M0 225 C 180 195 360 200 560 222 S 960 260 1180 225 S 1380 200 1440 210 V320 H0Z" fill="#8EC3C9" opacity=".75"/>
+      <path d="M0 262 C 240 240 460 250 700 268 S 1120 290 1440 255 V320 H0Z" fill="#2A7484"/>
+      <path d="M0 292 C 260 280 520 286 760 298 S 1180 310 1440 290 V320 H0Z" fill="#0F4553"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ MITOS ============ -->
+<section class="mitos bloque" aria-labelledby="titulo-mitos">
+  <div class="envoltura">
+    <div class="intro">
+      <h2 id="titulo-mitos">Lo que se dice de ir al psicólogo, y lo que en verdad pasa.</h2>
+      <p>Toca cada frase para ver la otra cara.</p>
+    </div>
+    <div class="mitos-lista">
+      <button class="mito" type="button" aria-pressed="false">
+        <span class="etiqueta"><span class="estado">Se dice</span><span class="girar">Ver la realidad</span></span>
+        <span class="cara"><span class="frase mito-texto">“La terapia es solo para crisis.”</span><span class="realidad">También es para entenderte mejor, decidir con más claridad o tener un espacio solo para ti.</span></span>
+      </button>
+      <button class="mito" type="button" aria-pressed="false">
+        <span class="etiqueta"><span class="estado">Se dice</span><span class="girar">Ver la realidad</span></span>
+        <span class="cara"><span class="frase mito-texto">“Ir al psicólogo es de débiles.”</span><span class="realidad">Pedir ayuda es una decisión valiente y una forma de cuidarte.</span></span>
+      </button>
+      <button class="mito" type="button" aria-pressed="false">
+        <span class="etiqueta"><span class="estado">Se dice</span><span class="girar">Ver la realidad</span></span>
+        <span class="cara"><span class="frase mito-texto">“Si recaíste, perdiste todo tu avance.”</span><span class="realidad">El proceso no es lineal. Lo que aprendiste sigue contigo.</span></span>
+      </button>
+      <button class="mito" type="button" aria-pressed="false">
+        <span class="etiqueta"><span class="estado">Se dice</span><span class="girar">Ver la realidad</span></span>
+        <span class="cara"><span class="frase mito-texto">“La terapia dura años.”</span><span class="realidad">Cada proceso tiene su ritmo, y se acuerda contigo desde la primera sesión.</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESO ============ -->
+<section class="bloque" id="como-funciona" aria-labelledby="titulo-proceso">
+  <div class="envoltura">
+    <div class="intro">
+      <h2 id="titulo-proceso">Cómo empieza tu proceso</h2>
+      <p>Sin laberintos ni formularios largos. Sabes en cada paso qué sigue y cuánto cuesta.</p>
+    </div>
+    <ol class="proceso-lista">
+      <li class="paso">
+        <h3>Nos escribes</h3>
+        <p>Por WhatsApp, cuando puedas. Te pedimos tu nombre, edad, horario preferido y si quieres atención virtual o presencial.</p>
+      </li>
+      <li class="paso">
+        <h3>Tu primera consulta</h3>
+        <p>De 45 a 50 minutos. Tu terapeuta conoce tu caso con calma, te orienta y te da una devolución inicial.</p>
+      </li>
+      <li class="paso">
+        <h3>Un plan a tu medida</h3>
+        <p>Si decides continuar, eliges cómo: sesión por sesión o en paquete de 4, 8 o 12 sesiones, con pago en dos partes.</p>
+      </li>
+      <li class="paso">
+        <h3>Seguimiento real</h3>
+        <p>Revisamos contigo cómo te sientes a mitad y al cierre de cada etapa, y ajustamos lo que haga falta.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ QUÉ TRABAJAMOS ============ -->
+<section class="areas bloque" id="que-trabajamos" aria-labelledby="titulo-areas">
+  <div class="envoltura">
+    <div class="intro">
+      <h2 id="titulo-areas">En qué te podemos acompañar</h2>
+      <p>Atendemos a adultos y parejas con un enfoque basado en evidencia, como la terapia cognitivo-conductual.</p>
+    </div>
+    <div class="areas-rejilla">
+      <article class="area">
+        <h3>Recuperar tu equilibrio</h3>
+        <p>Para cuando la cabeza no para, el cuerpo está tenso o hace semanas que nada te entusiasma.</p>
+        <ul><li>Ansiedad</li><li>Estrés</li><li>Ánimo bajo</li><li>Duelo</li><li>Sueño</li></ul>
+      </article>
+      <article class="area">
+        <h3>Relaciones más sanas</h3>
+        <p>Para aprender a hablar sin herir, poner límites o decidir con claridad qué quieres de un vínculo.</p>
+        <ul><li>Terapia de pareja</li><li>Comunicación</li><li>Límites</li><li>Familia</li></ul>
+      </article>
+      <article class="area">
+        <h3>Rendir sin quemarte</h3>
+        <p>Para cuando el trabajo o los estudios pesan más de lo que deberían y te cuesta organizarte.</p>
+        <ul><li>Agotamiento</li><li>Autoestima</li><li>Decisiones</li><li>Hábitos</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRECIOS ============ -->
+<section class="bloque" id="precios" aria-labelledby="titulo-precios">
+  <div class="envoltura">
+    <div class="precios-cabeza">
+      <div class="intro">
+        <h2 id="titulo-precios">Precios claros desde el primer mensaje</h2>
+        <p>La primera consulta tiene un costo preferencial. Después, tú decides cómo continuar.</p>
+      </div>
+      <div class="conmutador" role="group" aria-label="Modalidad de atención">
+        <button type="button" data-modo="virtual" aria-pressed="true">Virtual</button>
+        <button type="button" data-modo="presencial" aria-pressed="false">Presencial</button>
+      </div>
+    </div>
+
+    <div class="precios-rejilla">
+      <article class="plan">
+        <span class="tipo">Primera consulta</span>
+        <h3>Individual</h3>
+        <p class="monto"><small>S/</small><span data-precio-virtual="50" data-precio-presencial="65">50</span></p>
+        <p class="por">por sesión de 45 a 50 min</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Conoces a tu terapeuta y le cuentas tu caso</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Recibes observaciones y una orientación inicial</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Sin compromiso de continuar</li>
+        </ul>
+        <a class="boton boton-secundario" data-wa="individual" href="https://wa.me/51901309473">Agendar consulta individual</a>
+      </article>
+
+      <article class="plan">
+        <span class="tipo">Primera consulta</span>
+        <h3>En pareja</h3>
+        <p class="monto"><small>S/</small><span data-precio-virtual="60" data-precio-presencial="75">60</span></p>
+        <p class="por">por sesión, los dos juntos</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Un espacio neutral para escucharse</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>El terapeuta identifica qué trabajar primero</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pueden conectarse desde lugares distintos</li>
+        </ul>
+        <a class="boton boton-secundario" data-wa="pareja" href="https://wa.me/51901309473">Agendar consulta en pareja</a>
+      </article>
+
+      <article class="plan plan-terapia">
+        <span class="tipo">Después de la consulta</span>
+        <h3>Terapia continua</h3>
+        <div class="tabla">
+          <div class="fila"><span>Sesión individual</span><strong>S/ 65 – 80</strong></div>
+          <div class="fila"><span>Sesión de pareja</span><strong>desde S/ 85</strong></div>
+          <div class="fila"><span>Paquetes</span><strong>4, 8 o 12 sesiones</strong></div>
+        </div>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Tarifa preferencial al tomar un paquete</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>Pago en 2 partes, sin recargo</li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg>10 semanas para usar tus sesiones</li>
+        </ul>
+        <a class="boton" data-wa="paquetes" href="https://wa.me/51901309473">Consultar por paquetes</a>
+      </article>
+    </div>
+    <p class="aclaracion">El costo de la terapia depende del tipo de tratamiento que te recomiende tu terapeuta en la primera consulta. Pedimos el pago por adelantado porque tu terapeuta reserva ese horario solo para ti.</p>
+  </div>
+</section>
+
+<!-- ============ COMPROMISO ============ -->
+<section class="compromiso bloque" aria-labelledby="titulo-compromiso">
+  <div class="envoltura">
+    <div>
+      <h2 id="titulo-compromiso">Tu salud mental, con la misma seriedad que la física.</h2>
+      <p class="cita">No te vamos a prometer resultados inmediatos. Te ofrecemos un acompañamiento profesional, ético y cercano, donde puedas entender lo que vives y trabajar en los cambios que quieres lograr. El avance se construye en equipo, contigo.</p>
+      <p class="firma">El equipo de Mente Efectiva</p>
+    </div>
+    <dl class="valores">
+      <div class="valor"><dt>Especializada</dt><dd>Psicólogos con formación clínica, no coaches motivacionales.</dd></div>
+      <div class="valor"><dt>Accesible</dt><dd>Un proceso claro desde el primer mensaje, con precios a la vista y pago fraccionado.</dd></div>
+      <div class="valor"><dt>Humana</dt><dd>Eres una persona, no un expediente. Todo lo que compartes es confidencial.</dd></div>
+      <div class="valor"><dt>Transformadora</dt><dd>No buscamos solo acompañarte: buscamos cambios concretos que puedas notar.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="preguntas bloque" id="preguntas" aria-labelledby="titulo-preguntas">
+  <div class="envoltura">
+    <div class="intro">
+      <h2 id="titulo-preguntas">Preguntas que nos hacen seguido</h2>
+      <p>Si tu duda no está aquí, escríbenos. Ninguna pregunta es demasiado pequeña.</p>
+      <p><a data-wa href="https://wa.me/51901309473">Preguntar por WhatsApp</a></p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>¿Qué diferencia hay entre la consulta y la terapia?</summary>
+        <div class="respuesta">
+          <p>La consulta es la primera sesión: tu terapeuta conoce tu caso, te da observaciones y te orienta sobre el trabajo a realizar. Por eso tiene un costo preferencial.</p>
+          <p>La terapia es el proceso a profundidad: un acompañamiento continuo, con un enfoque basado en evidencia, hasta que tú y tu terapeuta alcancen las metas que se propongan.</p>
+        </div>
+      </details>
+      <details>
+        <summary>¿La terapia realmente me va a ayudar?</summary>
+        <div class="respuesta">
+          <p>Es una duda muy válida. La terapia no ofrece garantías ni resultados inmediatos. Sí te ofrece un espacio profesional y de confianza para explorar lo que vives y trabajar en lo que quieres cambiar. Los avances también dependen de tu compromiso: es un trabajo en equipo.</p>
+        </div>
+      </details>
+      <details>
+        <summary>¿Cómo funciona la sesión virtual?</summary>
+        <div class="respuesta">
+          <p>Es por Google Meet y dura de 45 a 60 minutos. Te enviamos el enlace antes de la cita. Te recomendamos un lugar privado y sin ruido, e ingresar dentro de los primeros 10 minutos (15 si es en pareja).</p>
+        </div>
+      </details>
+      <details>
+        <summary>¿Puedo reprogramar si me surge algo?</summary>
+        <div class="respuesta">
+          <p>Sí. Las sesiones virtuales se pueden reprogramar una vez sin costo, avisando hasta 1 hora antes. Para las presenciales, avísanos con al menos 2 horas de anticipación y te ayudamos a reacomodar tu cita.</p>
+        </div>
+      </details>
+      <details>
+        <summary>¿Por qué se paga por adelantado?</summary>
+        <div class="respuesta">
+          <p>Cuando reservas un horario, tu terapeuta lo bloquea y no puede atender a otra persona en ese momento. El abono garantiza tu cupo y cuida el tiempo de tu terapeuta.</p>
+        </div>
+      </details>
+      <details>
+        <summary>¿Cómo funciona el pago en dos partes?</summary>
+        <div class="respuesta">
+          <p>En los paquetes de 4, 8 o 12 sesiones pagas un primer abono antes de iniciar y el segundo antes de una sesión acordada a mitad del proceso. Sin recargo. También puedes pagar sesión por sesión sin perder la continuidad.</p>
+        </div>
+      </details>
+      <details>
+        <summary>¿En qué horarios atienden?</summary>
+        <div class="respuesta">
+          <p>De 9:00 am a 9:00 pm. Los horarios exactos dependen de cada terapeuta; al escribirnos te mostramos los disponibles.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section class="ubicacion bloque" id="ubicacion" aria-labelledby="titulo-ubicacion">
+  <div class="envoltura">
+    <div>
+      <h2 id="titulo-ubicacion">Nuestra sede en San Borja</h2>
+      <div class="datos">
+        <div class="dato"><svg aria-hidden="true"><use href="#i-pin"/></svg><div><strong>Jr. Leonardo da Vinci 249, San Borja</strong><span>Llega 5 minutos antes y escríbenos al llegar para indicarte el acceso.</span></div></div>
+        <div class="dato"><svg aria-hidden="true"><use href="#i-bus"/></svg><div><strong>Cómo llegar</strong><span>Baja en el paradero Javier Prado con Aviación, frente a la Estación La Cultura.</span></div></div>
+        <div class="dato"><svg aria-hidden="true"><use href="#i-reloj"/></svg><div><strong>De 9:00 am a 9:00 pm</strong><span>¿Vives lejos? Toda la atención también está disponible en modalidad virtual.</span></div></div>
+      </div>
+    </div>
+    <div class="mapa">
+      <svg viewBox="0 0 500 400" aria-hidden="true">
+        <rect width="500" height="400" fill="#DDEBE8"/>
+        <g fill="#EEF5F3">
+          <rect x="20" y="20" width="130" height="90" rx="8"/><rect x="170" y="20" width="110" height="90" rx="8"/><rect x="300" y="20" width="180" height="90" rx="8"/>
+          <rect x="20" y="170" width="130" height="80" rx="8"/><rect x="300" y="170" width="80" height="80" rx="8"/><rect x="400" y="170" width="80" height="80" rx="8"/>
+          <rect x="20" y="300" width="130" height="80" rx="8"/><rect x="170" y="300" width="110" height="80" rx="8"/><rect x="300" y="300" width="180" height="80" rx="8"/>
+        </g>
+        <rect x="170" y="170" width="110" height="80" rx="8" fill="#CFE3E1"/>
+        <path d="M0 140 H500" stroke="#fff" stroke-width="22"/>
+        <path d="M0 140 H500" stroke="#F4C08A" stroke-width="3" stroke-dasharray="10 10"/>
+        <path d="M160 0 V400" stroke="#fff" stroke-width="14"/>
+        <path d="M290 0 V400" stroke="#fff" stroke-width="10"/>
+        <path d="M0 275 H500" stroke="#fff" stroke-width="10"/>
+        <text x="30" y="132" font-family="Lexend, sans-serif" font-size="11" fill="#4E6870">Av. Javier Prado Este</text>
+        <text x="166" y="395" font-family="Lexend, sans-serif" font-size="11" fill="#4E6870" transform="rotate(-90 166 395)">Av. Aviación</text>
+        <circle cx="160" cy="140" r="9" fill="#2A7484"/><circle cx="160" cy="140" r="4" fill="#fff"/>
+        <text x="174" y="164" font-family="Lexend, sans-serif" font-size="11" fill="#2A7484">Est. La Cultura</text>
+        <g transform="translate(225 205)">
+          <circle r="34" fill="#0F4553" opacity=".12"/>
+          <path d="M0 6s-16-14-16-26a16 16 0 0 1 32 0C16-8 0 6 0 6Z" fill="#0F4553"/>
+          <circle cy="-20" r="6" fill="#fff"/>
+        </g>
+      </svg>
+      <a class="boton boton-principal" href="https://www.google.com/maps/search/?api=1&query=Jr.+Leonardo+da+Vinci+249,+San+Borja,+Lima" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CIERRE ============ -->
+<section class="cierre bloque" aria-labelledby="titulo-cierre">
+  <div class="envoltura" style="position:relative;z-index:2">
+    <h2 id="titulo-cierre">No tienes que saber por dónde empezar.</h2>
+    <p>Escríbenos y lo vemos juntos. La primera consulta virtual cuesta S/ 50.</p>
+    <div class="acciones">
+      <a class="boton boton-principal" data-wa href="https://wa.me/51901309473"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+      <a class="boton boton-secundario" href="tel:+51901309473">Llamar al 901 309 473</a>
+    </div>
+  </div>
+  <div class="horizonte" aria-hidden="true">
+    <svg viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path d="M0 80 C 260 50 520 60 760 85 S 1200 110 1440 70 V180 H0Z" fill="#CFE3E1"/>
+      <path d="M0 120 C 300 100 600 110 860 128 S 1260 140 1440 115 V180 H0Z" fill="#2A7484"/>
+      <path d="M0 155 C 320 145 640 150 920 162 S 1300 168 1440 150 V180 H0Z" fill="#0A3340"/>
+    </svg>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <div>
+      <a class="logo" href="#inicio" aria-label="Mente Efectiva, inicio"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>mente efectiva</span></a>
+      <p style="margin-top:16px;max-width:28rem">Centro de psicología en San Borja, Lima. Atención presencial y virtual para adultos y parejas.</p>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li><a data-wa href="https://wa.me/51901309473">WhatsApp: +51 901 309 473</a></li>
+        <li>Jr. Leonardo da Vinci 249, San Borja</li>
+        <li>De 9:00 am a 9:00 pm</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Explora</h3>
+      <ul>
+        <li><a href="#como-funciona">Cómo funciona</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#preguntas">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <p class="ayuda-urgente"><strong>¿Estás en una crisis o en peligro ahora?</strong> No esperes una cita: llama gratis a la Línea 113, opción 5 (salud mental del Minsa), o acude a la emergencia más cercana.</p>
+    <p class="legal">© <span id="anio">2026</span> Mente Efectiva. Tu información se trata con total confidencialidad.</p>
+  </div>
+</footer>
+
+<a class="flotante" id="flotante" data-wa href="https://wa.me/51901309473" aria-label="Agendar consulta por WhatsApp">
+  <svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar
+</a>
+
+<script>
+(() => {
+  const NUMERO = "51901309473";
+  const wa = (texto) => `https://wa.me/${NUMERO}?text=${encodeURIComponent(texto)}`;
+  const precios = { virtual: 50, presencial: 65 };
+  const form = document.getElementById("primer-paso");
+  const etiqueta = document.getElementById("precio-etiqueta");
+  const monto = document.getElementById("precio-monto");
+
+  const valor = (n) => form.querySelector(`input[name="${n}"]:checked`).value;
+
+  const mensajeDesdeFormulario = () =>
+    `Hola, quisiera agendar una primera consulta ${valor("modo")}. Me gustaría trabajar ${valor("tema")}.`;
+
+  function actualizarPrecio() {
+    const modo = valor("modo");
+    etiqueta.textContent = `Primera consulta individual ${modo}`;
+    monto.textContent = `S/ ${precios[modo]}`;
+  }
+  form.addEventListener("change", (e) => { if (e.target.name === "modo") { actualizarPrecio(); sincronizarModo(e.target.value, false); } });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    window.open(wa(mensajeDesdeFormulario()), "_blank", "noopener");
+  });
+
+  // Enlaces de WhatsApp con mensaje prellenado
+  let modoActual = "virtual";
+  const textos = {
+    "": () => "Hola, quisiera información para agendar una consulta.",
+    individual: () => `Hola, quisiera agendar una primera consulta individual ${modoActual}.`,
+    pareja: () => `Hola, quisiéramos agendar una primera consulta de pareja ${modoActual}.`,
+    paquetes: () => "Hola, quisiera información sobre los paquetes de terapia.",
+  };
+  function actualizarEnlaces() {
+    document.querySelectorAll("a[data-wa]").forEach((a) => {
+      const clave = a.getAttribute("data-wa") || "";
+      a.href = wa((textos[clave] || textos[""])());
+      a.target = "_blank"; a.rel = "noopener";
+    });
+  }
+
+  // Conmutador de precios
+  const botonesModo = document.querySelectorAll(".conmutador button");
+  function sincronizarModo(modo, desdeConmutador) {
+    modoActual = modo;
+    botonesModo.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
+    document.querySelectorAll("[data-precio-virtual]").forEach((el) => {
+      el.textContent = el.getAttribute(`data-precio-${modo}`);
+    });
+    if (desdeConmutador) {
+      const radio = document.getElementById(`m-${modo}`);
+      if (radio) { radio.checked = true; actualizarPrecio(); }
+    }
+    actualizarEnlaces();
+  }
+  botonesModo.forEach((b) => b.addEventListener("click", () => sincronizarModo(b.dataset.modo, true)));
+
+  // Mitos
+  document.querySelectorAll(".mito").forEach((m) => {
+    m.addEventListener("click", () => {
+      const activo = m.getAttribute("aria-pressed") === "true";
+      m.setAttribute("aria-pressed", String(!activo));
+      m.querySelector(".estado").textContent = activo ? "Se dice" : "En realidad";
+      m.querySelector(".girar").textContent = activo ? "Ver la realidad" : "Volver";
+    });
+  });
+
+  // Cabecera con borde y botón flotante
+  const cabecera = document.getElementById("cabecera");
+  const flotante = document.getElementById("flotante");
+  const hero = document.getElementById("primer-paso");
+  const alDesplazar = () => {
+    cabecera.classList.toggle("con-borde", window.scrollY > 8);
+    const r = hero.getBoundingClientRect();
+    flotante.classList.toggle("visible", r.bottom < 0);
+  };
+  window.addEventListener("scroll", alDesplazar, { passive: true });
+
+  document.getElementById("anio").textContent = new Date().getFullYear();
+  actualizarEnlaces();
+  alDesplazar();
+})();
+</script>
+</body>
+</html>
