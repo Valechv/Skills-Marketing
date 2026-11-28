@@ -388,24 +388,59 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 @media (max-width: 960px) { .equipo-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .equipo-rejilla { grid-template-columns: 1fr; } }
 
-/* ---------- Sedes ---------- */
+/* ---------- Sedes: mapa interactivo ---------- */
 .sedes { background: var(--bruma); }
-.sedes-rejilla { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.sede { background: var(--blanco); border-radius: var(--radio-s); padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 0 0 1px rgba(15,69,83,.06); }
-.sede .mini { position: relative; height: 120px; border-radius: 10px; background: #DDEBE8; overflow: hidden; }
-.sede .mini svg { width: 100%; height: 100%; }
-.sede .pin { transform-box: fill-box; transform-origin: 50% 100%; }
-.sede:hover .pin { animation: rebote 700ms var(--ease-salida); }
-@keyframes rebote { 0% { transform: translateY(0); } 35% { transform: translateY(-14px); } 65% { transform: translateY(0) scaleY(.9); } 100% { transform: none; } }
-.sede h3 { font-size: 1.2rem; }
-.sede .direccion { color: var(--texto); font-weight: 400; }
-.sede .ref { color: var(--texto-suave); font-size: .93rem; }
-.sede a { margin-top: auto; font-size: .95rem; font-weight: 400; }
-.sede.virtual .mini { background: var(--petroleo); }
+.mapa-sedes { margin-top: 44px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr); gap: 20px; align-items: stretch; }
+.mapa-marco { position: relative; border-radius: var(--radio-l); overflow: hidden; background: #CFE3E1; box-shadow: 0 30px 60px -36px rgba(15,69,83,.5), 0 0 0 1px rgba(15,69,83,.08); min-height: 0; }
+.mapa-lienzo { position: relative; aspect-ratio: 600 / 520; transform-origin: 0 0; transition: transform 900ms var(--ease-salida); }
+.mapa-lienzo > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa-lienzo .distrito { transition: fill var(--t-medio); }
+.mapa-lienzo .distrito.activo { fill: #FFFFFF; }
+.mapa-lienzo .rotulo-d { font: 500 11px "Lexend", sans-serif; fill: #6C8A90; letter-spacing: .02em; }
+.mapa-lienzo .rotulo-v { font: 400 9px "Lexend", sans-serif; fill: #6C8A90; }
+.mapa-lienzo .mar-txt { font: 300 italic 13px "Lexend", sans-serif; fill: #FFFFFF; opacity: .8; letter-spacing: .3em; }
+.olita { animation: deriva 9s ease-in-out infinite alternate; --dx: 10px; }
+.pin-sede {
+  position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -100%);
+  background: none; border: 0; padding: 0; cursor: pointer; z-index: 2;
+  display: grid; justify-items: center;
+  scale: var(--inv, 1); transform-origin: 50% 100%; transition: scale 900ms var(--ease-salida);
+}
+.pin-sede .gota { width: 38px; height: 46px; color: var(--petroleo); transition: transform 400ms var(--ease-salida), color var(--t-medio); filter: drop-shadow(0 8px 8px rgba(15,69,83,.35)); }
+.pin-sede.pendiente-dir .gota { color: var(--marea); }
+.pin-sede:hover .gota, .pin-sede[aria-pressed="true"] .gota { transform: translateY(-6px) scale(1.12); }
+.pin-sede[aria-pressed="true"] .gota { color: var(--petroleo-hondo); }
+.pin-sede .nombre-pin { margin-top: 4px; padding: 4px 10px; border-radius: 999px; background: var(--blanco); color: var(--petroleo); font: 500 .8rem "Lexend", sans-serif; white-space: nowrap; box-shadow: 0 6px 14px -8px rgba(15,69,83,.5); transition: background-color var(--t-medio), color var(--t-medio); }
+.pin-sede[aria-pressed="true"] .nombre-pin { background: var(--petroleo); color: #fff; }
+.pin-sede::before { content: ""; position: absolute; left: 50%; bottom: 24px; width: 18px; height: 8px; margin-left: -9px; border-radius: 50%; background: rgba(15,69,83,.25); }
+.pin-sede[aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; bottom: 20px; width: 60px; height: 22px; margin-left: -30px; border-radius: 50%; border: 2px solid var(--marea); animation: onda-pin 1.8s ease-out infinite; }
+@keyframes onda-pin { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.mapa-sedes.entrar .pin-sede { animation: cae-pin 700ms var(--ease-salida) both; animation-delay: calc(var(--k) * 140ms + 150ms); }
+@keyframes cae-pin { from { transform: translate(-50%, -260%); opacity: 0; } 60% { transform: translate(-50%, -92%); opacity: 1; } to { transform: translate(-50%, -100%); } }
+.mapa-controles { position: absolute; right: 14px; bottom: 14px; z-index: 3; display: flex; gap: 8px; }
+.mapa-controles button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--blanco); color: var(--petroleo); font: 400 .88rem "Lexend", sans-serif; cursor: pointer; box-shadow: 0 6px 16px -8px rgba(15,69,83,.5); }
+.mapa-controles button:hover { background: var(--bruma); }
+.mapa-ayuda { position: absolute; left: 14px; top: 14px; z-index: 3; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.85); font-size: .82rem; color: var(--texto-suave); }
+
+.panel-sede { background: var(--blanco); border-radius: var(--radio-l); padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; gap: 18px; box-shadow: 0 0 0 1px rgba(15,69,83,.07); min-width: 0; }
+.pestanas { display: flex; flex-wrap: wrap; gap: 6px; }
+.pestanas button { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--bruma); color: var(--petroleo); font: 400 .9rem "Lexend", sans-serif; cursor: pointer; transition: background-color var(--t-rapido), color var(--t-rapido); }
+.pestanas button:hover { box-shadow: inset 0 0 0 1.5px var(--marea-clara); }
+.pestanas button[aria-selected="true"] { background: var(--petroleo); color: #fff; }
+.ficha { display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.ficha.cambia { animation: pasoEntra 450ms var(--ease-salida) both; }
+.ficha h3 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; }
+.ficha .dir { font-size: 1.1rem; color: var(--texto); font-weight: 400; }
+.ficha .ref { color: var(--texto-suave); }
+.ficha .detalles { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: .95rem; }
+.ficha .detalles li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.ficha .detalles svg { width: 20px; height: 20px; color: var(--marea); margin-top: 3px; }
+.ficha .acciones-ficha { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
+.ficha .acciones-ficha .boton { min-height: 46px; font-size: .95rem; }
 .aviso-horario { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--texto-suave); font-size: .97rem; }
 .aviso-horario strong { color: var(--petroleo); font-weight: 500; }
-@media (max-width: 1000px) { .sedes-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .sedes-rejilla { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .mapa-sedes { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .pin-sede .nombre-pin { font-size: .72rem; padding: 3px 8px; } .pin-sede .gota { width: 30px; height: 36px; } .mapa-ayuda { display: none; } }
 
 /* ---------- Preguntas ---------- */
 .preguntas .envoltura { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); }
@@ -801,35 +836,66 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   <div class="envoltura">
     <div class="intro aparece">
       <h2 id="titulo-sedes">Tres sedes en Lima, o desde tu casa</h2>
-      <p>El mismo horario en todas las sedes y en la central.</p>
+      <p>Toca una sede en el mapa para ver cómo llegar. El mismo horario en todas las sedes y en la central.</p>
     </div>
-    <div class="sedes-rejilla aparece-lista">
-      <article class="sede">
-        <div class="mini" aria-hidden="true"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice"><rect width="240" height="120" fill="#DDEBE8"/><path d="M0 70 H240" stroke="#fff" stroke-width="12"/><path d="M90 0 V120" stroke="#fff" stroke-width="8"/><path d="M170 0 V120" stroke="#fff" stroke-width="6"/><path d="M196 0 C214 40 206 80 240 120 H240 V0Z" fill="#8EC3C9" opacity=".7"/><g class="pin" transform="translate(130 64)"><path d="M0 0s-12-10.5-12-19.5a12 12 0 0 1 24 0C12-10.5 0 0 0 0Z" fill="#0F4553"/><circle cy="-19.5" r="4.5" fill="#fff"/></g></svg></div>
-        <h3>Barranco</h3>
-        <p class="direccion">Jr. Libertad 198B</p>
-        <p class="ref">A una cuadra del Museo Pedro de Osma o a dos cuadras de la estación Unión.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Jr.+Libertad+198B,+Barranco,+Lima" target="_blank" rel="noopener">Abrir en Google Maps</a>
-      </article>
-      <article class="sede">
-        <div class="mini" aria-hidden="true"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice"><rect width="240" height="120" fill="#DDEBE8"/><path d="M0 42 H240" stroke="#fff" stroke-width="14"/><path d="M0 42 H240" stroke="#F4C08A" stroke-width="2" stroke-dasharray="7 7"/><path d="M70 0 V120" stroke="#fff" stroke-width="10"/><path d="M0 92 H240" stroke="#fff" stroke-width="6"/><circle cx="70" cy="42" r="6" fill="#2A7484"/><g class="pin" transform="translate(140 80)"><path d="M0 0s-12-10.5-12-19.5a12 12 0 0 1 24 0C12-10.5 0 0 0 0Z" fill="#0F4553"/><circle cy="-19.5" r="4.5" fill="#fff"/></g></svg></div>
-        <h3>San Borja</h3>
-        <p class="direccion">Jr. Leonardo da Vinci 249</p>
-        <p class="ref">Baja en el paradero Javier Prado con Aviación, frente a la Estación La Cultura.</p>
-        <a href="https://www.google.com/maps/search/?api=1&query=Jr.+Leonardo+da+Vinci+249,+San+Borja,+Lima" target="_blank" rel="noopener">Abrir en Google Maps</a>
-      </article>
-      <article class="sede">
-        <div class="mini" aria-hidden="true"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice"><rect width="240" height="120" fill="#DDEBE8"/><path d="M0 30 L240 90" stroke="#fff" stroke-width="12"/><path d="M120 0 V120" stroke="#fff" stroke-width="8"/><path d="M0 100 H240" stroke="#fff" stroke-width="6"/><g class="pin" transform="translate(170 66)"><path d="M0 0s-12-10.5-12-19.5a12 12 0 0 1 24 0C12-10.5 0 0 0 0Z" fill="#0F4553"/><circle cy="-19.5" r="4.5" fill="#fff"/></g></svg></div>
-        <h3>Miraflores</h3>
-        <p class="direccion"><span class="pendiente">Dirección por agregar</span></p>
-        <p class="ref">Te compartimos la ubicación exacta al confirmar tu cita.</p>
-      </article>
-      <article class="sede virtual">
-        <div class="mini" aria-hidden="true"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice"><rect width="240" height="120" fill="#0F4553"/><rect x="72" y="22" width="96" height="62" rx="8" fill="none" stroke="#8EC3C9" stroke-width="3"/><path d="M100 98h40M120 84v14" stroke="#8EC3C9" stroke-width="3" stroke-linecap="round"/><g class="pin" transform="translate(120 66)"><circle cy="-14" r="9" fill="#F4C08A"/><path d="M-15 6c2-8 8-11 15-11s13 3 15 11" fill="#F4C08A"/></g></svg></div>
-        <h3>Virtual</h3>
-        <p class="direccion">Por Google Meet</p>
-        <p class="ref">Conéctate desde un lugar privado y sin ruido. Te enviamos el enlace antes de tu cita.</p>
-      </article>
+    <div class="mapa-sedes" id="mapa-sedes">
+      <div class="mapa-marco">
+        <div class="mapa-lienzo" id="mapa-lienzo">
+          <svg viewBox="0 0 600 520" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="g-mar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2A7484"/><stop offset="1" stop-color="#5FA3AD"/></linearGradient>
+              <pattern id="p-manzanas" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><rect width="22" height="22" fill="#E6F0EE"/><rect x="2" y="2" width="18" height="18" rx="3" fill="#EEF5F3"/></pattern>
+            </defs>
+            <rect width="600" height="520" fill="url(#p-manzanas)"/>
+            <!-- distritos (aproximados) -->
+            <path class="distrito" data-d="sanborja" d="M360 40 L560 30 L590 160 L520 230 L380 220 L350 130Z" fill="#DCEBE8" stroke="#fff" stroke-width="3"/>
+            <path class="distrito" data-d="miraflores" d="M160 210 L330 200 L350 300 L300 370 L200 360 L150 290Z" fill="#DCEBE8" stroke="#fff" stroke-width="3"/>
+            <path class="distrito" data-d="barranco" d="M215 395 L330 385 L345 470 L310 520 L245 520 L225 470Z" fill="#DCEBE8" stroke="#fff" stroke-width="3"/>
+            <!-- mar -->
+            <path d="M0 0 L-12 0 C 0 60 -4 110 0 150 C 60 200 110 240 150 270 C 180 300 200 330 210 360 C 228 400 240 430 246 450 C 252 480 256 500 258 520 L0 520Z" fill="url(#g-mar)"/>
+            <path d="M-12 0 C 0 60 -4 110 0 150 C 60 200 110 240 150 270 C 180 300 200 330 210 360 C 228 400 240 430 246 450 C 252 480 256 500 258 520" fill="none" stroke="#F4E2C6" stroke-width="6"/>
+            <g class="olita" opacity=".5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round">
+              <path d="M30 300 q10 -6 20 0 t20 0"/><path d="M80 380 q10 -6 20 0 t20 0"/><path d="M40 450 q10 -6 20 0 t20 0"/><path d="M130 470 q10 -6 20 0 t20 0"/>
+            </g>
+            <text class="mar-txt" x="40" y="410" transform="rotate(-62 40 410)">OCÉANO PACÍFICO</text>
+            <!-- avenidas -->
+            <path d="M150 88 L600 92" stroke="#fff" stroke-width="11"/>
+            <path d="M150 88 L600 92" stroke="#F4C08A" stroke-width="2" stroke-dasharray="8 8"/>
+            <path d="M414 0 L414 320" stroke="#fff" stroke-width="8"/>
+            <path d="M262 0 C 260 120 258 260 262 360 C 266 410 280 440 290 470" stroke="#fff" stroke-width="9" fill="none"/>
+            <path d="M262 0 C 260 120 258 260 262 360 C 266 410 280 440 290 470" stroke="#2A7484" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round" fill="none"/>
+            <path d="M330 250 L600 300" stroke="#fff" stroke-width="6"/>
+            <circle cx="414" cy="76" r="6" fill="#2A7484" stroke="#fff" stroke-width="2"/>
+            <circle cx="284" cy="452" r="5" fill="#2A7484" stroke="#fff" stroke-width="2"/>
+            <text class="rotulo-v" x="452" y="82">Av. Javier Prado</text>
+            <text class="rotulo-v" x="420" y="300">Av. Aviación</text>
+            <text class="rotulo-v" x="270" y="160" transform="rotate(90 270 160)">Vía Expresa · Metropolitano</text>
+            <text class="rotulo-v" x="424" y="70">Est. La Cultura</text>
+            <text class="rotulo-v" x="296" y="470">Est. Unión</text>
+            <text class="rotulo-d" x="470" y="200">SAN BORJA</text>
+            <text class="rotulo-d" x="180" y="232">MIRAFLORES</text>
+            <text class="rotulo-d" x="300" y="505">BARRANCO</text>
+            <text class="rotulo-d" x="190" y="140">SAN ISIDRO</text>
+            <text class="rotulo-d" x="470" y="400">SURCO</text>
+            <text class="rotulo-d" x="350" y="330">SURQUILLO</text>
+          </svg>
+          <button class="pin-sede" type="button" data-sede="barranco" style="--x:48%;--y:86.5%;--k:0" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">Barranco</span></button>
+          <button class="pin-sede pendiente-dir" type="button" data-sede="miraflores" style="--x:41%;--y:53%;--k:1" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">Miraflores</span></button>
+          <button class="pin-sede" type="button" data-sede="sanborja" style="--x:68%;--y:16.2%;--k:2" aria-pressed="false"><svg class="gota" viewBox="0 0 38 46" aria-hidden="true"><path d="M19 45S2 29.5 2 18a17 17 0 0 1 34 0C36 29.5 19 45 19 45Z" fill="currentColor"/><circle cx="19" cy="18" r="7" fill="#fff"/></svg><span class="nombre-pin">San Borja</span></button>
+        </div>
+        <span class="mapa-ayuda" aria-hidden="true">Mapa ilustrativo</span>
+        <div class="mapa-controles"><button type="button" id="ver-todas">Ver las tres sedes</button></div>
+      </div>
+
+      <div class="panel-sede">
+        <div class="pestanas" role="tablist" aria-label="Sedes">
+          <button role="tab" type="button" id="tab-barranco" data-sede="barranco" aria-selected="true" aria-controls="ficha-sede">Barranco</button>
+          <button role="tab" type="button" id="tab-sanborja" data-sede="sanborja" aria-selected="false" aria-controls="ficha-sede" tabindex="-1">San Borja</button>
+          <button role="tab" type="button" id="tab-miraflores" data-sede="miraflores" aria-selected="false" aria-controls="ficha-sede" tabindex="-1">Miraflores</button>
+          <button role="tab" type="button" id="tab-virtual" data-sede="virtual" aria-selected="false" aria-controls="ficha-sede" tabindex="-1">Virtual</button>
+        </div>
+        <div class="ficha" id="ficha-sede" role="tabpanel" aria-labelledby="tab-barranco" aria-live="polite"></div>
+      </div>
     </div>
     <p class="aviso-horario aparece"><span><strong>De 9:00 a. m. a 9:00 p. m.</strong> en todas las sedes y en la central.</span><span>La central no atiende los feriados de diciembre.</span></p>
   </div>
@@ -1091,6 +1157,72 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     if (document.startViewTransition && !reducido) document.startViewTransition(aplicar); else aplicar();
   }
   $$(".filtro button").forEach((b) => b.addEventListener("click", () => filtrar(b.dataset.filtro)));
+
+
+  /* ---------- Mapa de sedes ---------- */
+  const SEDES = {
+    barranco: { nombre: "Barranco", dir: "Jr. Libertad 198B", ref: "A una cuadra del Museo Pedro de Osma o a dos cuadras de la estación Unión del Metropolitano.", mapa: "Jr. Libertad 198B, Barranco, Lima", x: .48, y: .865 },
+    sanborja: { nombre: "San Borja", dir: "Jr. Leonardo da Vinci 249", ref: "Baja en el paradero Javier Prado con Aviación, frente a la Estación La Cultura de la Línea 1.", mapa: "Jr. Leonardo da Vinci 249, San Borja, Lima", x: .68, y: .162 },
+    miraflores: { nombre: "Miraflores", dir: null, ref: "Te compartimos la ubicación exacta al confirmar tu cita.", mapa: null, x: .41, y: .53 },
+    virtual: { nombre: "Virtual", dir: "Por Google Meet", ref: "Conéctate desde un lugar privado y sin ruido. Te enviamos el enlace antes de tu cita.", mapa: null }
+  };
+  const lienzo = $("#mapa-lienzo");
+  const ficha = $("#ficha-sede");
+  const icono = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+  function mostrarSede(clave, opciones = {}) {
+    const d = SEDES[clave];
+    $$(".pin-sede").forEach((p) => p.setAttribute("aria-pressed", String(p.dataset.sede === clave)));
+    $$(".pestanas [role=tab]").forEach((t) => { const on = t.dataset.sede === clave; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    ficha.setAttribute("aria-labelledby", "tab-" + clave);
+    $$(".distrito").forEach((p) => p.classList.toggle("activo", p.dataset.d === clave));
+    const lugar = clave === "virtual" ? "virtual" : `presencial en ${d.nombre}`;
+    ficha.innerHTML = `
+      <h3>${d.nombre}</h3>
+      <p class="dir">${d.dir ? d.dir : '<span class="pendiente">Dirección por agregar</span>'}</p>
+      <p class="ref">${d.ref}</p>
+      <ul class="detalles">
+        <li>${icono("i-reloj")}<span>De 9:00 a. m. a 9:00 p. m.</span></li>
+        <li>${icono(clave === "virtual" ? "i-pantalla" : "i-pin")}<span>${clave === "virtual" ? "Desde cualquier lugar del Perú o del extranjero" : "Te confirmamos qué profesionales atienden en esta sede"}</span></li>
+      </ul>
+      <div class="acciones-ficha">
+        <button class="boton boton-principal" type="button" data-agendar="${lugar}">Agendar aquí</button>
+        ${d.mapa ? `<a class="boton boton-secundario" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.mapa)}">Cómo llegar</a>` : ""}
+      </div>`;
+    if (!reducido) { ficha.classList.remove("cambia"); void ficha.offsetWidth; ficha.classList.add("cambia"); }
+    // acercar el mapa a la sede
+    if (d.x != null && opciones.zoom !== false) {
+      const z = 1.6;
+      const tx = Math.min(0, Math.max(1 - z, .5 - d.x * z));
+      const ty = Math.min(0, Math.max(1 - z, .5 - d.y * z));
+      lienzo.style.transform = `translate(${tx * 100}%, ${ty * 100}%) scale(${z})`;
+      lienzo.style.setProperty("--inv", (1 / z).toFixed(3));
+    } else {
+      lienzo.style.transform = "";
+      lienzo.style.setProperty("--inv", "1");
+    }
+  }
+  $$(".pin-sede, .pestanas [role=tab]").forEach((b) => b.addEventListener("click", () => mostrarSede(b.dataset.sede)));
+  $(".pestanas").addEventListener("keydown", (e) => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    const tabs = $$(".pestanas [role=tab]");
+    const i = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+    const sig = tabs[(i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+    sig.focus(); mostrarSede(sig.dataset.sede);
+  });
+  $("#ver-todas").addEventListener("click", () => { lienzo.style.transform = ""; lienzo.style.setProperty("--inv", "1"); });
+  ficha.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-agendar]"); if (!b) return;
+    const radio = $$('input[name="lugar"]', form).find((r) => r.value === b.dataset.agendar);
+    if (radio) radio.checked = true;
+    $("#encuentra").scrollIntoView({ behavior: reducido ? "auto" : "smooth" });
+    setTimeout(() => irA(!valor("quien") ? 1 : !valores("motivo").length ? 2 : !valor("profesional") ? 3 : 4), reducido ? 0 : 500);
+  });
+  mostrarSede("barranco", { zoom: false });
+  const mapaSedes = $("#mapa-sedes");
+  if ("IntersectionObserver" in window && !reducido) {
+    const ioMapa = new IntersectionObserver(([en]) => { if (en.isIntersecting) { mapaSedes.classList.add("entrar"); ioMapa.disconnect(); } }, { threshold: .35 });
+    ioMapa.observe(mapaSedes);
+  }
 
   /* ---------- Tarjetas que giran ---------- */
   $$(".giro").forEach((g) => g.addEventListener("click", () => {
