@@ -427,8 +427,31 @@ body.en-encuentra #cierre-compartido { display: none; }
 .perfil[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
 .perfil::details-content { block-size: 0; overflow: hidden; transition: block-size 450ms var(--ease-salida), content-visibility 450ms allow-discrete; }
 .perfil[open]::details-content { block-size: auto; }
-.perfil p { padding-top: 8px; font-size: .92rem; color: var(--texto-suave); }
+.perfil p { font-size: .92rem; color: var(--texto-suave); }
 .terapeuta[hidden] { display: none; }
+/* Tarjeta del equipo: datos que se leen de un vistazo */
+.terapeuta { gap: 18px; }
+.fila-dato { display: grid; gap: 8px; }
+.rotulo-dato { font-size: .82rem; font-weight: 500; color: var(--texto-suave); }
+.pips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pip { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.pip-ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--cielo); box-shadow: inset 0 0 0 1.5px var(--linea); color: #A3BCC0; transition: transform 400ms var(--ease-salida); }
+.pip-ico svg { width: 22px; height: 22px; }
+.pip-txt { font-size: .8125rem; color: var(--texto-suave); white-space: nowrap; }
+.pip.si .pip-ico { background: var(--petroleo); color: #fff; box-shadow: none; }
+.pip.si .pip-txt { color: var(--petroleo); font-weight: 500; }
+.terapeuta:hover .pip.si .pip-ico { transform: translateY(-3px); }
+.terapeuta:hover .pip.si:nth-child(2) .pip-ico { transition-delay: 50ms; } .terapeuta:hover .pip.si:nth-child(3) .pip-ico { transition-delay: 100ms; } .terapeuta:hover .pip.si:nth-child(4) .pip-ico { transition-delay: 150ms; }
+.lugares { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lugar { display: inline-flex; align-items: center; gap: 7px; font-size: .88rem; padding: 5px 12px 5px 10px; border-radius: 999px; background: var(--blanco); box-shadow: inset 0 0 0 1.5px var(--linea); color: var(--petroleo); }
+.lugar .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--s); }
+.lugar.virtual { background: var(--bruma); box-shadow: none; }
+.lugar.virtual svg { width: 16px; height: 16px; color: var(--marea); }
+.etiquetas li.mas { background: transparent; box-shadow: inset 0 0 0 1.5px var(--linea); color: var(--texto-suave); }
+.perfil-cuerpo { display: grid; gap: 8px; padding-top: 4px; }
+.perfil-cuerpo p { padding-top: 0; }
+.perfil-sub { font-size: .82rem; font-weight: 500; color: var(--petroleo) !important; margin-top: 6px; }
+
 .filtro { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px; }
 .filtro button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--bruma); color: var(--petroleo); font-size: .95rem; cursor: pointer; transition: background-color var(--t-rapido), color var(--t-rapido); }
 .filtro button:hover { box-shadow: inset 0 0 0 1.5px var(--marea-clara); }
@@ -592,6 +615,8 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   <symbol id="i-yo" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 20c.8-3.7 3.6-5.6 7-5.6s6.2 1.9 7 5.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-pareja" viewBox="0 0 24 24"><circle cx="8.5" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="15.5" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 19.5c.6-3 2.8-4.7 6-4.7 1.4 0 2.6.3 3.5 1M21.5 19.5c-.6-3-2.8-4.7-6-4.7-1.4 0-2.6.3-3.5 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="i-hijo" viewBox="0 0 24 24"><circle cx="8" cy="6.8" r="2.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c.5-3.6 2.4-5.8 5-5.8 1.3 0 2.4.5 3.3 1.5M12.5 20c.4-2.3 1.9-3.7 4-3.7s3.6 1.4 4 3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-p-nino" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 20c.4-3 2.2-4.8 4.5-4.8s4.1 1.8 4.5 4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 5.2c1-.9 4-.9 5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-p-adol" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 21c.6-4.2 3-6.6 6-6.6s5.4 2.4 6 6.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="15.4" y="12.2" width="4" height="5.4" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-central" viewBox="0 0 24 24"><path d="M4 13v-1a8 8 0 0 1 16 0v1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="4" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="17" y="13" width="4" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
   <symbol id="i-giro" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-estrella" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8Z"/></symbol>
@@ -914,7 +939,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   <div class="envoltura">
     <div class="intro aparece">
       <h1 class="como-h2" id="titulo-equipo">Conoce al equipo</h1>
-      <p>Seis psicólogos y psicoterapeutas con formación en terapias basadas en evidencia, en sede o por videollamada. Elige con quién quieres empezar y lo dejamos marcado en tu cuestionario.</p>
+      <p>Seis psicólogos y psicoterapeutas. Mira de un vistazo a quién atiende cada uno y dónde, y elige con quién empezar.</p>
     </div>
     <div class="filtro aparece" role="group" aria-label="Filtrar equipo por a quién atiende">
       <button type="button" data-filtro="todos" aria-pressed="true">Todo el equipo</button>
@@ -927,56 +952,98 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     <div class="equipo-rejilla" id="equipo-rejilla">
       <article class="terapeuta" data-atiende="adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p1">
         <div class="cabeza"><div class="avatar" style="--c:#2A7484"><img src="img/andrea-arias.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Andrea Arias Hurtado</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54910</p></div></div>
-        <p class="bio">Trabaja desde el modelo contextual, con un enfoque en el autocuidado y la autogestión.</p>
-        <p class="atiende"><span>Atiende a</span> adultos</p>
-        <p class="atiende"><span>Dónde</span> Jesús María y virtual</p>
-        <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Duelo</li><li>Regulación emocional</li><li>Autovalía</li><li>Búsqueda de sentido</li></ul>
-        <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología Clínica. Formada en Terapia de Aceptación y Compromiso (ACT), Activación Conductual (BATD), Mindfulness y Terapia Analítica Funcional (FACT), con entrenamiento en Terapia Dialéctica Conductual (DBT).</p></details>
+        <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: no</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: no</span></li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Duelo</li><li class="mas">+3</li></ul></div>
+        <details class="perfil"><summary>Ver perfil de Andrea</summary>
+          <div class="perfil-cuerpo">
+            <p>Trabaja desde el modelo contextual, con un enfoque en el autocuidado y la autogestión.</p>
+            <p class="perfil-sub">Todos sus temas</p>
+            <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Duelo</li><li>Regulación emocional</li><li>Autovalía</li><li>Búsqueda de sentido</li></ul>
+            <p class="perfil-sub">Formación</p>
+            <p>Licenciada en Psicología Clínica. Formada en Terapia de Aceptación y Compromiso (ACT), Activación Conductual (BATD), Mindfulness y Terapia Analítica Funcional (FACT), con entrenamiento en Terapia Dialéctica Conductual (DBT).</p>
+          </div>
+        </details>
         <button class="boton boton-claro" type="button" data-elegir="p1">Quiero atenderme con Andrea</button>
       </article>
       <article class="terapeuta" data-atiende="ninos adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p2">
         <div class="cabeza"><div class="avatar" style="--c:#0F4553"><img src="img/marcell-zarate.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Marcell Zárate Chacón</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 45227</p></div></div>
-        <p class="bio">Acompaña a niños, adolescentes, adultos y parejas, también en contextos de maltrato y consumo de sustancias.</p>
-        <p class="atiende"><span>Atiende a</span> niños, adolescentes, adultos, parejas</p>
-        <p class="atiende"><span>Dónde</span> Solo virtual</p>
-        <ul class="etiquetas"><li>Infancia y adolescencia</li><li>Orientación vocacional profesional</li><li>Terapia de pareja</li><li>Maltrato</li><li>Consumo de sustancias</li></ul>
-        <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC) y egresada de la maestría en Clínica-Educativa Infantil y Adolescencia. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p></details>
+        <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: sí</span></li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Infancia y adolescencia</li><li>Orientación vocacional profesional</li><li>Terapia de pareja</li><li class="mas">+2</li></ul></div>
+        <details class="perfil"><summary>Ver perfil de Marcell</summary>
+          <div class="perfil-cuerpo">
+            <p>Acompaña a niños, adolescentes, adultos y parejas, también en contextos de maltrato y consumo de sustancias.</p>
+            <p class="perfil-sub">Todos sus temas</p>
+            <ul class="etiquetas"><li>Infancia y adolescencia</li><li>Orientación vocacional profesional</li><li>Terapia de pareja</li><li>Maltrato</li><li>Consumo de sustancias</li></ul>
+            <p class="perfil-sub">Formación</p>
+            <p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC) y egresada de la maestría en Clínica-Educativa Infantil y Adolescencia. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p>
+          </div>
+        </details>
         <button class="boton boton-claro" type="button" data-elegir="p2">Quiero atenderme con Marcell</button>
       </article>
       <article class="terapeuta" data-atiende="ninos adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p3">
         <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><img src="img/cristina-chuquizuta.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Cristina Chuquizuta Garriazo</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54931</p></div></div>
-        <p class="bio">Con niños trabaja conducta, habilidades de aprendizaje, regulación emocional y dificultades de lenguaje.</p>
-        <p class="atiende"><span>Atiende a</span> niños, adultos</p>
-        <p class="atiende"><span>Dónde</span> Jesús María y virtual</p>
-        <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Autoestima</li><li>Habilidades sociales</li><li>Duelo y separación</li><li>Conducta y lenguaje en niños</li></ul>
-        <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC), Modificación y Terapia de Conducta, intervención en trauma y activación conductual para la depresión. Diplomado en Terapia de Lenguaje. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p></details>
+        <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: sí</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: no</span></li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Autoestima</li><li class="mas">+3</li></ul></div>
+        <details class="perfil"><summary>Ver perfil de Cristina</summary>
+          <div class="perfil-cuerpo">
+            <p>Con niños trabaja conducta, habilidades de aprendizaje, regulación emocional y dificultades de lenguaje.</p>
+            <p class="perfil-sub">Todos sus temas</p>
+            <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Autoestima</li><li>Habilidades sociales</li><li>Duelo y separación</li><li>Conducta y lenguaje en niños</li></ul>
+            <p class="perfil-sub">Formación</p>
+            <p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC), Modificación y Terapia de Conducta, intervención en trauma y activación conductual para la depresión. Diplomado en Terapia de Lenguaje. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p>
+          </div>
+        </details>
         <button class="boton boton-claro" type="button" data-elegir="p3">Quiero atenderme con Cristina</button>
       </article>
       <article class="terapeuta" data-atiende="adolescentes adultos parejas" data-sedes="barranco sanborja miraflores virtual" style="view-transition-name:p4">
         <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><img src="img/alejandro-alfaro.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Alejandro Alfaro Huamaní</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 53112</p></div></div>
-        <p class="bio">Trabaja con un enfoque conductual-contextual con adolescentes, parejas y adultos.</p>
-        <p class="atiende"><span>Atiende a</span> adolescentes, adultos, parejas</p>
-        <p class="atiende"><span>Dónde</span> Barranco, Miraflores, San Borja y virtual</p>
-        <ul class="etiquetas"><li>Desregulación emocional</li><li>Ansiedad</li><li>Depresión</li><li>Rupturas amorosas</li><li>Adicciones</li><li>Diversidad sexual</li></ul>
-        <details class="perfil"><summary>Formación</summary><p>Licenciado en Psicología, formado en Terapia Dialéctica Conductual (DBT) y Terapia de Aceptación y Compromiso (ACT). Entrenado en el protocolo L-RAMP para conducta suicida, Activación Conductual (BATD), Terapia Integral de Pareja (IBCT) y FAP. Hizo su SERUMS en un Centro de Salud Mental Comunitario.</p></details>
+        <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: sí</span></li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#E3A15E"><span class="punto" aria-hidden="true"></span>Barranco</li><li class="lugar" style="--s:#6C9BA3"><span class="punto" aria-hidden="true"></span>Miraflores</li><li class="lugar" style="--s:#0F4553"><span class="punto" aria-hidden="true"></span>San Borja</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Desregulación emocional</li><li>Ansiedad</li><li>Depresión</li><li class="mas">+3</li></ul></div>
+        <details class="perfil"><summary>Ver perfil de Alejandro</summary>
+          <div class="perfil-cuerpo">
+            <p>Trabaja con un enfoque conductual-contextual con adolescentes, parejas y adultos.</p>
+            <p class="perfil-sub">Todos sus temas</p>
+            <ul class="etiquetas"><li>Desregulación emocional</li><li>Ansiedad</li><li>Depresión</li><li>Rupturas amorosas</li><li>Adicciones</li><li>Diversidad sexual</li></ul>
+            <p class="perfil-sub">Formación</p>
+            <p>Licenciado en Psicología, formado en Terapia Dialéctica Conductual (DBT) y Terapia de Aceptación y Compromiso (ACT). Entrenado en el protocolo L-RAMP para conducta suicida, Activación Conductual (BATD), Terapia Integral de Pareja (IBCT) y FAP. Hizo su SERUMS en un Centro de Salud Mental Comunitario.</p>
+          </div>
+        </details>
         <button class="boton boton-claro" type="button" data-elegir="p4">Quiero atenderme con Alejandro</button>
       </article>
       <article class="terapeuta" data-atiende="adultos parejas" data-sedes="jesusmaria virtual" style="view-transition-name:p5">
         <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><img src="img/miguel-mallqui.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Miguel Mallqui Cárdenas</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por confirmar</span></p></div></div>
-        <p class="bio">Ayuda a parejas y familias a mejorar la comunicación y recuperar la confianza.</p>
-        <p class="atiende"><span>Atiende a</span> adultos, parejas</p>
-        <p class="atiende"><span>Dónde</span> Jesús María y virtual</p>
-        <ul class="etiquetas"><li>Comunicación en pareja</li><li>Crisis relacionales</li><li>Familia</li><li>Ansiedad</li><li>Depresión</li><li>Duelo</li></ul>
-        <details class="perfil"><summary>Formación</summary><p>Psicólogo con enfoque en Terapia Cognitivo-Conductual (TCC) y terapias contextuales como ACT y DBT, con formación en Terapia Sistémica. Trabajó más de un año en el Consultorio Psicológico de la UNMSM (COPSI).</p></details>
+        <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: no</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: sí</span></li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Comunicación en pareja</li><li>Crisis relacionales</li><li>Familia</li><li class="mas">+3</li></ul></div>
+        <details class="perfil"><summary>Ver perfil de Miguel</summary>
+          <div class="perfil-cuerpo">
+            <p>Ayuda a parejas y familias a mejorar la comunicación y recuperar la confianza.</p>
+            <p class="perfil-sub">Todos sus temas</p>
+            <ul class="etiquetas"><li>Comunicación en pareja</li><li>Crisis relacionales</li><li>Familia</li><li>Ansiedad</li><li>Depresión</li><li>Duelo</li></ul>
+            <p class="perfil-sub">Formación</p>
+            <p>Psicólogo con enfoque en Terapia Cognitivo-Conductual (TCC) y terapias contextuales como ACT y DBT, con formación en Terapia Sistémica. Trabajó más de un año en el Consultorio Psicológico de la UNMSM (COPSI).</p>
+          </div>
+        </details>
         <button class="boton boton-claro" type="button" data-elegir="p5">Quiero atenderme con Miguel</button>
       </article>
       <article class="terapeuta" data-atiende="adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p6">
         <div class="cabeza"><div class="avatar" style="--c:#14505F"><img src="img/cesar-rojas.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">César Rojas Ruiz</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 36191</p></div></div>
-        <p class="bio">Miembro de la Sociedad Peruana de Suicidología y ponente nacional e internacional.</p>
-        <p class="atiende"><span>Atiende a</span> adolescentes, adultos, parejas</p>
-        <p class="atiende"><span>Dónde</span> Solo virtual</p>
-        <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li>Problemas de conducta</li><li>Crisis emocionales</li></ul>
-        <details class="perfil"><summary>Formación</summary><p>Licenciado en Psicología y magíster en Psicología Educativa. Terapeuta cognitivo-conductual con enfoque en Terapia Racional Emotiva (TCC-TREC), con diplomado en intervención en conductas suicidas y especialización en modificación de conducta.</p></details>
+        <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: sí</span></li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
+        <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li class="mas">+2</li></ul></div>
+        <details class="perfil"><summary>Ver perfil de César</summary>
+          <div class="perfil-cuerpo">
+            <p>Miembro de la Sociedad Peruana de Suicidología y ponente nacional e internacional.</p>
+            <p class="perfil-sub">Todos sus temas</p>
+            <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li>Problemas de conducta</li><li>Crisis emocionales</li></ul>
+            <p class="perfil-sub">Formación</p>
+            <p>Licenciado en Psicología y magíster en Psicología Educativa. Terapeuta cognitivo-conductual con enfoque en Terapia Racional Emotiva (TCC-TREC), con diplomado en intervención en conductas suicidas y especialización en modificación de conducta.</p>
+          </div>
+        </details>
         <button class="boton boton-claro" type="button" data-elegir="p6">Quiero atenderme con César</button>
       </article>
     </div>
