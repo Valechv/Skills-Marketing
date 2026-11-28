@@ -336,7 +336,7 @@ p { margin: 0; }
 @media (max-width: 560px) { .mitos-lista { grid-template-columns: 1fr; } .giro { min-height: 190px; } }
 
 /* ---------- Equipo ---------- */
-.equipo-rejilla { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.equipo-rejilla { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .terapeuta {
   background: var(--blanco); border-radius: var(--radio-s); padding: 26px; display: flex; flex-direction: column; gap: 16px;
   box-shadow: 0 0 0 1px rgba(15,69,83,.07); transition: transform var(--t-medio) var(--ease-salida), box-shadow var(--t-medio);
@@ -353,6 +353,24 @@ p { margin: 0; }
 .etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .etiquetas li { font-size: .85rem; padding: 5px 11px; border-radius: 999px; background: var(--bruma); color: var(--petroleo); }
 .terapeuta .boton { margin-top: auto; min-height: 44px; font-size: .93rem; }
+.terapeuta .bio { color: var(--texto); font-size: .97rem; }
+.terapeuta .atiende { font-size: .92rem; color: var(--texto-suave); }
+.terapeuta .atiende span { color: var(--petroleo); font-weight: 500; }
+.perfil summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; color: var(--marea); font-weight: 400; padding: 4px 0; }
+.perfil summary::-webkit-details-marker { display: none; }
+.perfil summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--t-medio) var(--ease-salida); }
+.perfil[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
+.perfil::details-content { block-size: 0; overflow: hidden; transition: block-size 450ms var(--ease-salida), content-visibility 450ms allow-discrete; }
+.perfil[open]::details-content { block-size: auto; }
+.perfil p { padding-top: 8px; font-size: .92rem; color: var(--texto-suave); }
+.terapeuta[hidden] { display: none; }
+.filtro { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px; }
+.filtro button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; background: var(--bruma); color: var(--petroleo); font-size: .95rem; cursor: pointer; transition: background-color var(--t-rapido), color var(--t-rapido); }
+.filtro button:hover { box-shadow: inset 0 0 0 1.5px var(--marea-clara); }
+.filtro button[aria-pressed="true"] { background: var(--petroleo); color: #fff; }
+.equipo-rejilla { margin-top: 28px; }
+::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
+.persona[hidden] { display: none; }
 @media (max-width: 960px) { .equipo-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .equipo-rejilla { grid-template-columns: 1fr; } }
 
@@ -585,15 +603,15 @@ p { margin: 0; }
         <!-- Paso 3 -->
         <fieldset class="paso" data-paso="3" hidden>
           <legend>¿Con quién te gustaría atenderte?</legend>
-          <p class="ayuda">Si no conoces a nadie del equipo, deja que la central te recomiende según lo que nos contaste.</p>
+          <p class="ayuda" id="ayuda-personas">Si no conoces a nadie del equipo, deja que la central te recomiende según lo que nos contaste.</p>
           <div class="personas" id="personas">
             <div class="persona central"><input type="radio" name="profesional" id="p0" value="que la central me recomiende"><label for="p0"><span class="inicial"><svg aria-hidden="true"><use href="#i-central"/></svg></span><span><strong>Prefiero que la central me recomiende</strong><small>Te sugerimos a quien mejor encaje con tu caso</small></span></label></div>
-            <div class="persona"><input type="radio" name="profesional" id="p1" value="Andrea Arias"><label for="p1"><span class="inicial" style="--c:#2A7484">AA</span><span><strong>Andrea Arias</strong><small>Psicóloga</small></span></label></div>
-            <div class="persona"><input type="radio" name="profesional" id="p2" value="Marcell Zárate"><label for="p2"><span class="inicial" style="--c:#0F4553">MZ</span><span><strong>Marcell Zárate</strong><small>Orientación vocacional</small></span></label></div>
-            <div class="persona"><input type="radio" name="profesional" id="p3" value="Cristina Chuquizuta"><label for="p3"><span class="inicial" style="--c:#3D8A8F">CC</span><span><strong>Cristina Chuquizuta</strong><small>Psicóloga</small></span></label></div>
-            <div class="persona"><input type="radio" name="profesional" id="p4" value="Alejandro Alfaro"><label for="p4"><span class="inicial" style="--c:#1D5D6C">AA</span><span><strong>Alejandro Alfaro</strong><small>Barranco, San Borja y Miraflores</small></span></label></div>
-            <div class="persona"><input type="radio" name="profesional" id="p5" value="Miguel Mallqui"><label for="p5"><span class="inicial" style="--c:#2F6F7A">MM</span><span><strong>Miguel Mallqui</strong><small>Psicólogo</small></span></label></div>
-            <div class="persona"><input type="radio" name="profesional" id="p6" value="César"><label for="p6"><span class="inicial" style="--c:#14505F">C</span><span><strong>César</strong><small>Atiende parejas</small></span></label></div>
+            <div class="persona" data-atiende="adultos"><input type="radio" name="profesional" id="p1" value="Andrea Arias Hurtado"><label for="p1"><span class="inicial" style="--c:#2A7484">AA</span><span><strong>Andrea Arias Hurtado</strong><small>Ansiedad, depresión y duelo</small></span></label></div>
+            <div class="persona" data-atiende="ninos adolescentes adultos parejas"><input type="radio" name="profesional" id="p2" value="Marcell Zárate Chacón"><label for="p2"><span class="inicial" style="--c:#0F4553">MZ</span><span><strong>Marcell Zárate Chacón</strong><small>Niños, adolescentes y orientación vocacional</small></span></label></div>
+            <div class="persona" data-atiende="ninos adultos"><input type="radio" name="profesional" id="p3" value="Cristina Chuquizuta Garriazo"><label for="p3"><span class="inicial" style="--c:#3D8A8F">CC</span><span><strong>Cristina Chuquizuta Garriazo</strong><small>Adultos, y conducta y lenguaje en niños</small></span></label></div>
+            <div class="persona" data-atiende="adolescentes adultos parejas"><input type="radio" name="profesional" id="p4" value="Alejandro Alfaro Huamaní"><label for="p4"><span class="inicial" style="--c:#1D5D6C">AA</span><span><strong>Alejandro Alfaro Huamaní</strong><small>Regulación emocional y rupturas amorosas</small></span></label></div>
+            <div class="persona" data-atiende="adultos parejas"><input type="radio" name="profesional" id="p5" value="Miguel Mallqui Cárdenas"><label for="p5"><span class="inicial" style="--c:#2F6F7A">MM</span><span><strong>Miguel Mallqui Cárdenas</strong><small>Parejas, familias y ansiedad</small></span></label></div>
+            <div class="persona" data-atiende="adolescentes adultos parejas"><input type="radio" name="profesional" id="p6" value="César Rojas Ruiz"><label for="p6"><span class="inicial" style="--c:#14505F">CR</span><span><strong>César Rojas Ruiz</strong><small>Pareja, ansiedad y conducta</small></span></label></div>
           </div>
         </fieldset>
 
@@ -700,37 +718,63 @@ p { margin: 0; }
   <div class="envoltura">
     <div class="intro aparece">
       <h2 id="titulo-equipo">Conoce al equipo</h2>
-      <p>Seis psicólogos colegiados. Elige con quién quieres empezar y lo dejamos marcado en tu cuestionario.</p>
+      <p>Seis psicólogos y psicoterapeutas con formación en terapias basadas en evidencia. Elige con quién quieres empezar y lo dejamos marcado en tu cuestionario.</p>
     </div>
-    <div class="equipo-rejilla aparece-lista">
-      <article class="terapeuta">
-        <div class="cabeza"><div class="avatar" style="--c:#2A7484"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>AA</span></div><div><h3>Andrea Arias</h3><p class="colegiatura">C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
-        <ul class="etiquetas"><li class="pendiente">Especialidad por agregar</li></ul>
+    <div class="filtro aparece" role="group" aria-label="Filtrar equipo por a quién atiende">
+      <button type="button" data-filtro="todos" aria-pressed="true">Todo el equipo</button>
+      <button type="button" data-filtro="ninos" aria-pressed="false">Niños</button>
+      <button type="button" data-filtro="adolescentes" aria-pressed="false">Adolescentes</button>
+      <button type="button" data-filtro="adultos" aria-pressed="false">Adultos</button>
+      <button type="button" data-filtro="parejas" aria-pressed="false">Parejas</button>
+    </div>
+    <p class="sr" id="filtro-estado" aria-live="polite"></p>
+    <div class="equipo-rejilla" id="equipo-rejilla">
+      <article class="terapeuta" data-atiende="adultos" style="view-transition-name:p1">
+        <div class="cabeza"><div class="avatar" style="--c:#2A7484"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>AA</span></div><div><h3>Andrea Arias Hurtado</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54910</p></div></div>
+        <p class="bio">Trabaja desde el modelo contextual, con un enfoque en el autocuidado y la autogestión.</p>
+        <p class="atiende"><span>Atiende a</span> adultos</p>
+        <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Duelo</li><li>Regulación emocional</li><li>Autovalía</li><li>Búsqueda de sentido</li></ul>
+        <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología Clínica. Formada en Terapia de Aceptación y Compromiso (ACT), Activación Conductual (BATD), Mindfulness y Terapia Analítica Funcional (FACT), con entrenamiento en Terapia Dialéctica Conductual (DBT).</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p1">Quiero atenderme con Andrea</button>
       </article>
-      <article class="terapeuta">
-        <div class="cabeza"><div class="avatar" style="--c:#0F4553"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>MZ</span></div><div><h3>Marcell Zárate</h3><p class="colegiatura">C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
-        <ul class="etiquetas"><li>Orientación vocacional profesional</li></ul>
+      <article class="terapeuta" data-atiende="ninos adolescentes adultos parejas" style="view-transition-name:p2">
+        <div class="cabeza"><div class="avatar" style="--c:#0F4553"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>MZ</span></div><div><h3>Marcell Zárate Chacón</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 45227</p></div></div>
+        <p class="bio">Acompaña a niños, adolescentes, adultos y parejas, también en contextos de maltrato y consumo de sustancias.</p>
+        <p class="atiende"><span>Atiende a</span> niños, adolescentes, adultos, parejas</p>
+        <ul class="etiquetas"><li>Infancia y adolescencia</li><li>Orientación vocacional profesional</li><li>Terapia de pareja</li><li>Maltrato</li><li>Consumo de sustancias</li></ul>
+        <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC) y egresada de la maestría en Clínica-Educativa Infantil y Adolescencia. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p2">Quiero atenderme con Marcell</button>
       </article>
-      <article class="terapeuta">
-        <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>CC</span></div><div><h3>Cristina Chuquizuta</h3><p class="colegiatura">C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
-        <ul class="etiquetas"><li class="pendiente">Especialidad por agregar</li></ul>
+      <article class="terapeuta" data-atiende="ninos adultos" style="view-transition-name:p3">
+        <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>CC</span></div><div><h3>Cristina Chuquizuta Garriazo</h3><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54931</p></div></div>
+        <p class="bio">Con niños trabaja conducta, habilidades de aprendizaje, regulación emocional y dificultades de lenguaje.</p>
+        <p class="atiende"><span>Atiende a</span> niños, adultos</p>
+        <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Autoestima</li><li>Habilidades sociales</li><li>Duelo y separación</li><li>Conducta y lenguaje en niños</li></ul>
+        <details class="perfil"><summary>Formación</summary><p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC), Modificación y Terapia de Conducta, intervención en trauma y activación conductual para la depresión. Diplomado en Terapia de Lenguaje. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p3">Quiero atenderme con Cristina</button>
       </article>
-      <article class="terapeuta">
-        <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>AA</span></div><div><h3>Alejandro Alfaro</h3><p class="colegiatura">C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
-        <ul class="etiquetas"><li>Barranco</li><li>San Borja</li><li>Miraflores</li></ul>
+      <article class="terapeuta" data-atiende="adolescentes adultos parejas" style="view-transition-name:p4">
+        <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>AA</span></div><div><h3>Alejandro Alfaro Huamaní</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 53112</p></div></div>
+        <p class="bio">Atiende en Barranco, San Borja y Miraflores. Trabaja con un enfoque conductual-contextual.</p>
+        <p class="atiende"><span>Atiende a</span> adolescentes, adultos, parejas</p>
+        <ul class="etiquetas"><li>Desregulación emocional</li><li>Ansiedad</li><li>Depresión</li><li>Rupturas amorosas</li><li>Adicciones</li><li>Diversidad sexual</li></ul>
+        <details class="perfil"><summary>Formación</summary><p>Licenciado en Psicología, formado en Terapia Dialéctica Conductual (DBT) y Terapia de Aceptación y Compromiso (ACT). Entrenado en el protocolo L-RAMP para conducta suicida, Activación Conductual (BATD), Terapia Integral de Pareja (IBCT) y FAP. Hizo su SERUMS en un Centro de Salud Mental Comunitario.</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p4">Quiero atenderme con Alejandro</button>
       </article>
-      <article class="terapeuta">
-        <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>MM</span></div><div><h3>Miguel Mallqui</h3><p class="colegiatura">C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
-        <ul class="etiquetas"><li class="pendiente">Especialidad por agregar</li></ul>
+      <article class="terapeuta" data-atiende="adultos parejas" style="view-transition-name:p5">
+        <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>MM</span></div><div><h3>Miguel Mallqui Cárdenas</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
+        <p class="bio">Ayuda a parejas y familias a mejorar la comunicación y recuperar la confianza.</p>
+        <p class="atiende"><span>Atiende a</span> adultos, parejas</p>
+        <ul class="etiquetas"><li>Comunicación en pareja</li><li>Crisis relacionales</li><li>Familia</li><li>Ansiedad</li><li>Depresión</li><li>Duelo</li></ul>
+        <details class="perfil"><summary>Formación</summary><p>Psicólogo con enfoque en Terapia Cognitivo-Conductual (TCC) y terapias contextuales como ACT y DBT, con formación en Terapia Sistémica. Trabajó más de un año en el Consultorio Psicológico de la UNMSM (COPSI).</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p5">Quiero atenderme con Miguel</button>
       </article>
-      <article class="terapeuta">
-        <div class="cabeza"><div class="avatar" style="--c:#14505F"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>C</span></div><div><h3>César <span class="pendiente">apellido</span></h3><p class="colegiatura">C.Ps.P. <span class="pendiente">por agregar</span></p></div></div>
-        <ul class="etiquetas"><li>Terapia de pareja</li></ul>
+      <article class="terapeuta" data-atiende="adolescentes adultos parejas" style="view-transition-name:p6">
+        <div class="cabeza"><div class="avatar" style="--c:#14505F"><svg aria-hidden="true"><use href="#i-ola"/></svg><span>CR</span></div><div><h3>César Rojas Ruiz</h3><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 36191</p></div></div>
+        <p class="bio">Miembro de la Sociedad Peruana de Suicidología y ponente nacional e internacional.</p>
+        <p class="atiende"><span>Atiende a</span> adolescentes, adultos, parejas</p>
+        <ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li>Problemas de conducta</li><li>Autolesiones</li><li>Prevención del suicidio</li></ul>
+        <details class="perfil"><summary>Formación</summary><p>Licenciado en Psicología y magíster en Psicología Educativa. Terapeuta cognitivo-conductual con enfoque en Terapia Racional Emotiva (TCC-TREC), con diplomado en intervención en conductas suicidas y especialización en modificación de conducta.</p></details>
         <button class="boton boton-claro" type="button" data-elegir="p6">Quiero atenderme con César</button>
       </article>
     </div>
@@ -981,6 +1025,15 @@ p { margin: 0; }
     const nombre = e.target.name;
     // Sugerencias suaves según para quién
     if (nombre === "quien") {
+      const clave = { "mi pareja y yo": "parejas", "mi hijo o hija": "menores" }[e.target.value] || "adultos";
+      let n = 0;
+      $$(".persona[data-atiende]", form).forEach((p) => {
+        const a = p.dataset.atiende.split(" ");
+        const ok = clave === "menores" ? (a.includes("ninos") || a.includes("adolescentes")) : a.includes(clave);
+        p.hidden = !ok; if (ok) n++;
+        if (!ok && p.querySelector("input").checked) p.querySelector("input").checked = false;
+      });
+      $("#ayuda-personas").textContent = `Te mostramos a los ${n} profesionales que atienden ${clave === "menores" ? "a niños o adolescentes" : clave === "parejas" ? "a parejas" : "a adultos"}. Si no conoces a nadie, deja que la central te recomiende.`;
       const sugerido = { "mi pareja y yo": "mo6", "mi hijo o hija": "mo7" }[e.target.value];
       if (sugerido && !valores("motivo").length) $("#" + sugerido).checked = true;
     }
@@ -993,7 +1046,9 @@ p { margin: 0; }
 
   // Elegir profesional desde las tarjetas del equipo
   $$("[data-elegir]").forEach((b) => b.addEventListener("click", () => {
-    $("#" + b.dataset.elegir).checked = true;
+    const radio = $("#" + b.dataset.elegir);
+    radio.closest(".persona").hidden = false;
+    radio.checked = true;
     $("#encuentra").scrollIntoView({ behavior: reducido ? "auto" : "smooth" });
     const destino = !valor("quien") ? 1 : !valores("motivo").length ? 2 : 4;
     setTimeout(() => irA(destino), reducido ? 0 : 500);
@@ -1006,6 +1061,21 @@ p { margin: 0; }
     a.href = wa("Hola, quisiera información para agendar una consulta en Mente Efectiva.");
     a.target = "_blank"; a.rel = "noopener";
   });
+
+
+  /* ---------- Filtro del equipo ---------- */
+  const NOMBRES = { todos: "todo el equipo", ninos: "niños", adolescentes: "adolescentes", adultos: "adultos", parejas: "parejas" };
+  const tarjetas = $$(".terapeuta");
+  function filtrar(clave) {
+    const aplicar = () => {
+      $$(".filtro button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filtro === clave)));
+      let n = 0;
+      tarjetas.forEach((t) => { const ok = clave === "todos" || t.dataset.atiende.split(" ").includes(clave); t.hidden = !ok; if (ok) n++; });
+      $("#filtro-estado").textContent = `${n} profesionales para ${NOMBRES[clave]}`;
+    };
+    if (document.startViewTransition && !reducido) document.startViewTransition(aplicar); else aplicar();
+  }
+  $$(".filtro button").forEach((b) => b.addEventListener("click", () => filtrar(b.dataset.filtro)));
 
   /* ---------- Tarjetas que giran ---------- */
   $$(".giro").forEach((g) => g.addEventListener("click", () => {
