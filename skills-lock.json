@@ -149,6 +149,13 @@
       "skillPath": "skills/free-tools/SKILL.md",
       "computedHash": "429be64d04d27a6d78c9f61e23649f0509ee2467fddac8da481b3a3c7f8a6209"
     },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "sourceType": "github",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
+    },
     "image": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
