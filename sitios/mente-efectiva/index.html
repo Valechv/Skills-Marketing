@@ -357,6 +357,49 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 }
 @media (max-width: 480px) { .valores-lista { grid-template-columns: 1fr; } .valores-lista li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--linea); } }
 
+
+/* ---------- Perfil de cada terapeuta ---------- */
+.ver-perfil { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: .95rem; font-weight: 500; color: var(--marea); text-decoration: none; }
+.ver-perfil::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .ver-perfil:hover { color: var(--petroleo); } .ver-perfil:hover::after { transform: translateX(4px) rotate(45deg); } }
+.volver-equipo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--marea); font-weight: 500; text-decoration: none; }
+.volver-equipo::before { content: ""; width: 8px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .volver-equipo:hover::before { transform: translateX(-4px) rotate(45deg); } }
+.perfil-grid { margin-top: 24px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+.perfil-lado { position: sticky; top: 110px; display: grid; gap: 18px; justify-items: start; }
+.perfil-foto { width: min(320px, 100%); aspect-ratio: 1; border-radius: 50%; padding: 6px; background: conic-gradient(from 200deg, var(--marea), var(--marea-clara), var(--amanecer), var(--marea)); box-shadow: 0 30px 60px -30px rgba(15,69,83,.5); }
+.perfil-foto img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--bruma); }
+.perfil-lado h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+.perfil-lado .rol { color: var(--texto-suave); }
+.perfil-lado .boton { width: 100%; }
+.perfil-cuerpo-vista { display: grid; gap: 30px; min-width: 0; }
+.perfil-bloque h2 { font-size: 1.05rem; font-weight: 500; color: var(--marea); margin-bottom: 12px; letter-spacing: 0; }
+.perfil-bloque p { font-size: 1.1rem; line-height: 1.7; color: var(--texto); max-width: 40rem; }
+.perfil-cita { margin: 0; padding: 26px 28px; border-radius: var(--radio-l); background: var(--bruma); position: relative; }
+.perfil-cita blockquote { margin: 0; font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.5; color: var(--petroleo); font-weight: 400; }
+.perfil-cita figcaption { margin-top: 12px; font-size: .9rem; color: var(--texto-suave); }
+.perfil-bloque .pips { max-width: 420px; }
+.perfil-bloque .etiquetas li { font-size: .95rem; padding: 7px 14px; }
+.otros { margin-top: clamp(48px, 7vw, 88px); padding-top: 28px; border-top: 1px solid var(--linea); }
+.otros-lista { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+.otros-lista a { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 16px 6px 6px; border-radius: 999px; background: var(--bruma); color: var(--petroleo); text-decoration: none; font-weight: 500; font-size: .95rem; transition: background-color 160ms ease, transform 160ms var(--ease-out); }
+.otros-lista a:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) { .otros-lista a:hover { background: var(--linea); } }
+.otros-lista img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+/* entrada coreografiada del perfil: foto, nombre, contenido */
+.vista[data-vista="perfil"]:not([hidden]) .perfil-foto { animation: perfilFoto 600ms var(--ease-out) both; }
+.vista[data-vista="perfil"]:not([hidden]) .perfil-lado > :not(.perfil-foto) { animation: pasoEntra 420ms var(--ease-out) both; animation-delay: 120ms; }
+.vista[data-vista="perfil"]:not([hidden]) .perfil-cuerpo-vista > * { animation: aparece 480ms var(--ease-out) both; }
+.vista[data-vista="perfil"]:not([hidden]) .perfil-cuerpo-vista > :nth-child(2) { animation-delay: 60ms; }
+.vista[data-vista="perfil"]:not([hidden]) .perfil-cuerpo-vista > :nth-child(3) { animation-delay: 110ms; }
+.vista[data-vista="perfil"]:not([hidden]) .perfil-cuerpo-vista > :nth-child(n+4) { animation-delay: 150ms; }
+@keyframes perfilFoto { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .perfil-grid { grid-template-columns: 1fr; }
+  .perfil-lado { position: static; justify-items: center; text-align: center; }
+  .perfil-foto { width: min(220px, 70%); }
+}
+
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
 section[id] { scroll-margin-top: 76px; }
@@ -1181,12 +1224,13 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </div>
     <p class="sr" id="filtro-estado" aria-live="polite"></p>
     <div class="equipo-rejilla" id="equipo-rejilla">
-      <article class="terapeuta" data-atiende="adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p1">
+      <article class="terapeuta" data-slug="andrea" data-id="p1" data-vision="Ser una institución accesible que pueda brindar el servicio de tratamiento a la salud mental desde el abordaje conductual, difundiendo el mensaje de autogestión y autocuidado." data-atiende="adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p1">
         <div class="cabeza"><div class="avatar" style="--c:#2A7484"><img src="img/andrea-arias.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Andrea Arias Hurtado</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54910</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: no</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: no</span></li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Duelo</li><li class="mas">+3</li></ul></div>
-        <details class="perfil"><summary>Ver perfil de Andrea</summary>
+        <a class="ver-perfil" href="#terapeuta-andrea">Ver perfil completo de Andrea</a>
+        <div class="perfil-datos" hidden>
           <div class="perfil-cuerpo">
             <p>Trabaja desde el modelo contextual, con un enfoque en el autocuidado y la autogestión.</p>
             <p class="perfil-sub">Todos sus temas</p>
@@ -1194,15 +1238,16 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <p class="perfil-sub">Formación</p>
             <p>Licenciada en Psicología Clínica. Formada en Terapia de Aceptación y Compromiso (ACT), Activación Conductual (BATD), Mindfulness y Terapia Analítica Funcional (FACT), con entrenamiento en Terapia Dialéctica Conductual (DBT).</p>
           </div>
-        </details>
+        </div>
         <button class="boton boton-claro" type="button" data-elegir="p1">Quiero atenderme con Andrea</button>
       </article>
-      <article class="terapeuta" data-atiende="ninos adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p2">
+      <article class="terapeuta" data-slug="marcell" data-id="p2" data-vision="Lograr dar acceso y visibilidad a la salud mental de calidad, poniendo a disposición mis capacidades y experiencia profesional al servicio de quienes más lo necesitan." data-atiende="ninos adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p2">
         <div class="cabeza"><div class="avatar" style="--c:#0F4553"><img src="img/marcell-zarate.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Marcell Zárate Chacón</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 45227</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: sí</span></li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Infancia y adolescencia</li><li>Orientación vocacional profesional</li><li>Terapia de pareja</li><li class="mas">+2</li></ul></div>
-        <details class="perfil"><summary>Ver perfil de Marcell</summary>
+        <a class="ver-perfil" href="#terapeuta-marcell">Ver perfil completo de Marcell</a>
+        <div class="perfil-datos" hidden>
           <div class="perfil-cuerpo">
             <p>Acompaña a niños, adolescentes, adultos y parejas, también en contextos de maltrato y consumo de sustancias.</p>
             <p class="perfil-sub">Todos sus temas</p>
@@ -1210,15 +1255,16 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <p class="perfil-sub">Formación</p>
             <p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC) y egresada de la maestría en Clínica-Educativa Infantil y Adolescencia. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p>
           </div>
-        </details>
+        </div>
         <button class="boton boton-claro" type="button" data-elegir="p2">Quiero atenderme con Marcell</button>
       </article>
-      <article class="terapeuta" data-atiende="ninos adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p3">
+      <article class="terapeuta" data-slug="cristina" data-id="p3" data-vision="Acompañar procesos de psicoterapia identificando limitantes a nivel cognitivo y conductual, y entrenando habilidades efectivas que faciliten el logro de metas." data-atiende="ninos adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p3">
         <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><img src="img/cristina-chuquizuta.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Cristina Chuquizuta Garriazo</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54931</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: sí</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: no</span></li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Autoestima</li><li class="mas">+3</li></ul></div>
-        <details class="perfil"><summary>Ver perfil de Cristina</summary>
+        <a class="ver-perfil" href="#terapeuta-cristina">Ver perfil completo de Cristina</a>
+        <div class="perfil-datos" hidden>
           <div class="perfil-cuerpo">
             <p>Con niños trabaja conducta, habilidades de aprendizaje, regulación emocional y dificultades de lenguaje.</p>
             <p class="perfil-sub">Todos sus temas</p>
@@ -1226,15 +1272,16 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <p class="perfil-sub">Formación</p>
             <p>Licenciada en Psicología, formada en Terapia Cognitivo-Conductual (TCC), Modificación y Terapia de Conducta, intervención en trauma y activación conductual para la depresión. Diplomado en Terapia de Lenguaje. Actualmente se forma en Terapia Dialéctica Conductual (DBT).</p>
           </div>
-        </details>
+        </div>
         <button class="boton boton-claro" type="button" data-elegir="p3">Quiero atenderme con Cristina</button>
       </article>
-      <article class="terapeuta" data-atiende="adolescentes adultos parejas" data-sedes="barranco sanborja miraflores virtual" style="view-transition-name:p4">
+      <article class="terapeuta" data-slug="alejandro" data-id="p4" data-vision="Crear puentes hacia las distintas poblaciones que requieren de un servicio de salud mental digno y accesible, con tecnología y psicoterapia con evidencia que permitan cambios sostenibles." data-atiende="adolescentes adultos parejas" data-sedes="barranco sanborja miraflores virtual" style="view-transition-name:p4">
         <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><img src="img/alejandro-alfaro.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Alejandro Alfaro Huamaní</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 53112</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: sí</span></li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#E3A15E"><span class="punto" aria-hidden="true"></span>Barranco</li><li class="lugar" style="--s:#6C9BA3"><span class="punto" aria-hidden="true"></span>Miraflores</li><li class="lugar" style="--s:#0F4553"><span class="punto" aria-hidden="true"></span>San Borja</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Desregulación emocional</li><li>Ansiedad</li><li>Depresión</li><li class="mas">+3</li></ul></div>
-        <details class="perfil"><summary>Ver perfil de Alejandro</summary>
+        <a class="ver-perfil" href="#terapeuta-alejandro">Ver perfil completo de Alejandro</a>
+        <div class="perfil-datos" hidden>
           <div class="perfil-cuerpo">
             <p>Trabaja con un enfoque conductual-contextual con adolescentes, parejas y adultos.</p>
             <p class="perfil-sub">Todos sus temas</p>
@@ -1242,15 +1289,16 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <p class="perfil-sub">Formación</p>
             <p>Licenciado en Psicología, formado en Terapia Dialéctica Conductual (DBT) y Terapia de Aceptación y Compromiso (ACT). Entrenado en el protocolo L-RAMP para conducta suicida, Activación Conductual (BATD), Terapia Integral de Pareja (IBCT) y FAP. Hizo su SERUMS en un Centro de Salud Mental Comunitario.</p>
           </div>
-        </details>
+        </div>
         <button class="boton boton-claro" type="button" data-elegir="p4">Quiero atenderme con Alejandro</button>
       </article>
-      <article class="terapeuta" data-atiende="adultos parejas" data-sedes="jesusmaria virtual" style="view-transition-name:p5">
+      <article class="terapeuta" data-slug="miguel" data-id="p5" data-vision="Ofrecer un acompañamiento humano y profesional, donde cada persona, pareja o familia encuentre un lugar seguro para sanar, crecer y reconectarse con su bienestar." data-atiende="adultos parejas" data-sedes="jesusmaria virtual" style="view-transition-name:p5">
         <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><img src="img/miguel-mallqui.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Miguel Mallqui Cárdenas</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por confirmar</span></p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: no</span></li><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: sí</span></li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Comunicación en pareja</li><li>Crisis relacionales</li><li>Familia</li><li class="mas">+3</li></ul></div>
-        <details class="perfil"><summary>Ver perfil de Miguel</summary>
+        <a class="ver-perfil" href="#terapeuta-miguel">Ver perfil completo de Miguel</a>
+        <div class="perfil-datos" hidden>
           <div class="perfil-cuerpo">
             <p>Ayuda a parejas y familias a mejorar la comunicación y recuperar la confianza.</p>
             <p class="perfil-sub">Todos sus temas</p>
@@ -1258,15 +1306,16 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <p class="perfil-sub">Formación</p>
             <p>Psicólogo con enfoque en Terapia Cognitivo-Conductual (TCC) y terapias contextuales como ACT y DBT, con formación en Terapia Sistémica. Trabajó más de un año en el Consultorio Psicológico de la UNMSM (COPSI).</p>
           </div>
-        </details>
+        </div>
         <button class="boton boton-claro" type="button" data-elegir="p5">Quiero atenderme con Miguel</button>
       </article>
-      <article class="terapeuta" data-atiende="adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p6">
+      <article class="terapeuta" data-slug="cesar" data-id="p6" data-vision="Brindar un servicio profesional de calidad y en base a la evidencia científica, al servicio de quienes lo necesiten." data-atiende="adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p6">
         <div class="cabeza"><div class="avatar" style="--c:#14505F"><img src="img/cesar-rojas.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">César Rojas Ruiz</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 36191</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="pips"><li class="pip"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-nino"/></svg></span><span class="pip-txt" aria-hidden="true">Niños</span><span class="sr">Niños: no</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-p-adol"/></svg></span><span class="pip-txt" aria-hidden="true">Adolesc.</span><span class="sr">Adolescentes: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-yo"/></svg></span><span class="pip-txt" aria-hidden="true">Adultos</span><span class="sr">Adultos: sí</span></li><li class="pip si"><span class="pip-ico" aria-hidden="true"><svg><use href="#i-pareja"/></svg></span><span class="pip-txt" aria-hidden="true">Parejas</span><span class="sr">Parejas: sí</span></li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li class="mas">+2</li></ul></div>
-        <details class="perfil"><summary>Ver perfil de César</summary>
+        <a class="ver-perfil" href="#terapeuta-cesar">Ver perfil completo de César</a>
+        <div class="perfil-datos" hidden>
           <div class="perfil-cuerpo">
             <p>Miembro de la Sociedad Peruana de Suicidología y ponente nacional e internacional.</p>
             <p class="perfil-sub">Todos sus temas</p>
@@ -1274,9 +1323,22 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <p class="perfil-sub">Formación</p>
             <p>Licenciado en Psicología y magíster en Psicología Educativa. Terapeuta cognitivo-conductual con enfoque en Terapia Racional Emotiva (TCC-TREC), con diplomado en intervención en conductas suicidas y especialización en modificación de conducta.</p>
           </div>
-        </details>
+        </div>
         <button class="boton boton-claro" type="button" data-elegir="p6">Quiero atenderme con César</button>
       </article>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="vista" data-vista="perfil" data-titulo="Perfil" hidden>
+<section class="perfil-vista bloque" aria-labelledby="perfil-nombre">
+  <div class="envoltura">
+    <a class="volver-equipo" href="#equipo">Volver al equipo</a>
+    <div class="perfil-grid" id="perfil-contenido"></div>
+    <div class="otros">
+      <p class="etiqueta-esencia">Conoce también a</p>
+      <ul class="otros-lista" id="perfil-otros"></ul>
     </div>
   </div>
 </section>
@@ -1449,7 +1511,8 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       $$(".vista").forEach((v) => { v.hidden = v.dataset.vista !== nombre; v.classList.remove("entrando-vista"); });
       const v = $(`.vista[data-vista="${nombre}"]`);
       if (!reducido && vistaActual !== null && !document.startViewTransition) { void v.offsetWidth; v.classList.add("entrando-vista"); }
-      $$(".menu a").forEach((a) => { if (a.getAttribute("href") === "#" + nombre) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      const enMenu = nombre === "perfil" ? "equipo" : nombre;
+      $$(".menu a").forEach((a) => { if (a.getAttribute("href") === "#" + enMenu) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
       document.body.dataset.vista = nombre;
       if (typeof moverIndicador === "function") requestAnimationFrame(() => moverIndicador(vistaActual === null));
       document.body.classList.toggle("en-encuentra", nombre === "encuentra");
@@ -1475,7 +1538,54 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   window.addEventListener("hashchange", () => {
     const h = location.hash.slice(1);
     if (ANCLAS_INICIO[h]) irAncla(h);
+    else if (h.startsWith("terapeuta-") && pintarPerfil(h.slice(10))) { if (vistaActual === "perfil") window.scrollTo(0, 0); mostrarVista("perfil"); }
     else if (VISTAS.includes(h) || h === "") mostrarVista(h || "inicio");
+  });
+
+
+  /* ---------- Perfil de cada terapeuta (vista aparte) ---------- */
+  function pintarPerfil(slug) {
+    const card = $(`.terapeuta[data-slug="${slug}"]`);
+    if (!card) return false;
+    const nombre = card.querySelector(".nombre-t").textContent.trim();
+    const corto = nombre.split(" ")[0];
+    const foto = card.querySelector(".avatar img").getAttribute("src");
+    const coleg = card.querySelector(".colegiatura").innerHTML;
+    const pips = card.querySelector(".pips").outerHTML;
+    const lugares = card.querySelector(".lugares").outerHTML;
+    const datos = card.querySelector(".perfil-datos");
+    const bio = datos.querySelector("p").textContent;
+    const temas = datos.querySelector(".etiquetas").outerHTML;
+    const formacion = [...datos.querySelectorAll("p")].pop().textContent;
+    $("#perfil-contenido").innerHTML = `
+      <div class="perfil-lado">
+        <div class="perfil-foto"><img src="${foto}" alt="Foto de ${nombre}" width="320" height="320"></div>
+        <h1 id="perfil-nombre">${nombre}</h1>
+        <p class="rol">${coleg}</p>
+        <button class="boton boton-principal" type="button" data-elegir-perfil="${card.dataset.id}">Quiero atenderme con ${corto}</button>
+        <a class="enlace-wa" data-wa href="https://wa.me/51901309473?text=${encodeURIComponent("Hola, quisiera agendar una consulta con " + nombre + ".")}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a>
+      </div>
+      <div class="perfil-cuerpo-vista">
+        <div class="perfil-bloque"><h2>Sobre ${corto}</h2><p>${bio}</p></div>
+        <figure class="perfil-cita"><blockquote>“${card.dataset.vision}”</blockquote><figcaption>Su visión en Mente Efectiva</figcaption></figure>
+        <div class="perfil-bloque"><h2>Atiende a</h2>${pips}</div>
+        <div class="perfil-bloque"><h2>Dónde atiende</h2>${lugares}</div>
+        <div class="perfil-bloque"><h2>Temas que trabaja</h2>${temas}</div>
+        <div class="perfil-bloque"><h2>Formación</h2><p>${formacion}</p></div>
+      </div>`;
+    $("#perfil-otros").innerHTML = $$(".terapeuta").filter((c) => c !== card).map((c) =>
+      `<li><a href="#terapeuta-${c.dataset.slug}"><img src="${c.querySelector(".avatar img").getAttribute("src")}" alt="" width="40" height="40">${c.querySelector(".nombre-t").textContent.trim().split(" ").slice(0, 2).join(" ")}</a></li>`).join("");
+    $(".vista[data-vista=\"perfil\"]").dataset.titulo = nombre;
+    return true;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-elegir-perfil]");
+    if (!b) return;
+    const radio = $("#" + b.dataset.elegirPerfil);
+    radio.closest(".persona").hidden = false;
+    radio.checked = true;
+    irVista("encuentra");
+    setTimeout(() => irA(!valor("quien") ? 1 : !valores("motivo").length ? 2 : 4), reducido ? 0 : 500);
   });
 
   /* ---------- Cuestionario ---------- */
@@ -1846,7 +1956,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   window.addEventListener("scroll", alDesplazar, { passive: true });
   alDesplazar();
   const hInicial = location.hash.slice(1);
-  if (ANCLAS_INICIO[hInicial]) irAncla(hInicial); else mostrarVista(hInicial || "inicio", { scroll: false });
+  if (ANCLAS_INICIO[hInicial]) irAncla(hInicial);
+  else if (hInicial.startsWith("terapeuta-") && pintarPerfil(hInicial.slice(10))) mostrarVista("perfil", { scroll: false });
+  else mostrarVista(hInicial || "inicio", { scroll: false });
 
   $("#anio").textContent = new Date().getFullYear();
 })();
