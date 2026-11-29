@@ -615,6 +615,10 @@ body.en-encuentra #cierre-compartido { display: none; }
 .terapeuta { gap: 18px; }
 .fila-dato { display: grid; gap: 8px; }
 .rotulo-dato { font-size: .82rem; font-weight: 500; color: var(--texto-suave); }
+.avatar-link { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.nombre-link { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1.5px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 220ms var(--ease-out); }
+.nombre-link:focus-visible { background-size: 100% 1.5px; }
+@media (hover: hover) and (pointer: fine) { .nombre-link:hover { background-size: 100% 1.5px; } .avatar-link { cursor: pointer; } }
 .publicos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .publicos li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: var(--petroleo); color: #fff; font-size: .9rem; font-weight: 500; }
 .publicos svg { width: 22px; height: 22px; padding: 3px; border-radius: 50%; background: rgba(255,255,255,.16); }
@@ -946,15 +950,15 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <div class="voces-lista aparece-lista">
         <figure class="voz">
           <blockquote>“Lograr dar acceso y visibilidad a la salud mental de calidad.”</blockquote>
-          <figcaption><img src="img/marcell-zarate.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Marcell Zárate</strong>Psicóloga y psicoterapeuta</span></figcaption>
+          <figcaption><img src="img/marcell-zarate.webp" alt="" width="44" height="44" loading="lazy"><span><strong><a class="nombre-link" href="#terapeuta-marcell">Marcell Zárate</a></strong>Psicóloga y psicoterapeuta</span></figcaption>
         </figure>
         <figure class="voz">
           <blockquote>“Crear puentes hacia las distintas poblaciones que requieren de un servicio de salud mental digno y accesible.”</blockquote>
-          <figcaption><img src="img/alejandro-alfaro.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Alejandro Alfaro</strong>Psicólogo y psicoterapeuta</span></figcaption>
+          <figcaption><img src="img/alejandro-alfaro.webp" alt="" width="44" height="44" loading="lazy"><span><strong><a class="nombre-link" href="#terapeuta-alejandro">Alejandro Alfaro</a></strong>Psicólogo y psicoterapeuta</span></figcaption>
         </figure>
         <figure class="voz">
           <blockquote>“Que cada persona, pareja o familia encuentre un lugar seguro para sanar, crecer y reconectarse con su bienestar.”</blockquote>
-          <figcaption><img src="img/miguel-mallqui.webp" alt="" width="44" height="44" loading="lazy"><span><strong>Miguel Mallqui</strong>Psicólogo y psicoterapeuta</span></figcaption>
+          <figcaption><img src="img/miguel-mallqui.webp" alt="" width="44" height="44" loading="lazy"><span><strong><a class="nombre-link" href="#terapeuta-miguel">Miguel Mallqui</a></strong>Psicólogo y psicoterapeuta</span></figcaption>
         </figure>
       </div>
     </div>
@@ -1230,7 +1234,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     <p class="sr" id="filtro-estado" aria-live="polite"></p>
     <div class="equipo-rejilla" id="equipo-rejilla">
       <article class="terapeuta" data-slug="andrea" data-id="p1" data-vision="Ser una institución accesible que pueda brindar el servicio de tratamiento a la salud mental desde el abordaje conductual, difundiendo el mensaje de autogestión y autocuidado." data-atiende="adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p1">
-        <div class="cabeza"><div class="avatar" style="--c:#2A7484"><img src="img/andrea-arias.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Andrea Arias Hurtado</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54910</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#2A7484"><a class="avatar-link" href="#terapeuta-andrea" tabindex="-1" aria-hidden="true"><img src="img/andrea-arias.webp" alt="" width="96" height="96" loading="lazy"></a></div><div><h2 class="nombre-t"><a class="nombre-link" href="#terapeuta-andrea">Andrea Arias Hurtado</a></h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54910</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="publicos"><li><svg aria-hidden="true"><use href="#i-yo"/></svg>Adultos</li></ul><p class="no-atiende">No atiende a niños, adolescentes ni parejas.</p></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Duelo</li><li class="mas">+3</li></ul></div>
@@ -1247,7 +1251,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         <button class="boton boton-claro" type="button" data-elegir="p1">Quiero atenderme con Andrea</button>
       </article>
       <article class="terapeuta" data-slug="marcell" data-id="p2" data-vision="Lograr dar acceso y visibilidad a la salud mental de calidad, poniendo a disposición mis capacidades y experiencia profesional al servicio de quienes más lo necesitan." data-atiende="ninos adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p2">
-        <div class="cabeza"><div class="avatar" style="--c:#0F4553"><img src="img/marcell-zarate.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Marcell Zárate Chacón</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 45227</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#0F4553"><a class="avatar-link" href="#terapeuta-marcell" tabindex="-1" aria-hidden="true"><img src="img/marcell-zarate.webp" alt="" width="96" height="96" loading="lazy"></a></div><div><h2 class="nombre-t"><a class="nombre-link" href="#terapeuta-marcell">Marcell Zárate Chacón</a></h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 45227</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="publicos"><li><svg aria-hidden="true"><use href="#i-p-nino"/></svg>Niños</li><li><svg aria-hidden="true"><use href="#i-p-adol"/></svg>Adolescentes</li><li><svg aria-hidden="true"><use href="#i-yo"/></svg>Adultos</li><li><svg aria-hidden="true"><use href="#i-pareja"/></svg>Parejas</li></ul><p class="no-atiende todos">Atiende a todos los públicos.</p></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Infancia y adolescencia</li><li>Orientación vocacional profesional</li><li>Terapia de pareja</li><li class="mas">+2</li></ul></div>
@@ -1264,7 +1268,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         <button class="boton boton-claro" type="button" data-elegir="p2">Quiero atenderme con Marcell</button>
       </article>
       <article class="terapeuta" data-slug="cristina" data-id="p3" data-vision="Acompañar procesos de psicoterapia identificando limitantes a nivel cognitivo y conductual, y entrenando habilidades efectivas que faciliten el logro de metas." data-atiende="ninos adultos" data-sedes="jesusmaria virtual" style="view-transition-name:p3">
-        <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><img src="img/cristina-chuquizuta.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Cristina Chuquizuta Garriazo</h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54931</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#3D8A8F"><a class="avatar-link" href="#terapeuta-cristina" tabindex="-1" aria-hidden="true"><img src="img/cristina-chuquizuta.webp" alt="" width="96" height="96" loading="lazy"></a></div><div><h2 class="nombre-t"><a class="nombre-link" href="#terapeuta-cristina">Cristina Chuquizuta Garriazo</a></h2><p class="colegiatura">Psicóloga y psicoterapeuta<br>C.Ps.P. 54931</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="publicos"><li><svg aria-hidden="true"><use href="#i-p-nino"/></svg>Niños</li><li><svg aria-hidden="true"><use href="#i-yo"/></svg>Adultos</li></ul><p class="no-atiende">No atiende a adolescentes ni parejas.</p></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Autoestima</li><li class="mas">+3</li></ul></div>
@@ -1281,7 +1285,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         <button class="boton boton-claro" type="button" data-elegir="p3">Quiero atenderme con Cristina</button>
       </article>
       <article class="terapeuta" data-slug="alejandro" data-id="p4" data-vision="Crear puentes hacia las distintas poblaciones que requieren de un servicio de salud mental digno y accesible, con tecnología y psicoterapia con evidencia que permitan cambios sostenibles." data-atiende="adolescentes adultos parejas" data-sedes="barranco sanborja miraflores virtual" style="view-transition-name:p4">
-        <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><img src="img/alejandro-alfaro.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Alejandro Alfaro Huamaní</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 53112</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#1D5D6C"><a class="avatar-link" href="#terapeuta-alejandro" tabindex="-1" aria-hidden="true"><img src="img/alejandro-alfaro.webp" alt="" width="96" height="96" loading="lazy"></a></div><div><h2 class="nombre-t"><a class="nombre-link" href="#terapeuta-alejandro">Alejandro Alfaro Huamaní</a></h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 53112</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="publicos"><li><svg aria-hidden="true"><use href="#i-p-adol"/></svg>Adolescentes</li><li><svg aria-hidden="true"><use href="#i-yo"/></svg>Adultos</li><li><svg aria-hidden="true"><use href="#i-pareja"/></svg>Parejas</li></ul><p class="no-atiende">No atiende a niños.</p></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#E3A15E"><span class="punto" aria-hidden="true"></span>Barranco</li><li class="lugar" style="--s:#6C9BA3"><span class="punto" aria-hidden="true"></span>Miraflores</li><li class="lugar" style="--s:#0F4553"><span class="punto" aria-hidden="true"></span>San Borja</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Desregulación emocional</li><li>Ansiedad</li><li>Depresión</li><li class="mas">+3</li></ul></div>
@@ -1298,7 +1302,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         <button class="boton boton-claro" type="button" data-elegir="p4">Quiero atenderme con Alejandro</button>
       </article>
       <article class="terapeuta" data-slug="miguel" data-id="p5" data-vision="Ofrecer un acompañamiento humano y profesional, donde cada persona, pareja o familia encuentre un lugar seguro para sanar, crecer y reconectarse con su bienestar." data-atiende="adultos parejas" data-sedes="jesusmaria virtual" style="view-transition-name:p5">
-        <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><img src="img/miguel-mallqui.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">Miguel Mallqui Cárdenas</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por confirmar</span></p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#2F6F7A"><a class="avatar-link" href="#terapeuta-miguel" tabindex="-1" aria-hidden="true"><img src="img/miguel-mallqui.webp" alt="" width="96" height="96" loading="lazy"></a></div><div><h2 class="nombre-t"><a class="nombre-link" href="#terapeuta-miguel">Miguel Mallqui Cárdenas</a></h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. <span class="pendiente">por confirmar</span></p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="publicos"><li><svg aria-hidden="true"><use href="#i-yo"/></svg>Adultos</li><li><svg aria-hidden="true"><use href="#i-pareja"/></svg>Parejas</li></ul><p class="no-atiende">No atiende a niños ni adolescentes.</p></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar" style="--s:#2A7484"><span class="punto" aria-hidden="true"></span>Jesús María</li><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Comunicación en pareja</li><li>Crisis relacionales</li><li>Familia</li><li class="mas">+3</li></ul></div>
@@ -1315,7 +1319,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         <button class="boton boton-claro" type="button" data-elegir="p5">Quiero atenderme con Miguel</button>
       </article>
       <article class="terapeuta" data-slug="cesar" data-id="p6" data-vision="Brindar un servicio profesional de calidad y en base a la evidencia científica, al servicio de quienes lo necesiten." data-atiende="adolescentes adultos parejas" data-sedes="virtual" style="view-transition-name:p6">
-        <div class="cabeza"><div class="avatar" style="--c:#14505F"><img src="img/cesar-rojas.webp" alt="" width="96" height="96" loading="lazy"></div><div><h2 class="nombre-t">César Rojas Ruiz</h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 36191</p></div></div>
+        <div class="cabeza"><div class="avatar" style="--c:#14505F"><a class="avatar-link" href="#terapeuta-cesar" tabindex="-1" aria-hidden="true"><img src="img/cesar-rojas.webp" alt="" width="96" height="96" loading="lazy"></a></div><div><h2 class="nombre-t"><a class="nombre-link" href="#terapeuta-cesar">César Rojas Ruiz</a></h2><p class="colegiatura">Psicólogo y psicoterapeuta<br>C.Ps.P. 36191</p></div></div>
         <div class="fila-dato"><p class="rotulo-dato">Atiende a</p><ul class="publicos"><li><svg aria-hidden="true"><use href="#i-p-adol"/></svg>Adolescentes</li><li><svg aria-hidden="true"><use href="#i-yo"/></svg>Adultos</li><li><svg aria-hidden="true"><use href="#i-pareja"/></svg>Parejas</li></ul><p class="no-atiende">No atiende a niños.</p></div>
         <div class="fila-dato"><p class="rotulo-dato">Dónde</p><ul class="lugares"><li class="lugar virtual"><svg aria-hidden="true"><use href="#i-pantalla"/></svg>Virtual</li></ul></div>
         <div class="fila-dato"><p class="rotulo-dato">Temas</p><ul class="etiquetas"><li>Ansiedad y estrés</li><li>Depresión</li><li>Problemas de pareja</li><li class="mas">+2</li></ul></div>
