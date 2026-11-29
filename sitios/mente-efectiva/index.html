@@ -400,6 +400,50 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
   .perfil-foto { width: min(220px, 70%); }
 }
 
+
+/* ---------- Perfil v2: portada con mar y más color ---------- */
+.perfil-vista { padding-bottom: clamp(64px, 9vw, 112px); }
+.perfil-portada { position: relative; height: clamp(220px, 26vw, 300px); overflow: hidden; background: linear-gradient(160deg, var(--petroleo-hondo) 0%, var(--petroleo) 45%, var(--marea) 100%); }
+.portada-mar { position: absolute; inset: 0; width: 100%; height: 100%; }
+.portada-contenido { position: relative; z-index: 2; padding-top: 18px; }
+.perfil-portada .volver-equipo { color: #DCEBEA; }
+@media (hover: hover) and (pointer: fine) { .perfil-portada .volver-equipo:hover { color: #fff; } }
+.perfil-envoltura { position: relative; z-index: 3; margin-top: calc(-1 * clamp(150px, 16vw, 190px)); }
+.perfil-grid { margin-top: 0; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); align-items: start; }
+.perfil-lado { position: sticky; top: 96px; display: grid; gap: 0; justify-items: center; }
+.perfil-foto { width: min(240px, 70%); position: relative; z-index: 2; margin-bottom: -70px; border: 6px solid var(--cielo); padding: 4px; }
+.perfil-tarjeta { width: 100%; padding: 92px 28px 28px; border-radius: var(--radio-l); background: var(--blanco); box-shadow: 0 30px 60px -36px rgba(15,69,83,.5), 0 0 0 1px rgba(15,69,83,.06); display: grid; gap: 14px; text-align: center; justify-items: center; }
+.perfil-tarjeta h1 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.perfil-tarjeta .rol { color: var(--texto-suave); font-size: .95rem; margin-top: -6px; }
+.perfil-datos-rapidos { width: 100%; display: grid; gap: 14px; padding: 16px 0; margin: 4px 0; border-block: 1px dashed var(--linea); text-align: left; }
+.mini-titulo { font-size: .82rem; font-weight: 500; color: var(--marea); margin-bottom: 8px; }
+.perfil-tarjeta .boton { width: 100%; }
+.perfil-cuerpo-vista { padding-top: clamp(170px, 17vw, 200px); display: grid; gap: 20px; }
+.perfil-cita { margin: 0; padding: 34px 34px 28px; border-radius: var(--radio-l); background: linear-gradient(135deg, #FDF1E3 0%, #FCE3C2 100%); position: relative; overflow: hidden; }
+.perfil-cita::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(244,192,138,.55), transparent 70%); }
+.perfil-cita .comillas { position: absolute; left: 22px; top: -18px; font-size: 7rem; line-height: 1; font-weight: 700; color: rgba(212,140,70,.35); }
+.perfil-cita blockquote { position: relative; z-index: 1; margin: 0; padding-top: 18px; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.5; color: var(--petroleo-hondo); }
+.perfil-cita figcaption { position: relative; z-index: 1; margin-top: 14px; font-size: .9rem; color: #8A5A2B; font-weight: 500; }
+.perfil-bloque { padding: 26px 28px; border-radius: var(--radio-l); background: var(--blanco); box-shadow: 0 0 0 1px rgba(15,69,83,.06); }
+.perfil-bloque h2 { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; font-weight: 600; color: var(--petroleo); margin-bottom: 14px; }
+.ico-bloque { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--bruma); color: var(--petroleo); flex: none; }
+.ico-bloque svg { width: 20px; height: 20px; }
+.perfil-temas { background: linear-gradient(135deg, var(--bruma), #F4FAF9); box-shadow: none; }
+.perfil-temas .ico-bloque { background: var(--petroleo); color: #fff; }
+.perfil-temas .etiquetas li { background: var(--blanco); box-shadow: inset 0 0 0 1px var(--linea); }
+.perfil-temas .etiquetas li:nth-child(3n+1) { background: var(--petroleo); color: #fff; box-shadow: none; }
+.perfil-temas .etiquetas li:nth-child(3n+2) { background: #FCE3C2; color: #6B4218; box-shadow: none; }
+.perfil-formacion { border-left: 4px solid var(--marea); }
+.perfil-formacion .ico-bloque { background: #FCE3C2; color: #8A5A2B; }
+.otros { margin-top: clamp(40px, 6vw, 72px); }
+@media (max-width: 900px) {
+  .perfil-grid { grid-template-columns: 1fr; gap: 20px; }
+  .perfil-envoltura { margin-top: calc(-1 * clamp(120px, 30vw, 160px)); }
+  .perfil-lado { position: static; }
+  .perfil-cuerpo-vista { padding-top: 24px; }
+  .perfil-foto { width: min(200px, 60%); }
+}
+
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
 section[id] { scroll-margin-top: 76px; }
@@ -411,7 +455,7 @@ section[id] { scroll-margin-top: 76px; }
 @keyframes vtEntra { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } }
 .cabecera { view-transition-name: cabecera; }
 @keyframes vistaEntra { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.vista:not([data-vista="inicio"]) > section:first-child { padding-top: clamp(48px, 7vw, 88px); }
+.vista:not([data-vista="inicio"]):not([data-vista="perfil"]) > section:first-child { padding-top: clamp(48px, 7vw, 88px); }
 .menu a[aria-current="page"] { color: var(--petroleo); font-weight: 500; }
 .menu a[aria-current="page"]::after { transform: scaleX(1); }
 body.en-encuentra #cierre-compartido { display: none; }
@@ -1341,9 +1385,20 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 </div>
 
 <div class="vista" data-vista="perfil" data-titulo="Perfil" hidden>
-<section class="perfil-vista bloque" aria-labelledby="perfil-nombre">
-  <div class="envoltura">
-    <a class="volver-equipo" href="#equipo">Volver al equipo</a>
+<section class="perfil-vista" aria-labelledby="perfil-nombre">
+  <div class="perfil-portada">
+    <svg class="portada-mar" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><radialGradient id="g-sol-p" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FCE3C2"/><stop offset=".5" stop-color="#F4C08A" stop-opacity=".9"/><stop offset="1" stop-color="#F4C08A" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="1120" cy="120" r="150" fill="url(#g-sol-p)"/>
+      <g class="vaiven" style="--bob:4px;--bdur:6s"><g class="mar-izq" style="--p:480;--dur:24s"><path d="M-960 200 q 120 -18 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 t 240 0 V300 H-960Z" fill="#8EC3C9" opacity=".55"/></g></g>
+      <g class="vaiven" style="--bob:3px;--bdur:5s"><g class="mar-der" style="--p:400;--dur:16s"><path d="M-800 236 q 100 -14 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 t 200 0 V300 H-800Z" fill="#2A7484" opacity=".8"/></g></g>
+      <g class="mar-izq" style="--p:320;--dur:11s"><path d="M-640 268 q 80 -10 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 V300 H-640Z" fill="#F5F9F8"/></g>
+    </svg>
+    <div class="envoltura portada-contenido">
+      <a class="volver-equipo" href="#equipo">Volver al equipo</a>
+    </div>
+  </div>
+  <div class="envoltura perfil-envoltura">
     <div class="perfil-grid" id="perfil-contenido"></div>
     <div class="otros">
       <p class="etiqueta-esencia">Conoce también a</p>
@@ -1569,18 +1624,22 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     $("#perfil-contenido").innerHTML = `
       <div class="perfil-lado">
         <div class="perfil-foto"><img src="${foto}" alt="Foto de ${nombre}" width="320" height="320"></div>
-        <h1 id="perfil-nombre">${nombre}</h1>
-        <p class="rol">${coleg}</p>
-        <button class="boton boton-principal" type="button" data-elegir-perfil="${card.dataset.id}">Quiero atenderme con ${corto}</button>
-        <a class="enlace-wa" data-wa href="https://wa.me/51901309473?text=${encodeURIComponent("Hola, quisiera agendar una consulta con " + nombre + ".")}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a>
+        <div class="perfil-tarjeta">
+          <h1 id="perfil-nombre">${nombre}</h1>
+          <p class="rol">${coleg}</p>
+          <div class="perfil-datos-rapidos">
+            <div><p class="mini-titulo">Atiende a</p>${pips}</div>
+            <div><p class="mini-titulo">Dónde atiende</p>${lugares}</div>
+          </div>
+          <button class="boton boton-principal" type="button" data-elegir-perfil="${card.dataset.id}">Quiero atenderme con ${corto}</button>
+          <a class="enlace-wa" data-wa href="https://wa.me/51901309473?text=${encodeURIComponent("Hola, quisiera agendar una consulta con " + nombre + ".")}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a>
+        </div>
       </div>
       <div class="perfil-cuerpo-vista">
-        <div class="perfil-bloque"><h2>Sobre ${corto}</h2><p>${bio}</p></div>
-        <figure class="perfil-cita"><blockquote>“${card.dataset.vision}”</blockquote><figcaption>Su visión en Mente Efectiva</figcaption></figure>
-        <div class="perfil-bloque"><h2>Atiende a</h2>${pips}</div>
-        <div class="perfil-bloque"><h2>Dónde atiende</h2>${lugares}</div>
-        <div class="perfil-bloque"><h2>Temas que trabaja</h2>${temas}</div>
-        <div class="perfil-bloque"><h2>Formación</h2><p>${formacion}</p></div>
+        <figure class="perfil-cita"><span class="comillas" aria-hidden="true">“</span><blockquote>${card.dataset.vision}</blockquote><figcaption>${corto}, sobre su visión en Mente Efectiva</figcaption></figure>
+        <div class="perfil-bloque perfil-sobre"><h2><span class="ico-bloque" aria-hidden="true"><svg><use href="#i-yo"/></svg></span>Sobre ${corto}</h2><p>${bio}</p></div>
+        <div class="perfil-bloque perfil-temas"><h2><span class="ico-bloque" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3c-4 0-7 2.7-7 6.3 0 2.2 1.1 3.6 2.4 4.7.7.6 1.1 1.4 1.1 2.3V18h7v-1.7c0-.9.4-1.7 1.1-2.3 1.3-1.1 2.4-2.5 2.4-4.7C19 5.7 16 3 12 3Z M9.5 21h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Temas que trabaja</h2>${temas}</div>
+        <div class="perfil-bloque perfil-formacion"><h2><span class="ico-bloque" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z M6 11v4.5c1.7 1.5 3.7 2.3 6 2.3s4.3-.8 6-2.3V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>Formación</h2><p>${formacion}</p></div>
       </div>`;
     $("#perfil-otros").innerHTML = $$(".terapeuta").filter((c) => c !== card).map((c) =>
       `<li><a href="#terapeuta-${c.dataset.slug}"><img src="${c.querySelector(".avatar img").getAttribute("src")}" alt="" width="40" height="40">${c.querySelector(".nombre-t").textContent.trim().split(" ").slice(0, 2).join(" ")}</a></li>`).join("");
@@ -1951,7 +2010,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   /* ---------- Pausar lo que no se ve ---------- */
   if ("IntersectionObserver" in window) {
     const ioPausa = new IntersectionObserver((ents) => ents.forEach((en) => en.target.classList.toggle("pausado", !en.isIntersecting)));
-    $$(".hero, .cierre").forEach((el) => ioPausa.observe(el));
+    $$(".hero, .cierre, .perfil-portada").forEach((el) => ioPausa.observe(el));
   }
 
   /* ---------- Cabecera y botón flotante ---------- */
