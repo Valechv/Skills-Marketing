@@ -1843,7 +1843,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             <div><p class="mini-titulo">Dónde atiende</p>${lugares}</div>
           </div>
           <button class="boton boton-principal" type="button" data-elegir-perfil="${card.dataset.id}">Quiero atenderme con ${corto}</button>
-          <a class="enlace-wa" data-wa href="https://wa.me/51901309473?text=${encodeURIComponent("Hola, quisiera agendar una consulta con " + nombre + ".")}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a>
+          <a class="enlace-wa" data-wa href="https://wa.me/51901309473?text=${encodeURIComponent("👋 ¡Hola, Mente Efectiva! Quisiera *agendar una consulta* con *" + nombre + "*. 🗓️")}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a>
         </div>
       </div>
       <div class="perfil-cuerpo-vista">
@@ -1912,13 +1912,17 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
   function mensaje() {
     const motivos = valores("motivo");
+    const may = (t) => t.charAt(0).toUpperCase() + t.slice(1);
     return [
-      "Hola, vengo de la web de Mente Efectiva.",
-      `Busco ayuda para ${valor("quien")}.`,
-      `Me gustaría trabajar: ${motivos.join(", ")}.`,
-      `Profesional: ${valor("profesional")}.`,
-      `Modalidad: ${valor("lugar")}. Horario preferido: ${valor("franja")}.`,
-      "¿Me ayudan a agendar y me cuentan las tarifas?"
+      "👋 ¡Hola, Mente Efectiva! Vengo de su web y quiero *agendar una consulta*.",
+      "",
+      `👤 *Busco ayuda para:* ${may(valor("quien"))}`,
+      `💬 *Me gustaría trabajar:* ${may(motivos.join(", "))}`,
+      `🩺 *Profesional:* ${may(valor("profesional"))}`,
+      `📍 *Modalidad:* ${may(valor("lugar"))}`,
+      `🕒 *Horario preferido:* ${may(valor("franja"))}`,
+      "",
+      "¿Me ayudan con los *horarios disponibles* y las *tarifas*? 🙏"
     ].join("\n");
   }
 
@@ -2058,7 +2062,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
   /* ---------- Enlaces de WhatsApp ---------- */
   $$("a[data-wa]").forEach((a) => {
-    a.href = wa("Hola, quisiera información para agendar una consulta en Mente Efectiva.");
+    a.href = wa("👋 ¡Hola, Mente Efectiva! Quisiera información para *agendar una consulta*. 🗓️");
     a.target = "_blank"; a.rel = "noopener";
   });
 
@@ -2196,7 +2200,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
           <code>${p.codigo}</code>
           <button class="boton boton-claro" type="button" data-copiar="${p.codigo}">Copiar código</button>
         </div>
-        <div class="promo-acciones"><a class="boton boton-principal" href="${wa(`Hola, quiero usar mi código ${p.codigo} de la web de Mente Efectiva.`)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Usar mi código por WhatsApp</a></div>
+        <div class="promo-acciones"><a class="boton boton-principal" href="${wa(`👋 ¡Hola, Mente Efectiva! Quiero usar mi código *${p.codigo}* 🎁 que vi en su web.`)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Usar mi código por WhatsApp</a></div>
         <p class="promo-legal">${p.legal} Texto y código provisionales.</p>
       </div>
     </div>`).join("");
