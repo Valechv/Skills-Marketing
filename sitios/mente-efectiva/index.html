@@ -562,6 +562,96 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
   .cuestionario .progreso-cabeza { padding-right: 96px; }
 }
 
+
+/* ================= EL MAR AL HACER SCROLL =================
+   Las secciones ya no se cortan en recto: se unen con olas que se mueven al bajar.
+   Todo lo que se mueve aquí depende del scroll (no hay bucles infinitos nuevos). */
+.mitos, .instagram, .esencia, .sedes, .promos { position: relative; }
+.orilla { position: absolute; left: 0; right: 0; height: clamp(40px, 7vw, 96px); z-index: 2; pointer-events: none; overflow: hidden; }
+.orilla svg { display: block; width: 100%; height: 100%; }
+.orilla-arriba { bottom: calc(100% - 1px); }
+.orilla-abajo { top: calc(100% - 1px); transform: scaleY(-1); }
+/* La sección siguiente deja aire para la ola que baja */
+.mitos + section, .instagram + section, .vista[data-vista="equipo"] .esencia + section { padding-top: calc(clamp(72px, 10vw, 128px) + clamp(20px, 3vw, 40px)); }
+
+/* Burbujas que suben en la sección oscura */
+.mitos .envoltura { position: relative; z-index: 1; }
+.burbujas-mar { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 26%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent 4%, #000 26%, #000 82%, transparent); }
+.burbujas-mar span { position: absolute; left: var(--x); top: var(--y); width: var(--t); height: var(--t); border-radius: 50%; border: 1px solid rgba(181,218,221,.35); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), rgba(142,195,201,.08) 60%); }
+
+/* Formas orgánicas: gotas y piedras en vez de cajas */
+:root { --gota: 34px 34px 34px 10px; --gota-b: 34px 34px 10px 34px; --gota-c: 34px 10px 34px 34px; --gota-d: 10px 34px 34px 34px; }
+.terapeuta, .mv, .acceso, .promo, .promo-pista { border-radius: var(--gota); }
+.equipo-rejilla > .terapeuta:nth-child(even), .explora-rejilla > .acceso:nth-child(even), .mision-vision > .mv:nth-child(even) { border-radius: var(--gota-b); }
+.escucha .escena { border-radius: 52px 52px 52px 14px; }
+.mitos-lista > .giro:nth-child(4n+1) .cara { border-radius: var(--gota); }
+.mitos-lista > .giro:nth-child(4n+2) .cara { border-radius: var(--gota-c); }
+.mitos-lista > .giro:nth-child(4n+3) .cara { border-radius: var(--gota-d); }
+.mitos-lista > .giro:nth-child(4n+4) .cara { border-radius: var(--gota-b); }
+.ig-rejilla > .post-ig:nth-child(odd) { border-radius: 30px 30px 30px 8px; }
+.ig-rejilla > .post-ig:nth-child(even) { border-radius: 30px 30px 8px 30px; }
+/* Cada tarjeta del equipo lleva su propio trozo de mar arriba */
+.terapeuta { isolation: isolate; overflow: hidden; }
+.terapeuta::after { content: ""; position: absolute; z-index: -1; top: 0; left: -180px; width: calc(100% + 360px); height: 112px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 112' preserveAspectRatio='none'%3E%3Cpath d='M0 0H360V70q-30 12-60 0t-60 0-60 0-60 0-60 0-60 0Z' fill='%238EC3C9' fill-opacity='.35'/%3E%3Cpath d='M0 0H360V82q-45 14-90 0t-90 0-90 0-90 0Z' fill='%23E7F1EF'/%3E%3C/svg%3E") repeat-x 0 0 / 360px 112px; }
+/* Las secciones de mitos e Instagram flotan sobre su ola */
+@media (min-width: 601px) {
+  .ig-rejilla { padding-block: 14px 28px; }
+}
+/* Subrayado en forma de ola bajo cada título */
+.intro h2::after, .intro h1.como-h2::after { content: ""; display: block; width: 92px; height: 12px; margin-top: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 12'%3E%3Cpath d='M2 6q5.5-5 11-0t11 0 11 0 11 0 11 0 11 0 11 0 11 0' fill='none' stroke='%23F4C08A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Olas de las orillas: cada capa se desliza en una dirección distinta mientras bajas */
+    .orilla { view-timeline: --orilla; }
+    .orilla path { animation: oleaje linear both; animation-timeline: --orilla; animation-range: cover 0% cover 100%; }
+    /* Inicio: al bajar, el mar se levanta y el sol se pone */
+    .hero { view-timeline: --hero; }
+    .hero .horizonte .vaiven { animation: vaiven var(--bdur) ease-in-out infinite alternate, marejada linear both; animation-timeline: auto, --hero; animation-range: normal, exit 0% exit 100%; }
+    .hero .horizonte g.vaiven:nth-of-type(2) { --mx: 60px; --my: -14px; }
+    .hero .horizonte g.vaiven:nth-of-type(4) { --mx: -110px; --my: -34px; }
+    .hero .horizonte g.vaiven:nth-of-type(5) { --mx: 150px; --my: -58px; }
+    .hero .horizonte g.vaiven:nth-of-type(6) { --mx: -190px; --my: -84px; }
+    .hero .sol { animation: amanecer 2.6s var(--ease-salida) .3s both, respirar 7s ease-in-out 3s infinite, ocaso linear both; animation-timeline: auto, auto, --hero; animation-range: normal, normal, exit 0% exit 90%; }
+    /* Cierre: la marea entra mientras llegas al final */
+    .cierre { view-timeline: --cierre; }
+    .cierre .horizonte .vaiven { animation: vaiven var(--bdur) ease-in-out infinite alternate, mareaSube linear both; animation-timeline: auto, --cierre; animation-range: normal, entry 10% entry 100%; }
+    .cierre .horizonte g.vaiven:nth-of-type(1) { --mx: -120px; --my: 40px; }
+    .cierre .horizonte g.vaiven:nth-of-type(2) { --mx: 160px; --my: 60px; }
+    .cierre .horizonte g.vaiven:nth-of-type(3) { --mx: -200px; --my: 80px; }
+    /* Burbujas que suben mientras bajas */
+    .mitos { view-timeline: --mitos; }
+    .burbujas-mar span { animation: burbuja linear both; animation-timeline: --mitos; animation-range: cover 0% cover 100%; }
+    /* Las tarjetas de mitos flotan como boyas, cada una a su ritmo */
+    .giro .caras { animation: boya linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .mitos-lista > .giro:nth-child(odd) .caras { --b: 18px; }
+    .mitos-lista > .giro:nth-child(even) .caras { --b: -14px; }
+    /* Las publicaciones se mecen como una ola que pasa de izquierda a derecha */
+    @media (min-width: 601px) {
+      .ig-rejilla > .post-ig { animation: aparece linear both, olaPasa linear both; animation-timeline: view(), view(); animation-range: entry 0% entry 80%, cover calc(var(--f) * 7%) cover calc(55% + var(--f) * 7%); }
+      .ig-rejilla > .post-ig:nth-child(1) { --f: 0; } .ig-rejilla > .post-ig:nth-child(2) { --f: 1; } .ig-rejilla > .post-ig:nth-child(3) { --f: 2; }
+      .ig-rejilla > .post-ig:nth-child(4) { --f: 3; } .ig-rejilla > .post-ig:nth-child(5) { --f: 4; } .ig-rejilla > .post-ig:nth-child(6) { --f: 5; }
+    }
+    /* El mar de cada tarjeta del equipo se desliza al bajar */
+    .terapeuta { view-timeline: --tarjeta; }
+    .terapeuta::after { animation: olaTarjeta linear both; animation-timeline: --tarjeta; animation-range: cover 0% cover 100%; }
+    /* El subrayado-ola se dibuja cuando el título entra */
+    .intro h2, .intro h1.como-h2 { view-timeline: --titulo; }
+    .intro h2::after, .intro h1.como-h2::after { animation: trazoOla linear both; animation-timeline: --titulo; animation-range: entry 40% cover 45%; }
+  }
+}
+@keyframes oleaje { 0% { translate: calc(var(--d) * -1px) 6px; } 50% { translate: 0 -5px; } 100% { translate: calc(var(--d) * 1px) 6px; } }
+@keyframes marejada { to { translate: var(--mx) var(--my); } }
+@keyframes ocaso { to { translate: 0 110px; } }
+@keyframes mareaSube { from { translate: var(--mx) var(--my); } to { translate: 0 0; } }
+@keyframes burbuja { from { translate: 0 120px; scale: .6; } to { translate: var(--dx) calc(var(--sube) * -1px); scale: 1.1; } }
+@keyframes boya { 0% { translate: 0 var(--b); rotate: -1deg; } 50% { translate: 0 calc(var(--b) * -.6); rotate: .8deg; } 100% { translate: 0 var(--b); rotate: -.4deg; } }
+@keyframes olaPasa { 0%, 100% { translate: 0 0; } 25% { translate: 0 -16px; } 75% { translate: 0 12px; } }
+@keyframes olaTarjeta { from { translate: -90px 0; } to { translate: 90px 0; } }
+@keyframes trazoOla { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
 section[id] { scroll-margin-top: 76px; }
@@ -2339,6 +2429,40 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   }
   window.addEventListener("resize", () => moverIndicador(true));
   document.fonts && document.fonts.ready.then(() => moverIndicador(true));
+
+
+  /* ---------- El mar: orillas con olas entre secciones y burbujas ---------- */
+  function trazoOla(y, a, p) {
+    let d = `M-720 ${y} q ${p / 4} ${-a} ${p / 2} 0`;
+    for (let x = -720 + p / 2; x < 2160; x += p / 2) d += ` t ${p / 2} 0`;
+    return d + " V200 H-720 Z";
+  }
+  const ORILLAS = [
+    [".promos", "arriba", "#F5F9F8", "#8EC3C9"],
+    [".mitos", "arriba", "#0F4553", "#2A7484"],
+    [".mitos", "abajo", "#0F4553", "#2A7484"],
+    [".instagram", "abajo", "#E7F1EF", "#8EC3C9"],
+    [".esencia", "abajo", "#FFFFFF", "#8EC3C9"],
+    [".sedes", "abajo", "#E7F1EF", "#8EC3C9"]
+  ];
+  ORILLAS.forEach(([sel, lado, frente, fondo]) => {
+    const sec = $(sel); if (!sec) return;
+    const o = document.createElement("div");
+    o.className = `orilla orilla-${lado}`; o.setAttribute("aria-hidden", "true");
+    o.innerHTML = `<svg viewBox="0 0 1440 100" preserveAspectRatio="none" focusable="false">
+      <path d="${trazoOla(30, 14, 420)}" fill="${fondo}" fill-opacity=".35" style="--d:170"/>
+      <path d="${trazoOla(50, 11, 300)}" fill="${fondo}" fill-opacity=".55" style="--d:-240"/>
+      <path d="${trazoOla(70, 9, 520)}" fill="${frente}" style="--d:120"/></svg>`;
+    sec.appendChild(o);
+  });
+  const mitosSec = $(".mitos");
+  if (mitosSec) {
+    const b = document.createElement("div");
+    b.className = "burbujas-mar"; b.setAttribute("aria-hidden", "true");
+    const pos = [[6,78],[13,52],[21,88],[30,62],[38,92],[47,70],[55,48],[63,85],[71,58],[79,95],[86,50],[93,75],[97,64],[2,56]];
+    b.innerHTML = pos.map(([x, y], i) => `<span style="--x:${x}%;--y:${y}%;--t:${6 + (i * 7) % 16}px;--sube:${260 + (i * 53) % 260};--dx:${(i % 2 ? 1 : -1) * (10 + (i * 11) % 30)}px"></span>`).join("");
+    mitosSec.prepend(b);
+  }
 
   /* ---------- Pausar lo que no se ve ---------- */
   if ("IntersectionObserver" in window) {
