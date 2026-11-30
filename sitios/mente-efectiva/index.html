@@ -456,7 +456,7 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 .promo-texto { padding: clamp(26px, 4vw, 48px); display: flex; flex-direction: column; gap: 14px; justify-content: center; }
 .promo-etiqueta { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #FCE3C2; color: #6B4218; font-size: .88rem; font-weight: 500; }
 .punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: #D9822B; box-shadow: 0 0 0 0 rgba(217,130,43,.5); animation: latido 2.4s ease-out infinite; }
-.promo-texto h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.promo-texto h2, .promo-texto .promo-titulo { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 600; letter-spacing: -0.02em; }
 .promo-desc { color: var(--texto); font-size: 1.08rem; max-width: 34rem; }
 .promo-codigo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 16px; background: var(--cielo); border: 1.5px dashed var(--marea-clara); }
 .promo-codigo-label { font-size: .85rem; color: var(--texto-suave); width: 100%; }
@@ -468,6 +468,34 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 .promo-acciones .boton { width: 100%; white-space: nowrap; padding-inline: 16px; }
 .promo-legal { font-size: .85rem; color: var(--texto-suave); }
 @media (max-width: 860px) { .promo { grid-template-columns: 1fr; } .promo-visual { min-height: 200px; } }
+
+
+/* ---------- Carrusel de promociones ---------- */
+.promo-carrusel { position: relative; }
+.promo-pista { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: var(--radio-l); padding: 4px 4px 28px; margin: -4px -4px -28px; }
+.promo-pista::-webkit-scrollbar { display: none; }
+.promo-pista:focus-visible { outline: 3px solid var(--marea); outline-offset: 4px; }
+.promo-pista > .promo { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; box-shadow: 0 22px 36px -28px rgba(15,69,83,.55), 0 0 0 1px rgba(15,69,83,.07); }
+.promo .promo-texto > * { transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); }
+.promo:not(.activa) .promo-texto > * { transform: translateY(6px); }
+.promo.activa .promo-texto > :nth-child(2) { transition-delay: 40ms; } .promo.activa .promo-texto > :nth-child(3) { transition-delay: 80ms; } .promo.activa .promo-texto > :nth-child(n+4) { transition-delay: 110ms; }
+.promo-controles { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.promo-flecha { width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--blanco); color: var(--petroleo); box-shadow: 0 6px 16px -8px rgba(15,69,83,.5), 0 0 0 1px rgba(15,69,83,.08); cursor: pointer; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
+.promo-flecha svg { width: 20px; height: 20px; }
+.promo-flecha:active { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) { .promo-flecha:hover { background: var(--bruma); } }
+.promo-puntos { display: flex; align-items: center; gap: 4px; }
+.promo-puntos button { position: relative; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.promo-puntos button::before { content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--marea-clara); transition: width 300ms var(--ease-out), background-color 300ms ease; }
+.promo-puntos button[aria-current="true"]::before { width: 34px; background: var(--petroleo); }
+.promo-puntos button[aria-current="true"]::after { content: ""; position: absolute; left: 5px; top: 50%; width: 34px; height: 10px; margin-top: -5px; border-radius: 999px; background: var(--amanecer); transform-origin: 0 50%; transform: scaleX(0); }
+.promo-carrusel.corriendo .promo-puntos button[aria-current="true"]::after { animation: progresoPromo var(--intervalo, 7000ms) linear forwards; }
+@keyframes progresoPromo { to { transform: scaleX(1); } }
+.promo-pausa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: none; color: var(--texto-suave); font: 400 .88rem "Lexend", sans-serif; cursor: pointer; }
+.promo-pausa .ico-pausa { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
+.promo-pausa[aria-pressed="true"] .ico-pausa { width: 0; height: 0; border: 0; border-left: 10px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+@media (hover: hover) and (pointer: fine) { .promo-pausa:hover { color: var(--petroleo); } }
+@media (max-width: 600px) { .promo-pausa .txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .promo-pista { gap: 14px; } }
 
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
@@ -961,41 +989,21 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   </div>
 </section>
 <!-- ============ PROMOCIONES ============ -->
-<!-- Para actualizar la promo, cambia solo el objeto PROMO en el script (busca "PROMO = {"). -->
-<section class="promos bloque" id="s-promos" aria-labelledby="titulo-promo">
+<!-- Para actualizar las promos, edita solo la lista PROMOS en el script (busca "const PROMOS = ["). -->
+<section class="promos bloque" id="s-promos" aria-labelledby="titulo-promos">
   <div class="envoltura">
-    <article class="promo aparece">
-      <div class="promo-visual" aria-hidden="true">
-        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="g-promo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A3340"/><stop offset=".6" stop-color="#0F4553"/><stop offset="1" stop-color="#2A7484"/></linearGradient>
-            <radialGradient id="g-promo-sol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FCE3C2"/><stop offset=".55" stop-color="#F4C08A"/><stop offset="1" stop-color="#F4C08A" stop-opacity="0"/></radialGradient>
-          </defs>
-          <rect width="400" height="320" fill="url(#g-promo)"/>
-          <circle class="promo-sol" cx="250" cy="118" r="105" fill="url(#g-promo-sol)"/>
-          <g class="vaiven" style="--bob:3px;--bdur:5.5s"><g class="mar-izq" style="--p:200;--dur:12s"><path d="M-400 230 q 50 -12 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 V320 H-400Z" fill="#8EC3C9" opacity=".55"/></g></g>
-          <g class="mar-der" style="--p:160;--dur:9s"><path d="M-320 262 q 40 -9 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 V320 H-320Z" fill="#2A7484"/></g>
-          <g transform="translate(150 66)" fill="none" stroke="#FCE3C2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="0" y="40" width="96" height="70" rx="10"/><rect x="-8" y="22" width="112" height="24" rx="8"/><path d="M48 22v88"/><path d="M48 22c-10-20-38-22-38-6 0 10 22 8 38 6Zm0 0c10-20 38-22 38-6 0 10-22 8-38 6Z"/>
-          </g>
-        </svg>
-        <span class="promo-provisional">Imagen provisional</span>
-      </div>
-      <div class="promo-texto">
-        <p class="promo-etiqueta"><span class="punto-vivo"></span><span id="promo-etiqueta">Promoción vigente</span></p>
-        <h2 id="titulo-promo"></h2>
-        <p class="promo-desc" id="promo-desc"></p>
-        <div class="promo-codigo">
-          <span class="promo-codigo-label">Tu código</span>
-          <code id="promo-codigo"></code>
-          <button class="boton boton-claro" type="button" id="copiar-codigo">Copiar código</button>
+    <div class="promos-cabeza">
+      <h2 class="sr" id="titulo-promos">Promociones</h2>
+      <div class="promo-carrusel" role="region" aria-roledescription="carrusel" aria-label="Carrusel de promociones">
+        <div class="promo-pista" id="promo-pista" tabindex="0" aria-live="off"></div>
+        <div class="promo-controles">
+          <button class="promo-flecha" type="button" id="promo-ant" aria-label="Promoción anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="promo-puntos" id="promo-puntos" role="group" aria-label="Elegir promoción"></div>
+          <button class="promo-flecha" type="button" id="promo-sig" aria-label="Promoción siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="promo-pausa" type="button" id="promo-pausa" aria-pressed="false"><span class="ico-pausa" aria-hidden="true"></span><span class="txt">Pausar</span></button>
         </div>
-        <div class="promo-acciones">
-          <a class="boton boton-principal" id="promo-wa" href="https://wa.me/51901309473" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Usar mi código por WhatsApp</a>
-        </div>
-        <p class="promo-legal" id="promo-legal"></p>
       </div>
-    </article>
+    </div>
   </div>
 </section>
 <!-- ============ SIN JUICIOS ============ -->
@@ -1989,31 +1997,101 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   }));
 
 
-  /* ---------- Promoción (contenido provisional: reemplazar con el texto y código oficiales) ---------- */
-  const PROMO = {
-    etiqueta: "Promoción vigente",
-    titulo: "Tu primera consulta con beneficio especial",
-    descripcion: "Escríbenos por WhatsApp con tu código y te contamos el beneficio vigente para empezar tu proceso.",
-    codigo: "CODIGOPROMO",
-    legal: "Válido para nuevos consultantes. Consulta condiciones y vigencia por WhatsApp. Texto y código provisionales."
+  /* ---------- Carrusel de promociones (contenido provisional: reemplazar con textos, códigos e imágenes oficiales) ---------- */
+  const PROMOS = [
+    { etiqueta: "Promoción vigente", titulo: "Tu primera consulta con beneficio especial", descripcion: "Escríbenos por WhatsApp con tu código y te contamos el beneficio vigente para empezar tu proceso.", codigo: "CODIGOPROMO", legal: "Válido para nuevos consultantes. Consulta condiciones y vigencia por WhatsApp.", icono: "regalo", tono: ["#0A3340", "#0F4553", "#2A7484"] },
+    { etiqueta: "Terapia de pareja", titulo: "Un beneficio para empezar juntos", descripcion: "Si están pensando en terapia de pareja, usen este código al escribirnos y les contamos el beneficio de este mes.", codigo: "CODIGOPAREJA", legal: "Válido para la primera consulta de pareja. Consulta condiciones por WhatsApp.", icono: "pareja", tono: ["#2A1E3D", "#3B4A6B", "#2A7484"] },
+    { etiqueta: "Para quienes continúan", titulo: "Beneficio por continuidad en tu proceso", descripcion: "Si ya empezaste tu terapia con nosotros, pregúntanos por el beneficio para seguir avanzando con tu terapeuta.", codigo: "CODIGOCONTINUA", legal: "Válido para pacientes en proceso. Consulta condiciones por WhatsApp.", icono: "brote", tono: ["#123A33", "#1F5A4E", "#3D8A8F"] }
+  ];
+  const ICONOS_PROMO = {
+    regalo: '<rect x="0" y="40" width="96" height="70" rx="10"/><rect x="-8" y="22" width="112" height="24" rx="8"/><path d="M48 22v88"/><path d="M48 22c-10-20-38-22-38-6 0 10 22 8 38 6Zm0 0c10-20 38-22 38-6 0 10-22 8-38 6Z"/>',
+    pareja: '<path d="M30 92C6 74 0 58 4 44c4-14 22-18 30-4 8-14 26-10 30 4 4 14-2 30-34 48Z"/><path d="M66 102c-18-14-22-26-19-36 3-10 16-13 22-3 6-10 19-7 22 3 3 10-2 22-25 36Z"/>',
+    brote: '<path d="M48 112V54"/><path d="M48 70C48 44 30 30 6 30c0 26 16 40 42 40Z"/><path d="M48 58c0-22 16-36 40-36 0 24-14 36-40 36Z"/><path d="M20 112h56"/>'
   };
-  $("#promo-etiqueta").textContent = PROMO.etiqueta;
-  $("#titulo-promo").textContent = PROMO.titulo;
-  $("#promo-desc").textContent = PROMO.descripcion;
-  $("#promo-codigo").textContent = PROMO.codigo;
-  $("#promo-legal").textContent = PROMO.legal;
-  $("#promo-wa").href = wa(`Hola, quiero usar mi código ${PROMO.codigo} de la web de Mente Efectiva.`);
-  $("#copiar-codigo").addEventListener("click", (e) => {
-    const b = e.currentTarget;
-    const listo = () => { b.textContent = "Código copiado"; setTimeout(() => { b.textContent = "Copiar código"; }, 2200); };
-    if (navigator.clipboard) navigator.clipboard.writeText(PROMO.codigo).then(listo).catch(() => {
-      const r = document.createRange(); r.selectNodeContents($("#promo-codigo")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Código seleccionado";
-    });
-  });
-  if ("IntersectionObserver" in window) {
-    const ioPromo = new IntersectionObserver(([en]) => { if (en.isIntersecting) { $(".promo").classList.add("visto"); ioPromo.disconnect(); } }, { threshold: .5 });
-    ioPromo.observe($(".promo"));
+  const visualPromo = (p, i) => `
+    <div class="promo-visual" aria-hidden="true">
+      <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="g-promo-${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.tono[0]}"/><stop offset=".6" stop-color="${p.tono[1]}"/><stop offset="1" stop-color="${p.tono[2]}"/></linearGradient>
+          <radialGradient id="g-promo-sol-${i}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FCE3C2"/><stop offset=".55" stop-color="#F4C08A"/><stop offset="1" stop-color="#F4C08A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="320" fill="url(#g-promo-${i})"/>
+        <circle class="promo-sol" cx="250" cy="118" r="105" fill="url(#g-promo-sol-${i})"/>
+        <g class="vaiven" style="--bob:3px;--bdur:5.5s"><g class="mar-izq" style="--p:200;--dur:12s"><path d="M-400 230 q 50 -12 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 V320 H-400Z" fill="#8EC3C9" opacity=".5"/></g></g>
+        <g class="mar-der" style="--p:160;--dur:9s"><path d="M-320 262 q 40 -9 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 V320 H-320Z" fill="${p.tono[2]}"/></g>
+        <g transform="translate(150 66)" fill="none" stroke="#FCE3C2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${ICONOS_PROMO[p.icono] || ICONOS_PROMO.regalo}</g>
+      </svg>
+      <span class="promo-provisional">Imagen provisional</span>
+    </div>`;
+  const pista = $("#promo-pista");
+  pista.innerHTML = PROMOS.map((p, i) => `
+    <div class="promo${i === 0 ? " activa" : ""}" role="group" aria-roledescription="diapositiva" aria-label="${i + 1} de ${PROMOS.length}: ${p.titulo}" data-i="${i}">
+      ${visualPromo(p, i)}
+      <div class="promo-texto">
+        <p class="promo-etiqueta"><span class="punto-vivo"></span><span>${p.etiqueta}</span></p>
+        <h3 class="promo-titulo">${p.titulo}</h3>
+        <p class="promo-desc">${p.descripcion}</p>
+        <div class="promo-codigo">
+          <span class="promo-codigo-label">Tu código</span>
+          <code>${p.codigo}</code>
+          <button class="boton boton-claro" type="button" data-copiar="${p.codigo}">Copiar código</button>
+        </div>
+        <div class="promo-acciones"><a class="boton boton-principal" href="${wa(`Hola, quiero usar mi código ${p.codigo} de la web de Mente Efectiva.`)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Usar mi código por WhatsApp</a></div>
+        <p class="promo-legal">${p.legal} Texto y código provisionales.</p>
+      </div>
+    </div>`).join("");
+  const slides = $$(".promo", pista);
+  slides.forEach((s, k) => { s.inert = k !== 0; });
+  const puntos = $("#promo-puntos");
+  puntos.innerHTML = PROMOS.map((p, i) => `<button type="button" aria-label="Ver promoción ${i + 1}: ${p.titulo}"${i === 0 ? ' aria-current="true"' : ""}></button>`).join("");
+  const carrusel = $(".promo-carrusel");
+  let promoActual = 0, timer = null, pausadoUsuario = reducido, pausadoTemporal = false;
+  const INTERVALO = 7000;
+  carrusel.style.setProperty("--intervalo", INTERVALO + "ms");
+  function irPromo(i, foco) {
+    promoActual = (i + PROMOS.length) % PROMOS.length;
+    pista.scrollTo({ left: slides[promoActual].offsetLeft - pista.offsetLeft, behavior: reducido ? "auto" : "smooth" });
+    if (foco) slides[promoActual].focus?.();
   }
+  function marcar(i) {
+    promoActual = i;
+    slides.forEach((s, k) => { s.classList.toggle("activa", k === i); s.inert = k !== i; if (k === i) s.classList.add("visto"); });
+    $$("button", puntos).forEach((b, k) => { if (k === i) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+    reiniciar();
+  }
+  function reiniciar() {
+    clearTimeout(timer);
+    const corre = !pausadoUsuario && !pausadoTemporal;
+    carrusel.classList.remove("corriendo"); void carrusel.offsetWidth;
+    if (corre) { carrusel.classList.add("corriendo"); timer = setTimeout(() => irPromo(promoActual + 1), INTERVALO); }
+  }
+  if ("IntersectionObserver" in window) {
+    const ioSlides = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) marcar(Number(en.target.dataset.i)); }), { root: pista, threshold: .6 });
+    slides.forEach((sl) => ioSlides.observe(sl));
+    const ioVisible = new IntersectionObserver(([en]) => { pausadoTemporal = !en.isIntersecting; reiniciar(); if (en.isIntersecting) carrusel.querySelector(".promo.activa")?.classList.add("visto"); }, { threshold: .35 });
+    ioVisible.observe(carrusel);
+  }
+  $("#promo-ant").addEventListener("click", () => irPromo(promoActual - 1));
+  $("#promo-sig").addEventListener("click", () => irPromo(promoActual + 1));
+  $$("button", puntos).forEach((b, k) => b.addEventListener("click", () => irPromo(k)));
+  pista.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); irPromo(promoActual + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); irPromo(promoActual - 1); } });
+  const pausaBtn = $("#promo-pausa");
+  const pintarPausa = () => { pausaBtn.setAttribute("aria-pressed", String(pausadoUsuario)); pausaBtn.querySelector(".txt").textContent = pausadoUsuario ? "Reanudar" : "Pausar"; pausaBtn.setAttribute("aria-label", pausadoUsuario ? "Reanudar el carrusel" : "Pausar el carrusel"); };
+  pausaBtn.addEventListener("click", () => { pausadoUsuario = !pausadoUsuario; pintarPausa(); reiniciar(); });
+  pintarPausa();
+  // Pausa mientras la persona interactúa (mouse encima o foco dentro)
+  carrusel.addEventListener("pointerenter", () => { pausadoTemporal = true; reiniciar(); });
+  carrusel.addEventListener("pointerleave", () => { pausadoTemporal = false; reiniciar(); });
+  carrusel.addEventListener("focusin", () => { pausadoTemporal = true; reiniciar(); });
+  carrusel.addEventListener("focusout", (e) => { if (!carrusel.contains(e.relatedTarget)) { pausadoTemporal = false; reiniciar(); } });
+  pista.addEventListener("pointerdown", () => { pausadoUsuario = true; pintarPausa(); reiniciar(); }, { passive: true });
+  document.addEventListener("visibilitychange", () => { pausadoTemporal = document.hidden; reiniciar(); });
+  pista.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copiar]"); if (!b) return;
+    const listo = () => { b.textContent = "Código copiado"; setTimeout(() => { b.textContent = "Copiar código"; }, 2200); };
+    const code = b.parentElement.querySelector("code");
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copiar).then(listo).catch(() => { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Código seleccionado"; });
+  });
 
   /* ---------- Cifra que cuenta ---------- */
   const cifra = $("#cifra");
@@ -2101,7 +2179,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   /* ---------- Pausar lo que no se ve ---------- */
   if ("IntersectionObserver" in window) {
     const ioPausa = new IntersectionObserver((ents) => ents.forEach((en) => en.target.classList.toggle("pausado", !en.isIntersecting)));
-    $$(".hero, .cierre, .perfil-portada").forEach((el) => ioPausa.observe(el));
+    $$(".hero, .cierre, .perfil-portada, .promos").forEach((el) => ioPausa.observe(el));
   }
 
   /* ---------- Cabecera y botón flotante ---------- */
