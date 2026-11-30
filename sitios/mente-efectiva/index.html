@@ -521,9 +521,21 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 .escena .pt { animation: puntito 1.2s ease-in-out infinite; }
 .escena .pt2 { animation-delay: .18s; } .escena .pt3 { animation-delay: .36s; }
 @keyframes puntito { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
-@media (max-width: 900px) { .escena { aspect-ratio: 16 / 9; } }
-@media (max-width: 600px) { .escena { aspect-ratio: auto; background: var(--blanco); } .escena-svg { aspect-ratio: 4 / 3; height: auto; } .escena-pie { position: static; border-radius: 0; background: var(--blanco); backdrop-filter: none; padding: 12px 16px; } }
+
+@media (max-width: 600px) { .escena { aspect-ratio: auto; background: var(--blanco); } .escena-svg { aspect-ratio: 89 / 52; height: auto; } .escena-pie { position: static; border-radius: 0; background: var(--blanco); backdrop-filter: none; padding: 12px 16px; } }
 @media (prefers-reduced-motion: reduce) { .escena .burbuja-cli { opacity: 1; transform: translate(830px, 130px); } }
+
+
+/* Escena junto a las métricas */
+.escucha .envoltura { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "cifra sesion" "escena sesion"; align-items: start; column-gap: clamp(40px, 6vw, 96px); row-gap: 32px; }
+.escucha .sesion { align-self: center; }
+.escucha .escena { grid-area: escena; grid-column: auto; margin: 0; aspect-ratio: 89 / 52; }
+.escucha-cifra { grid-area: cifra; }
+.escucha .sesion { grid-area: sesion; }
+.escucha-cifra .cifra { margin-top: 20px; }
+@media (max-width: 900px) {
+  .escucha .envoltura { grid-template-columns: 1fr; grid-template-areas: "cifra" "escena" "sesion"; }
+}
 
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
@@ -1038,7 +1050,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 <section class="escucha bloque" aria-labelledby="titulo-escucha">
   <div class="envoltura">
     <figure class="escena aparece">
-      <svg class="escena-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración animada de una sesión de terapia: una psicóloga y un paciente conversan sentados frente a frente, junto a una ventana con vista al mar.">
+      <svg class="escena-svg" viewBox="190 30 890 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración animada de una sesión de terapia: una psicóloga y un paciente conversan sentados frente a frente, junto a una ventana con vista al mar.">
       <defs>
         <linearGradient id="g-pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF6F4"/><stop offset="1" stop-color="#E2EFEC"/></linearGradient>
         <linearGradient id="g-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDF1E3"/><stop offset="1" stop-color="#F8D9B3"/></linearGradient>
@@ -1106,7 +1118,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </svg>
       <figcaption class="escena-pie"><span class="escena-tag">Ilustración</span><span>Un espacio tranquilo para hablar a tu ritmo.</span></figcaption>
     </figure>
-    <div class="aparece">
+    <div class="escucha-cifra aparece">
       <h2 id="titulo-escucha">Aquí te escuchan sin juzgarte</h2>
       <div class="cifra" aria-hidden="true"><span class="numero" id="cifra" data-meta="5.0">5.0</span><span class="de">de 5</span></div>
       <div class="estrellas esperando" aria-hidden="true"><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg><svg><use href="#i-estrella"/></svg></div>
