@@ -147,11 +147,12 @@ p { margin: 0; }
 .logo svg { width: 38px; height: 38px; }
 .logo span { white-space: nowrap; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.03em; padding: 7px 0 7px 12px; border-left: 2px solid currentColor; line-height: 1.1; }
 .menu { display: flex; gap: clamp(18px, 2vw, 28px); list-style: none; margin: 0; padding: 0; white-space: nowrap; }
+@media (min-width: 1341px) { .menu li:first-child { display: none; } }
 .menu a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--texto); text-decoration: none; font-weight: 400; font-size: .95rem; }
 .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 2px; background: var(--marea); transform: scaleX(0); transform-origin: left; transition: transform var(--t-medio) var(--ease-salida); }
 @media (hover: hover) and (pointer: fine) { .menu a:hover::after { transform: scaleX(1); } }
 .cabecera .boton { min-height: 44px; padding: 0 20px; font-size: .95rem; white-space: nowrap; flex-shrink: 0; }
-@media (max-width: 1180px) {
+@media (max-width: 1340px) {
   .cabecera .envoltura { flex-wrap: wrap; height: auto; padding-block: 10px 0; row-gap: 4px; }
   .cabecera nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
   .cabecera nav::-webkit-scrollbar { display: none; }
@@ -254,7 +255,7 @@ p { margin: 0; }
 .menu { position: relative; }
 .menu-indicador { position: absolute; left: 0; bottom: 6px; height: 2px; width: 100px; border-radius: 2px; background: var(--marea); transform-origin: 0 50%; transform: translateX(var(--x, 0)) scaleX(var(--w, 0)); transition: transform 420ms var(--ease-out), opacity 200ms ease; pointer-events: none; }
 .menu.con-indicador a::after { display: none; }
-@media (max-width: 1180px) { .menu-indicador { bottom: 4px; } }
+@media (max-width: 1340px) { .menu-indicador { bottom: 4px; } }
 
 /* Títulos de sección: se revelan desde una línea, ligados al scroll */
 @supports (animation-timeline: view()) {
@@ -444,10 +445,34 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
   .perfil-foto { width: min(200px, 60%); }
 }
 
+
+/* ---------- Promociones ---------- */
+.promos { padding-block: clamp(48px, 7vw, 88px); }
+.promo { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); border-radius: var(--radio-l); overflow: hidden; background: var(--blanco); box-shadow: 0 34px 70px -40px rgba(15,69,83,.55), 0 0 0 1px rgba(15,69,83,.06); }
+.promo-visual { position: relative; min-height: 280px; }
+.promo-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.promo-sol { transform-box: fill-box; transform-origin: center; animation: respirar 7s ease-in-out infinite; }
+.promo-provisional { position: absolute; left: 16px; bottom: 16px; padding: 4px 10px; border-radius: 999px; font-size: .78rem; color: #fff; background: rgba(10,51,64,.55); border: 1px dashed rgba(255,255,255,.5); }
+.promo-texto { padding: clamp(26px, 4vw, 48px); display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.promo-etiqueta { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: #FCE3C2; color: #6B4218; font-size: .88rem; font-weight: 500; }
+.punto-vivo { width: 8px; height: 8px; border-radius: 50%; background: #D9822B; box-shadow: 0 0 0 0 rgba(217,130,43,.5); animation: latido 2.4s ease-out infinite; }
+.promo-texto h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.promo-desc { color: var(--texto); font-size: 1.08rem; max-width: 34rem; }
+.promo-codigo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 16px; border-radius: 16px; background: var(--cielo); border: 1.5px dashed var(--marea-clara); }
+.promo-codigo-label { font-size: .85rem; color: var(--texto-suave); width: 100%; }
+.promo-codigo code { position: relative; overflow: hidden; font: 600 1.35rem/1 "Lexend", sans-serif; letter-spacing: .08em; color: var(--petroleo); padding: 10px 14px; border-radius: 10px; background: var(--blanco); box-shadow: inset 0 0 0 1px var(--linea); }
+.promo-codigo code::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(244,192,138,.55) 50%, transparent 65%); transform: translateX(-120%); }
+.promo.visto .promo-codigo code::after { animation: brilloCodigo 1100ms var(--ease-out) 300ms 1 both; }
+@keyframes brilloCodigo { to { transform: translateX(120%); } }
+.promo-codigo .boton { min-height: 44px; font-size: .92rem; }
+.promo-acciones .boton { width: 100%; white-space: nowrap; padding-inline: 16px; }
+.promo-legal { font-size: .85rem; color: var(--texto-suave); }
+@media (max-width: 860px) { .promo { grid-template-columns: 1fr; } .promo-visual { min-height: 200px; } }
+
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
 section[id] { scroll-margin-top: 76px; }
-@media (max-width: 1180px) { section[id] { scroll-margin-top: 112px; } }
+@media (max-width: 1340px) { section[id] { scroll-margin-top: 112px; } }
 .vista.entrando-vista { animation: vistaEntra 560ms var(--ease-salida) both; }
 ::view-transition-old(root) { animation: 200ms var(--ease-out) both vtSale; }
 ::view-transition-new(root) { animation: 420ms var(--ease-out) both vtEntra; }
@@ -873,6 +898,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <ul class="menu">
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#promos">Promos</a></li>
         <li><a href="#encuentra">Cómo empezar</a></li>
         <li><a href="#equipo">Equipo</a></li>
         <li><a href="#sedes">Sedes</a></li>
@@ -883,7 +909,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   </div>
 </header>
 
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 
 <div class="vista" data-vista="inicio" data-titulo="Inicio">
 <!-- ============ HERO ============ -->
@@ -932,6 +958,44 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <g class="vaiven" style="--bob:4px;--bdur:4.8s"><g class="mar-izq" style="--p:320;--dur:12s"><path d="M-640 270 q 80 -11 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 V340 H-640Z" fill="#2A7484"/><path d="M-640 270 q 80 -11 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0 t 160 0" fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".35"/></g></g>
       <g class="vaiven" style="--bob:3px;--bdur:4.2s"><g class="mar-der" style="--p:260;--dur:9s"><path d="M-520 304 q 65 -8 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 t 130 0 V340 H-520Z" fill="#0F4553"/></g></g>
     </svg>
+  </div>
+</section>
+<!-- ============ PROMOCIONES ============ -->
+<!-- Para actualizar la promo, cambia solo el objeto PROMO en el script (busca "PROMO = {"). -->
+<section class="promos bloque" id="s-promos" aria-labelledby="titulo-promo">
+  <div class="envoltura">
+    <article class="promo aparece">
+      <div class="promo-visual" aria-hidden="true">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="g-promo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A3340"/><stop offset=".6" stop-color="#0F4553"/><stop offset="1" stop-color="#2A7484"/></linearGradient>
+            <radialGradient id="g-promo-sol" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FCE3C2"/><stop offset=".55" stop-color="#F4C08A"/><stop offset="1" stop-color="#F4C08A" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#g-promo)"/>
+          <circle class="promo-sol" cx="250" cy="118" r="105" fill="url(#g-promo-sol)"/>
+          <g class="vaiven" style="--bob:3px;--bdur:5.5s"><g class="mar-izq" style="--p:200;--dur:12s"><path d="M-400 230 q 50 -12 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 t 100 0 V320 H-400Z" fill="#8EC3C9" opacity=".55"/></g></g>
+          <g class="mar-der" style="--p:160;--dur:9s"><path d="M-320 262 q 40 -9 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 V320 H-320Z" fill="#2A7484"/></g>
+          <g transform="translate(150 66)" fill="none" stroke="#FCE3C2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="0" y="40" width="96" height="70" rx="10"/><rect x="-8" y="22" width="112" height="24" rx="8"/><path d="M48 22v88"/><path d="M48 22c-10-20-38-22-38-6 0 10 22 8 38 6Zm0 0c10-20 38-22 38-6 0 10-22 8-38 6Z"/>
+          </g>
+        </svg>
+        <span class="promo-provisional">Imagen provisional</span>
+      </div>
+      <div class="promo-texto">
+        <p class="promo-etiqueta"><span class="punto-vivo"></span><span id="promo-etiqueta">Promoción vigente</span></p>
+        <h2 id="titulo-promo"></h2>
+        <p class="promo-desc" id="promo-desc"></p>
+        <div class="promo-codigo">
+          <span class="promo-codigo-label">Tu código</span>
+          <code id="promo-codigo"></code>
+          <button class="boton boton-claro" type="button" id="copiar-codigo">Copiar código</button>
+        </div>
+        <div class="promo-acciones">
+          <a class="boton boton-principal" id="promo-wa" href="https://wa.me/51901309473" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Usar mi código por WhatsApp</a>
+        </div>
+        <p class="promo-legal" id="promo-legal"></p>
+      </div>
+    </article>
   </div>
 </section>
 <!-- ============ SIN JUICIOS ============ -->
@@ -1592,7 +1656,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     if (location.hash === "#" + nombre) mostrarVista(nombre);
     else location.hash = nombre;
   }
-  const ANCLAS_INICIO = { preguntas: "s-preguntas", nosotros: "s-nosotros" };
+  const ANCLAS_INICIO = { preguntas: "s-preguntas", nosotros: "s-nosotros", promos: "s-promos" };
   function irAncla(h) {
     mostrarVista("inicio", { scroll: false }).then(() => {
       const el = document.getElementById(ANCLAS_INICIO[h]);
@@ -1923,6 +1987,33 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     g.querySelector(".frente").setAttribute("aria-hidden", String(on));
     g.querySelector(".reverso").setAttribute("aria-hidden", String(!on));
   }));
+
+
+  /* ---------- Promoción (contenido provisional: reemplazar con el texto y código oficiales) ---------- */
+  const PROMO = {
+    etiqueta: "Promoción vigente",
+    titulo: "Tu primera consulta con beneficio especial",
+    descripcion: "Escríbenos por WhatsApp con tu código y te contamos el beneficio vigente para empezar tu proceso.",
+    codigo: "CODIGOPROMO",
+    legal: "Válido para nuevos consultantes. Consulta condiciones y vigencia por WhatsApp. Texto y código provisionales."
+  };
+  $("#promo-etiqueta").textContent = PROMO.etiqueta;
+  $("#titulo-promo").textContent = PROMO.titulo;
+  $("#promo-desc").textContent = PROMO.descripcion;
+  $("#promo-codigo").textContent = PROMO.codigo;
+  $("#promo-legal").textContent = PROMO.legal;
+  $("#promo-wa").href = wa(`Hola, quiero usar mi código ${PROMO.codigo} de la web de Mente Efectiva.`);
+  $("#copiar-codigo").addEventListener("click", (e) => {
+    const b = e.currentTarget;
+    const listo = () => { b.textContent = "Código copiado"; setTimeout(() => { b.textContent = "Copiar código"; }, 2200); };
+    if (navigator.clipboard) navigator.clipboard.writeText(PROMO.codigo).then(listo).catch(() => {
+      const r = document.createRange(); r.selectNodeContents($("#promo-codigo")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Código seleccionado";
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    const ioPromo = new IntersectionObserver(([en]) => { if (en.isIntersecting) { $(".promo").classList.add("visto"); ioPromo.disconnect(); } }, { threshold: .5 });
+    ioPromo.observe($(".promo"));
+  }
 
   /* ---------- Cifra que cuenta ---------- */
   const cifra = $("#cifra");
