@@ -542,6 +542,26 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 .esencia-titulo { margin-bottom: clamp(20px, 3vw, 32px); }
 .vista[data-vista="equipo"] .esencia + section { padding-top: clamp(56px, 8vw, 96px); }
 
+
+/* ---------- Mascota en el cuestionario ---------- */
+.encuentra .cuestionario { position: relative; margin-top: clamp(70px, 8vw, 96px); }
+.mascota { position: absolute; right: clamp(-10px, -1vw, 0px); top: 0; transform: translateY(-78%); display: flex; align-items: flex-start; gap: 8px; pointer-events: none; z-index: 2; }
+.mascota-img { width: clamp(128px, 13vw, 170px); height: auto; filter: drop-shadow(0 14px 18px rgba(15,69,83,.25)); animation: flotar 5s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes flotar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+.mascota-img.salta { animation: saltito 560ms var(--ease-resorte), flotar 5s ease-in-out 560ms infinite; }
+@keyframes saltito { 0% { transform: scale(1, 1); } 30% { transform: scale(1.05, .93) translateY(4px); } 60% { transform: scale(.97, 1.05) translateY(-14px); } 100% { transform: none; } }
+.mascota-img.celebra { animation: celebrar 900ms var(--ease-resorte), flotar 5s ease-in-out 900ms infinite; }
+@keyframes celebrar { 0% { transform: rotate(0); } 25% { transform: rotate(-8deg) translateY(-12px); } 50% { transform: rotate(7deg) translateY(-18px); } 75% { transform: rotate(-4deg) translateY(-6px); } 100% { transform: none; } }
+.mascota-globo { margin: 18px 0 0; max-width: 220px; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--petroleo); color: #fff; font-size: .88rem; line-height: 1.4; box-shadow: 0 12px 24px -14px rgba(15,69,83,.6); transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out); }
+.mascota-globo.cambia { opacity: 0; transform: translateY(6px) scale(.97); }
+.cuestionario .progreso-cabeza { padding-right: clamp(120px, 12vw, 160px); }
+@media (max-width: 600px) {
+  .mascota-globo { max-width: 160px; font-size: .8rem; margin-top: 26px; }
+  .mascota-img { width: 112px; }
+  .encuentra .cuestionario { margin-top: 84px; }
+  .cuestionario .progreso-cabeza { padding-right: 96px; }
+}
+
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
 section[id] { scroll-margin-top: 76px; }
@@ -1303,6 +1323,10 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     </div>
 
     <form class="cuestionario aparece" id="cuestionario" novalidate>
+      <div class="mascota" aria-hidden="true">
+        <p class="mascota-globo" id="mascota-globo">¡Hola! Te acompaño en estas preguntas.</p>
+        <img class="mascota-img" id="mascota-img" src="img/mascota.webp" alt="" width="393" height="363">
+      </div>
       <div class="progreso-cabeza">
         <button type="button" id="atras" hidden>Volver</button>
         <span id="paso-texto" aria-live="polite">Paso 1 de 4</span>
@@ -1843,6 +1867,25 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     setTimeout(() => irA(!valor("quien") ? 1 : !valores("motivo").length ? 2 : 4), reducido ? 0 : 500);
   });
 
+
+  /* ---------- Mascota: acompaña cada paso ---------- */
+  const FRASES_MASCOTA = {
+    1: "¡Hola! Te acompaño en estas preguntas.",
+    2: "No tienes que tenerlo claro. Marca lo que sientas cercano.",
+    3: "Puedes elegir a alguien o dejar que te recomendemos.",
+    4: "¡Ya casi! ¿Cuándo te queda mejor?",
+    5: "¡Listo! Revisa tu mensaje y envíalo cuando quieras."
+  };
+  function mascotaDice(texto, efecto = "salta") {
+    const g = $("#mascota-globo"), img = $("#mascota-img");
+    if (!g || !img) return;
+    if (g.textContent !== texto) {
+      if (reducido) g.textContent = texto;
+      else { g.classList.add("cambia"); setTimeout(() => { g.textContent = texto; g.classList.remove("cambia"); }, 200); }
+    }
+    if (!reducido) { img.classList.remove("salta", "celebra"); void img.offsetWidth; img.classList.add(efecto); }
+  }
+
   /* ---------- Cuestionario ---------- */
   const form = $("#cuestionario");
   const pasos = $$(".paso", form);
@@ -1905,6 +1948,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
           navigator.clipboard.writeText(mensaje()).then(() => { b.textContent = "Mensaje copiado"; }).catch(() => { b.textContent = "Mantén presionado para copiar"; });
         });
         notaPrivada.hidden = true;
+        mascotaDice("¡Gracias por dar este paso! Te respondemos pronto.", "celebra");
       }, 250));
       notaPrivada.hidden = false;
     } else {
@@ -1963,6 +2007,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     actual = n;
     if (n === total) pintarResumen();
     textoPaso.textContent = n === total ? "Listo para enviar" : `Paso ${n} de ${total - 1}`;
+    if (vistaActual !== null) mascotaDice(FRASES_MASCOTA[n]);
     barra.style.transform = `scaleX(${n / total})`;
     btnAtras.hidden = n === 1;
     actualizarPie();
