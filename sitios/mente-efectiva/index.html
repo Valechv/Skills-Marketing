@@ -497,6 +497,34 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 @media (hover: hover) and (pointer: fine) { .promo-pausa:hover { color: var(--petroleo); } }
 @media (max-width: 600px) { .promo-pausa .txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .promo-pista { gap: 14px; } }
 
+
+/* ---------- Escena animada de una sesión ---------- */
+.escena { grid-column: 1 / -1; margin: 0 0 clamp(8px, 2vw, 24px); position: relative; border-radius: var(--radio-l); overflow: hidden; aspect-ratio: 12 / 5; box-shadow: 0 30px 60px -40px rgba(15,69,83,.5), 0 0 0 1px rgba(15,69,83,.06); }
+.escena-svg { width: 100%; height: 100%; display: block; }
+.escena-pie { position: absolute; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.88); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: .9rem; color: var(--petroleo); }
+.escena-tag { padding: 3px 10px; border-radius: 999px; background: var(--bruma); font-size: .78rem; color: var(--texto-suave); }
+.escena-sol { transform-box: fill-box; transform-origin: center; animation: respirar 7s ease-in-out infinite; }
+.escena .hojas { transform-origin: 0 0; animation: mecer 6s ease-in-out infinite alternate; }
+@keyframes mecer { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.escena .vapor path { animation: vapor 3.4s ease-out infinite; }
+.escena .vapor path + path { animation-delay: 1.2s; }
+@keyframes vapor { 0% { opacity: 0; transform: translateY(6px); } 30% { opacity: .9; } 100% { opacity: 0; transform: translateY(-14px); } }
+.escena .cli-torso { transform-box: fill-box; transform-origin: 50% 100%; animation: respiraPersona 4.5s ease-in-out infinite; }
+@keyframes respiraPersona { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
+.escena .ter-cabeza { transform-box: fill-box; transform-origin: 50% 100%; animation: asentir 10s ease-in-out infinite; }
+@keyframes asentir { 0%, 18%, 30%, 44%, 100% { transform: rotate(0); } 24% { transform: rotate(6deg); } 38% { transform: rotate(5deg); } }
+.escena .burbuja { opacity: 0; animation: 10s ease-in-out infinite; }
+.escena .burbuja-cli { animation-name: hablaCli; }
+.escena .burbuja-ter { animation-name: hablaTer; }
+@keyframes hablaCli { 0%, 4% { opacity: 0; transform: translate(830px, 140px); } 9%, 52% { opacity: 1; transform: translate(830px, 130px); } 58%, 100% { opacity: 0; transform: translate(830px, 124px); } }
+@keyframes hablaTer { 0%, 60% { opacity: 0; transform: translate(250px, 130px); } 65%, 92% { opacity: 1; transform: translate(250px, 120px); } 97%, 100% { opacity: 0; transform: translate(250px, 114px); } }
+.escena .pt { animation: puntito 1.2s ease-in-out infinite; }
+.escena .pt2 { animation-delay: .18s; } .escena .pt3 { animation-delay: .36s; }
+@keyframes puntito { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
+@media (max-width: 900px) { .escena { aspect-ratio: 16 / 9; } }
+@media (max-width: 600px) { .escena { aspect-ratio: auto; background: var(--blanco); } .escena-svg { aspect-ratio: 4 / 3; height: auto; } .escena-pie { position: static; border-radius: 0; background: var(--blanco); backdrop-filter: none; padding: 12px 16px; } }
+@media (prefers-reduced-motion: reduce) { .escena .burbuja-cli { opacity: 1; transform: translate(830px, 130px); } }
+
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
 section[id] { scroll-margin-top: 76px; }
@@ -1009,6 +1037,75 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 <!-- ============ SIN JUICIOS ============ -->
 <section class="escucha bloque" aria-labelledby="titulo-escucha">
   <div class="envoltura">
+    <figure class="escena aparece">
+      <svg class="escena-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración animada de una sesión de terapia: una psicóloga y un paciente conversan sentados frente a frente, junto a una ventana con vista al mar.">
+      <defs>
+        <linearGradient id="g-pared" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF6F4"/><stop offset="1" stop-color="#E2EFEC"/></linearGradient>
+        <linearGradient id="g-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDF1E3"/><stop offset="1" stop-color="#F8D9B3"/></linearGradient>
+        <radialGradient id="g-sol-e" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF4E4"/><stop offset=".55" stop-color="#F4C08A"/><stop offset="1" stop-color="#F4C08A" stop-opacity="0"/></radialGradient>
+        <clipPath id="c-ventana"><rect x="470" y="70" width="260" height="220" rx="14"/></clipPath>
+      </defs>
+      <rect width="1200" height="500" fill="url(#g-pared)"/>
+      <rect y="400" width="1200" height="100" fill="#D6E7E3"/>
+      <ellipse cx="600" cy="440" rx="330" ry="34" fill="#C9DEDA"/>
+      <g clip-path="url(#c-ventana)">
+        <rect x="470" y="70" width="260" height="220" fill="url(#g-cielo)"/>
+        <circle class="escena-sol" cx="640" cy="190" r="70" fill="url(#g-sol-e)"/>
+        <g class="mar-izq" style="--p:120;--dur:10s"><path d="M350 222 q 30 -8 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 V300 H350Z" fill="#8EC3C9"/></g>
+        <g class="mar-der" style="--p:100;--dur:8s"><path d="M370 248 q 25 -7 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 V300 H370Z" fill="#2A7484"/></g>
+      </g>
+      <rect x="470" y="70" width="260" height="220" rx="14" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+      <path d="M600 70v220M470 180h260" stroke="#FFFFFF" stroke-width="6"/>
+      <g class="escena-planta" transform="translate(1010 360)">
+        <path d="M-26 0h52l-8 56h-36Z" fill="#E7B58A"/>
+        <g class="hojas"><path d="M0 0C-6-40-40-60-54-50-40-30-20-10 0 0Z" fill="#3D8A8F"/><path d="M0 0C4-50 30-80 48-74 40-48 22-20 0 0Z" fill="#2A7484"/><path d="M0 0C-2-56 6-92 14-104 22-80 14-40 0 0Z" fill="#1F5A4E"/></g>
+      </g>
+      <g transform="translate(600 372)">
+        <rect x="-60" y="0" width="120" height="12" rx="6" fill="#B98A62"/><rect x="-8" y="12" width="16" height="48" rx="6" fill="#A67B55"/>
+        <rect x="-16" y="-24" width="30" height="24" rx="6" fill="#FFFFFF"/><path d="M14 -18a8 8 0 0 1 0 14" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+        <g class="vapor" fill="none" stroke="#9DB9BC" stroke-width="3" stroke-linecap="round"><path d="M-6 -30c-6-8 6-12 0-20"/><path d="M6 -30c-6-8 6-12 0-20"/></g>
+      </g>
+      
+      <g transform="translate(420 0)">
+        <rect x="-110" y="235" width="74" height="175" rx="32" fill="#2A7484"/>
+        <rect x="-100" y="338" width="190" height="56" rx="24" fill="#2A7484"/>
+        <rect x="-120" y="320" width="40" height="80" rx="18" fill="#2A7484" opacity=".85"/>
+        <rect x="-16" y="392" width="12" height="40" rx="5" fill="#9DB9BC"/><rect x="66" y="392" width="12" height="40" rx="5" fill="#9DB9BC"/>
+        <g class="ter-torso">
+          <rect x="-58" y="252" width="74" height="104" rx="32" fill="#0F4553"/>
+          <g class="ter-cabeza"><circle cx="-18" cy="222" r="29" fill="#C98E6B"/><path d="M-48 222c-4-26 12-42 32-42 18 0 30 12 30 26-10-6-24-8-36-4-8 3-14 10-14 20h-12Z" fill="#2B2B2B"/></g>
+        </g>
+        <path d="M-40 344h104" stroke="#1F3A42" stroke-width="36" stroke-linecap="round"/>
+        <path d="M66 344v84" stroke="#1F3A42" stroke-width="30" stroke-linecap="round"/>
+        <ellipse cx="78" cy="432" rx="22" ry="9" fill="#2B3A3F"/>
+      </g>
+      <g transform="translate(420 0)"><g class="ter-libreta"><rect x="22" y="298" width="46" height="34" rx="4" fill="#FFFFFF" transform="rotate(-12 45 315)"/><path d="M-8 282c14 10 30 18 44 24" stroke="#0F4553" stroke-width="20" stroke-linecap="round" fill="none"/></g></g>
+      
+      <g transform="translate(780 0) scale(-1 1)">
+        <rect x="-110" y="235" width="74" height="175" rx="32" fill="#8EC3C9"/>
+        <rect x="-100" y="338" width="190" height="56" rx="24" fill="#8EC3C9"/>
+        <rect x="-120" y="320" width="40" height="80" rx="18" fill="#8EC3C9" opacity=".85"/>
+        <rect x="-16" y="392" width="12" height="40" rx="5" fill="#9DB9BC"/><rect x="66" y="392" width="12" height="40" rx="5" fill="#9DB9BC"/>
+        <g class="cli-torso">
+          <rect x="-58" y="252" width="74" height="104" rx="32" fill="#F4C08A"/>
+          <g class="cli-cabeza"><circle cx="-18" cy="222" r="29" fill="#A9714F"/><path d="M-48 222c-4-26 12-42 32-42 18 0 30 12 30 26-10-6-24-8-36-4-8 3-14 10-14 20h-12Z" fill="#3B2A20"/></g>
+        </g>
+        <path d="M-40 344h104" stroke="#4E6870" stroke-width="36" stroke-linecap="round"/>
+        <path d="M66 344v84" stroke="#4E6870" stroke-width="30" stroke-linecap="round"/>
+        <ellipse cx="78" cy="432" rx="22" ry="9" fill="#2B3A3F"/>
+      </g>
+      <g transform="translate(780 0) scale(-1 1)"><path d="M-8 284c16 16 34 28 50 34" stroke="#F4C08A" stroke-width="20" stroke-linecap="round" fill="none"/></g>
+      <g class="burbuja burbuja-cli" transform="translate(830 130)">
+        <path d="M0 0h120a22 22 0 0 1 22 22v28a22 22 0 0 1-22 22H40l-22 18 4-18H0a22 22 0 0 1-22-22V22A22 22 0 0 1 0 0Z" fill="#FFFFFF"/>
+        <circle class="pt pt1" cx="34" cy="36" r="7" fill="#2A7484"/><circle class="pt pt2" cx="60" cy="36" r="7" fill="#2A7484"/><circle class="pt pt3" cx="86" cy="36" r="7" fill="#2A7484"/>
+      </g>
+      <g class="burbuja burbuja-ter" transform="translate(250 120)">
+        <path d="M0 0h110a22 22 0 0 1 22 22v28a22 22 0 0 1-22 22H96l4 18-22-18H0a22 22 0 0 1-22-22V22A22 22 0 0 1 0 0Z" fill="#0F4553"/>
+        <path d="M24 38c8-14 22-14 30 0 8 14 22 14 30 0" fill="none" stroke="#FCE3C2" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>
+      <figcaption class="escena-pie"><span class="escena-tag">Ilustración</span><span>Un espacio tranquilo para hablar a tu ritmo.</span></figcaption>
+    </figure>
     <div class="aparece">
       <h2 id="titulo-escucha">Aquí te escuchan sin juzgarte</h2>
       <div class="cifra" aria-hidden="true"><span class="numero" id="cifra" data-meta="5.0">5.0</span><span class="de">de 5</span></div>
@@ -2179,7 +2276,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   /* ---------- Pausar lo que no se ve ---------- */
   if ("IntersectionObserver" in window) {
     const ioPausa = new IntersectionObserver((ents) => ents.forEach((en) => en.target.classList.toggle("pausado", !en.isIntersecting)));
-    $$(".hero, .cierre, .perfil-portada, .promos").forEach((el) => ioPausa.observe(el));
+    $$(".hero, .cierre, .perfil-portada, .promos, .escena").forEach((el) => ioPausa.observe(el));
   }
 
   /* ---------- Cabecera y botón flotante ---------- */
