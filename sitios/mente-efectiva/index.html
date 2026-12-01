@@ -655,6 +655,39 @@ a, button, label, summary { -webkit-tap-highlight-color: transparent; touch-acti
 @keyframes trazoOla { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 
+
+/* ---------- Tu match ---------- */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 0; }
+.personas.con-match { grid-template-columns: 1fr; }
+.con-match .persona label { grid-template-columns: 52px 1fr auto; row-gap: 10px; padding: 14px 16px; }
+.con-match .persona .foto { width: 52px; height: 52px; }
+.con-match .persona:not([hidden]) { animation: entraMatch 520ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes entraMatch { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.match-pct { --p: 0; position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; text-align: center; line-height: 1;
+  background: radial-gradient(closest-side, var(--blanco) 76%, transparent 78%), conic-gradient(var(--marea) calc(var(--p) * 1%), var(--bruma) 0);
+  transition: --p 1100ms var(--ease-out); }
+.match-pct.lleno { --p: var(--meta); }
+.match-pct b { font-size: .86rem; white-space: nowrap; font-weight: 600; color: var(--petroleo); font-variant-numeric: tabular-nums; }
+.match-pct small { display: block; font-size: .58rem; letter-spacing: .04em; text-transform: uppercase; color: var(--texto-suave); margin-top: 2px; }
+.match-razones { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.match-razones li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--blanco); color: var(--petroleo); font-size: .8rem; box-shadow: inset 0 0 0 1px rgba(15,69,83,.1); }
+.match-razones li::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--marea) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4L18 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 10px no-repeat; flex: none; }
+.match-razones li.suave { color: var(--texto-suave); }
+.match-razones li.suave::before { background: var(--bruma); }
+.persona.top label { background: linear-gradient(135deg, #FFF7EC, #F0F7F6); box-shadow: inset 0 0 0 2px var(--amanecer); padding-top: 30px; position: relative; }
+.persona.top input:checked + label { box-shadow: inset 0 0 0 2px var(--petroleo); }
+.persona.top label::before { content: "★ Tu mejor match"; position: absolute; top: 8px; left: 16px; font-size: .74rem; font-weight: 600; letter-spacing: .02em; color: #8A5A2B; }
+.persona.top .match-pct { background: radial-gradient(closest-side, #FFF7EC 76%, transparent 78%), conic-gradient(var(--amanecer) calc(var(--p) * 1%), var(--bruma) 0); }
+.persona.no-cerca label::after { content: ""; }
+.con-match .persona.central label { background: transparent; box-shadow: inset 0 0 0 1.5px dashed; box-shadow: inset 0 0 0 1.5px var(--marea-clara); }
+.match-vacio { margin: 18px 0 0; padding: 14px 16px; border-radius: 16px; background: #FFF7EC; color: #6B4218; font-size: .92rem; }
+@media (max-width: 480px) {
+  .con-match .persona label { grid-template-columns: 44px 1fr auto; }
+  .con-match .persona .foto { width: 44px; height: 44px; }
+  .match-pct { width: 58px; height: 58px; }
+  .match-pct b { font-size: .8rem; }
+}
+
 /* ---------- Vistas ---------- */
 .vista[hidden] { display: none; }
 section[id] { scroll-margin-top: 76px; }
@@ -1280,7 +1313,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <svg class="recorrido-linea" aria-hidden="true"><path class="rec-guia"/><path class="rec-trazo"/></svg>
       <span class="rec-sol" aria-hidden="true"></span>
       <ol class="momentos">
-        <li class="momento"><span class="nota-mano" aria-hidden="true">sin compromiso</span><span class="momento-num" aria-hidden="true">01</span><h3>Nos escribes</h3><p>Respondes cuatro preguntas cortas o nos escribes por WhatsApp. Te respondemos de 9 a. m. a 9 p. m. con horarios y tarifas.</p></li>
+        <li class="momento"><span class="nota-mano" aria-hidden="true">sin compromiso</span><span class="momento-num" aria-hidden="true">01</span><h3>Nos escribes</h3><p>Respondes cinco preguntas cortas o nos escribes por WhatsApp. Te respondemos de 9 a. m. a 9 p. m. con horarios y tarifas.</p></li>
         <li class="momento"><span class="nota-mano" aria-hidden="true">50 minutos</span><span class="momento-num" aria-hidden="true">02</span><h3>Tu primera sesión</h3><p>Una entrevista para conocerte y entender qué te trae. Ahí definen juntos los objetivos de tu terapia.</p></li>
         <li class="momento"><span class="nota-mano" aria-hidden="true">no solo conversar</span><span class="momento-num" aria-hidden="true">03</span><h3>Trabajas entre sesiones</h3><p>Practicas habilidades nuevas y te llevas registros o tareas para tu semana, para que el avance siga entre una sesión y otra.</p></li>
         <li class="momento"><span class="nota-mano" aria-hidden="true">a tu ritmo</span><span class="momento-num" aria-hidden="true">04</span><h3>Avanzas a tu ritmo</h3><p>Cada proceso tiene su ritmo. Y si necesitas a alguien con otro estilo, puedes cambiar de terapeuta.</p></li>
@@ -1539,7 +1572,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <p>Cuatro preguntas cortas. Al final armamos un mensaje con tus respuestas y tú decides si lo envías.</p>
       <ul class="promesa">
         <li><svg aria-hidden="true"><use href="#i-candado"/></svg><span>No guardamos tus respuestas. Todo queda en tu pantalla hasta que lo envíes.</span></li>
-        <li><svg aria-hidden="true"><use href="#i-elegir"/></svg><span>Tú eliges a tu profesional, o dejas que la central te recomiende.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-elegir"/></svg><span>Te mostramos tu match con el equipo. Tú eliges, o dejas que la central te recomiende.</span></li>
         <li><svg aria-hidden="true"><use href="#i-reloj"/></svg><span>Te respondemos de 9 a. m. a 9 p. m. con horarios y tarifas.</span></li>
       </ul>
     </div>
@@ -1551,7 +1584,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       </div>
       <div class="progreso-cabeza">
         <button type="button" id="atras" hidden>Volver</button>
-        <span id="paso-texto" aria-live="polite">Paso 1 de 4</span>
+        <span id="paso-texto" aria-live="polite">Paso 1 de 5</span>
       </div>
       <div class="barra" aria-hidden="true"><span id="barra"></span></div>
 
@@ -1585,22 +1618,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
         <!-- Paso 3 -->
         <fieldset class="paso" data-paso="3" hidden>
-          <legend>¿Con quién te gustaría atenderte?</legend>
-          <p class="ayuda" id="ayuda-personas">Si no conoces a nadie del equipo, deja que la central te recomiende según lo que nos contaste.</p>
-          <div class="personas" id="personas">
-            <div class="persona central"><input type="radio" name="profesional" id="p0" value="que la central me recomiende"><label for="p0"><span class="inicial"><svg aria-hidden="true"><use href="#i-central"/></svg></span><span><strong>Prefiero que la central me recomiende</strong><small>Te sugerimos a quien mejor encaje con tu caso</small></span></label></div>
-            <div class="persona" data-atiende="adultos" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p1" value="Andrea Arias Hurtado"><label for="p1"><img class="inicial foto" src="img/andrea-arias.webp" alt="" width="44" height="44"><span><strong>Andrea Arias Hurtado</strong><small>Ansiedad, depresión y duelo</small></span></label></div>
-            <div class="persona" data-atiende="ninos adolescentes adultos parejas" data-sedes="virtual"><input type="radio" name="profesional" id="p2" value="Marcell Zárate Chacón"><label for="p2"><img class="inicial foto" src="img/marcell-zarate.webp" alt="" width="44" height="44"><span><strong>Marcell Zárate Chacón</strong><small>Niños, adolescentes y orientación vocacional</small></span></label></div>
-            <div class="persona" data-atiende="ninos adultos" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p3" value="Cristina Chuquizuta Garriazo"><label for="p3"><img class="inicial foto" src="img/cristina-chuquizuta.webp" alt="" width="44" height="44"><span><strong>Cristina Chuquizuta Garriazo</strong><small>Adultos, y conducta y lenguaje en niños</small></span></label></div>
-            <div class="persona" data-atiende="adolescentes adultos parejas" data-sedes="barranco sanborja miraflores virtual"><input type="radio" name="profesional" id="p4" value="Alejandro Alfaro Huamaní"><label for="p4"><img class="inicial foto" src="img/alejandro-alfaro.webp" alt="" width="44" height="44"><span><strong>Alejandro Alfaro Huamaní</strong><small>Regulación emocional y rupturas amorosas</small></span></label></div>
-            <div class="persona" data-atiende="adultos parejas" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p5" value="Miguel Mallqui Cárdenas"><label for="p5"><img class="inicial foto" src="img/miguel-mallqui.webp" alt="" width="44" height="44"><span><strong>Miguel Mallqui Cárdenas</strong><small>Parejas, familias y ansiedad</small></span></label></div>
-            <div class="persona" data-atiende="adolescentes adultos parejas" data-sedes="virtual"><input type="radio" name="profesional" id="p6" value="César Rojas Ruiz"><label for="p6"><img class="inicial foto" src="img/cesar-rojas.webp" alt="" width="44" height="44"><span><strong>César Rojas Ruiz</strong><small>Pareja, ansiedad y conducta</small></span></label></div>
-          </div>
-        </fieldset>
-
-        <!-- Paso 4 -->
-        <fieldset class="paso" data-paso="4" hidden>
-          <legend>¿Dónde y cuándo te queda mejor?</legend>
+          <legend>¿Cómo te gustaría atenderte?</legend>
           <p class="ayuda" id="ayuda-lugar" hidden></p>
           <div class="grupo">
             <p class="grupo-titulo" id="g-modalidad">Modalidad</p>
@@ -1613,6 +1631,35 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
             </div>
           </div>
           <div class="grupo">
+            <p class="grupo-titulo" id="g-genero">¿Con quién te sentirías más cómodo/a?</p>
+            <div class="pildoras" role="radiogroup" aria-labelledby="g-genero">
+              <span class="pildora"><input type="radio" name="genero" id="g1" value="psicóloga"><label for="g1"><strong>Psicóloga</strong><small>Mujer</small></label></span>
+              <span class="pildora"><input type="radio" name="genero" id="g2" value="psicólogo"><label for="g2"><strong>Psicólogo</strong><small>Hombre</small></label></span>
+              <span class="pildora"><input type="radio" name="genero" id="g3" value="me da igual"><label for="g3"><strong>Me da igual</strong><small>Sin preferencia</small></label></span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Paso 4: tu match -->
+        <fieldset class="paso" data-paso="4" hidden>
+          <legend>Tu match: quienes mejor encajan contigo</legend>
+          <p class="ayuda" id="ayuda-personas">Según lo que nos contaste, ordenamos al equipo por coincidencia.</p>
+          <div class="personas" id="personas">
+            <div class="persona central"><input type="radio" name="profesional" id="p0" value="que la central me recomiende"><label for="p0"><span class="inicial"><svg aria-hidden="true"><use href="#i-central"/></svg></span><span><strong>Prefiero que la central me recomiende</strong><small>Te sugerimos a quien mejor encaje con tu caso</small></span></label></div>
+            <div class="persona" data-atiende="adultos" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p1" value="Andrea Arias Hurtado"><label for="p1"><img class="inicial foto" src="img/andrea-arias.webp" alt="" width="44" height="44"><span><strong>Andrea Arias Hurtado</strong><small>Ansiedad, depresión y duelo</small></span></label></div>
+            <div class="persona" data-atiende="ninos adolescentes adultos parejas" data-sedes="virtual"><input type="radio" name="profesional" id="p2" value="Marcell Zárate Chacón"><label for="p2"><img class="inicial foto" src="img/marcell-zarate.webp" alt="" width="44" height="44"><span><strong>Marcell Zárate Chacón</strong><small>Niños, adolescentes y orientación vocacional</small></span></label></div>
+            <div class="persona" data-atiende="ninos adultos" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p3" value="Cristina Chuquizuta Garriazo"><label for="p3"><img class="inicial foto" src="img/cristina-chuquizuta.webp" alt="" width="44" height="44"><span><strong>Cristina Chuquizuta Garriazo</strong><small>Adultos, y conducta y lenguaje en niños</small></span></label></div>
+            <div class="persona" data-atiende="adolescentes adultos parejas" data-sedes="barranco sanborja miraflores virtual"><input type="radio" name="profesional" id="p4" value="Alejandro Alfaro Huamaní"><label for="p4"><img class="inicial foto" src="img/alejandro-alfaro.webp" alt="" width="44" height="44"><span><strong>Alejandro Alfaro Huamaní</strong><small>Regulación emocional y rupturas amorosas</small></span></label></div>
+            <div class="persona" data-atiende="adultos parejas" data-sedes="jesusmaria virtual"><input type="radio" name="profesional" id="p5" value="Miguel Mallqui Cárdenas"><label for="p5"><img class="inicial foto" src="img/miguel-mallqui.webp" alt="" width="44" height="44"><span><strong>Miguel Mallqui Cárdenas</strong><small>Parejas, familias y ansiedad</small></span></label></div>
+            <div class="persona" data-atiende="adolescentes adultos parejas" data-sedes="virtual"><input type="radio" name="profesional" id="p6" value="César Rojas Ruiz"><label for="p6"><img class="inicial foto" src="img/cesar-rojas.webp" alt="" width="44" height="44"><span><strong>César Rojas Ruiz</strong><small>Pareja, ansiedad y conducta</small></span></label></div>
+          </div>
+        </fieldset>
+
+        <!-- Paso 5 -->
+        <fieldset class="paso" data-paso="5" hidden>
+          <legend>¿Cuándo te queda mejor?</legend>
+          <p class="ayuda">Elige una franja. La central te confirma los horarios disponibles.</p>
+          <div class="grupo">
             <p class="grupo-titulo" id="g-franja">Horario preferido</p>
             <div class="pildoras" role="radiogroup" aria-labelledby="g-franja">
               <span class="pildora"><input type="radio" name="franja" id="f1" value="mañana (9 a. m. a 12 m.)"><label for="f1"><strong>Mañana</strong><small>9 a. m. a 12 m.</small></label></span>
@@ -1622,8 +1669,8 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
           </div>
         </fieldset>
 
-        <!-- Paso 5 -->
-        <div class="paso" data-paso="5" hidden>
+        <!-- Paso 6 -->
+        <div class="paso" data-paso="6" hidden>
           <p class="pregunta" tabindex="-1" id="titulo-resumen">Tu resumen</p>
           <p class="ayuda">Revisa que todo esté bien. Al enviar se abre WhatsApp con este mensaje listo.</p>
           <dl class="resumen" id="resumen"></dl>
@@ -2112,6 +2159,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     const radio = $("#" + b.dataset.elegirPerfil);
     radio.closest(".persona").hidden = false;
     radio.checked = true;
+    desdeTarjeta = true;
     irVista("encuentra");
     setTimeout(() => irA(!valor("quien") ? 1 : !valores("motivo").length ? 2 : 4), reducido ? 0 : 500);
   });
@@ -2121,9 +2169,10 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   const FRASES_MASCOTA = {
     1: "¡Hola! Te acompaño en estas preguntas.",
     2: "No tienes que tenerlo claro. Marca lo que sientas cercano.",
-    3: "Puedes elegir a alguien o dejar que te recomendemos.",
-    4: "¡Ya casi! ¿Cuándo te queda mejor?",
-    5: "¡Listo! Revisa tu mensaje y envíalo cuando quieras."
+    3: "Con esto encuentro a quienes encajan mejor contigo.",
+    4: "¡Este es tu match! Elige a quien sientas más cercano.",
+    5: "¡Ya casi! ¿Cuándo te queda mejor?",
+    6: "¡Listo! Revisa tu mensaje y envíalo cuando quieras."
   };
   function mascotaDice(texto, efecto = "salta") {
     const g = $("#mascota-globo"), img = $("#mascota-img");
@@ -2154,8 +2203,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   function pasoCompleto(n) {
     if (n === 1) return !!valor("quien");
     if (n === 2) return valores("motivo").length > 0;
-    if (n === 3) return !!valor("profesional");
-    if (n === 4) return !!valor("lugar") && !!valor("franja");
+    if (n === 3) return !!valor("lugar") && !!valor("genero");
+    if (n === 4) return !!valor("profesional");
+    if (n === 5) return !!valor("franja");
     return true;
   }
 
@@ -2167,7 +2217,8 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       "",
       `👤 *Busco ayuda para:* ${may(valor("quien"))}`,
       `💬 *Me gustaría trabajar:* ${may(motivos.join(", "))}`,
-      `🩺 *Profesional:* ${may(valor("profesional"))}`,
+      `🩺 *Profesional:* ${may(valor("profesional"))}${matchDe(valor("profesional"))}`,
+      ...(valor("genero") && valor("genero") !== "me da igual" ? [`🤝 *Prefiero:* ${may(valor("genero"))}`] : []),
       `📍 *Modalidad:* ${may(valor("lugar"))}`,
       `🕒 *Horario preferido:* ${may(valor("franja"))}`,
       "",
@@ -2179,8 +2230,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     const filas = [
       ["Para quién", etiqueta("quien"), 1],
       ["Qué trabajar", valores("motivo").map((m) => m.charAt(0).toUpperCase() + m.slice(1)).join(", "), 2],
-      ["Profesional", valor("profesional") === "que la central me recomiende" ? "Que la central me recomiende" : valor("profesional"), 3],
-      ["Dónde y cuándo", `${etiqueta("lugar")}, ${etiqueta("franja").toLowerCase()}`, 4],
+      ["Modalidad", `${etiqueta("lugar")}${valor("genero") && valor("genero") !== "me da igual" ? `, con ${valor("genero")}` : ""}`, 3],
+      ["Profesional", valor("profesional") === "que la central me recomiende" ? "Que la central me recomiende" : valor("profesional") + (ultimoMatch[valor("profesional")] ? ` · ${ultimoMatch[valor("profesional")]} % de coincidencia` : ""), 4],
+      ["Horario", etiqueta("franja"), 5],
     ];
     $("#resumen").innerHTML = filas.map(([dt, dd, p], i) =>
       `<div style="--i:${i}"><dt>${dt}</dt><dd>${dd}</dd><button type="button" data-ir="${p}">Cambiar</button></div>`).join("");
@@ -2214,25 +2266,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
   const SEDE_DE_LUGAR = { "virtual": "virtual", "presencial en Barranco": "barranco", "presencial en Jesús María": "jesusmaria", "presencial en Miraflores": "miraflores", "presencial en San Borja": "sanborja" };
   const NOMBRE_SEDE = { virtual: "virtual", barranco: "Barranco", jesusmaria: "Jesús María", miraflores: "Miraflores", sanborja: "San Borja" };
-  function filtrarPersonas() {
-    const q = valor("quien");
-    const clave = { "mi pareja y yo": "parejas", "mi hijo o hija": "menores" }[q] || (q ? "adultos" : null);
-    const sede = SEDE_DE_LUGAR[valor("lugar")];
-    let n = 0;
-    $$(".persona[data-atiende]", form).forEach((p) => {
-      const a = p.dataset.atiende.split(" ");
-      const okQ = !clave || (clave === "menores" ? (a.includes("ninos") || a.includes("adolescentes")) : a.includes(clave));
-      const okS = !sede || p.dataset.sedes.split(" ").includes(sede);
-      const elegido = p.querySelector("input").checked;
-      p.hidden = !(okQ && okS) && !elegido;
-      if (!p.hidden) n++;
-    });
-    const quien = clave === "menores" ? "a niños o adolescentes" : clave === "parejas" ? "a parejas" : clave ? "a adultos" : "";
-    const donde = sede && sede !== "virtual" ? ` en ${NOMBRE_SEDE[sede]}` : sede === "virtual" ? " en línea" : "";
-    $("#ayuda-personas").textContent = `Te mostramos a ${n === 1 ? "la persona" : `los ${n} profesionales`} que atiende${n === 1 ? "" : "n"} ${quien}${donde}. Si no conoces a nadie, deja que la central te recomiende.`;
-  }
+  let desdeTarjeta = false;
   function filtrarLugares() {
-    const r = form.querySelector('input[name="profesional"]:checked');
+    const r = desdeTarjeta ? form.querySelector('input[name="profesional"]:checked') : null;
     const persona = r && r.closest(".persona[data-sedes]");
     const sedes = persona ? persona.dataset.sedes.split(" ") : null;
     const visibles = [];
@@ -2250,9 +2286,71 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     } else ayuda.hidden = true;
   }
 
+
+  /* ---------- Match: ordena al equipo según lo que la persona contó ---------- */
+  const MATCH = {
+    p1: { genero: "psicóloga", temas: ["ansiedad", "estres", "animo", "autoestima", "duelo"] },
+    p2: { genero: "psicóloga", temas: ["pareja", "hijos", "vocacional"] },
+    p3: { genero: "psicóloga", temas: ["ansiedad", "estres", "animo", "autoestima", "duelo", "hijos"] },
+    p4: { genero: "psicólogo", temas: ["ansiedad", "animo", "pareja", "duelo"] },
+    p5: { genero: "psicólogo", temas: ["ansiedad", "animo", "duelo", "pareja"] },
+    p6: { genero: "psicólogo", temas: ["ansiedad", "estres", "animo", "pareja", "hijos"] }
+  };
+  const CLAVE_MOTIVO = { "ansiedad": "ansiedad", "estrés": "estres", "ánimo bajo": "animo", "autoestima": "autoestima", "duelo o pérdida": "duelo", "relación de pareja": "pareja", "conducta o emociones de mi hijo/a": "hijos", "orientación vocacional profesional": "vocacional" };
+  const NOMBRE_TEMA = { ansiedad: "ansiedad", estres: "estrés", animo: "ánimo bajo", autoestima: "autoestima", duelo: "duelo", pareja: "pareja", hijos: "niños y adolescentes", vocacional: "orientación vocacional" };
+  let ultimoMatch = {};
+  const matchDe = (nombre) => { const p = ultimoMatch[nombre]; return p ? ` (mi match en la web: ${p} %)` : ""; };
+  const lista = (xs) => xs.join(", ").replace(/, ([^,]*)$/, " y $1");
+  function pintarMatch() {
+    const cont = $("#personas");
+    const q = valor("quien");
+    const clave = { "mi pareja y yo": "parejas", "mi hijo o hija": "menores" }[q] || "adultos";
+    const sede = SEDE_DE_LUGAR[valor("lugar")];
+    const gen = valor("genero");
+    const pedidos = [...new Set(valores("motivo").map((m) => CLAVE_MOTIVO[m]).filter(Boolean))];
+    const textoQuien = { menores: "niños y adolescentes", parejas: "parejas", adultos: "adultos" }[clave];
+    const filas = [];
+    $$(".persona[data-atiende]", cont).forEach((p, orden) => {
+      const input = p.querySelector("input"), datos = MATCH[input.id];
+      const a = p.dataset.atiende.split(" ");
+      const okQ = clave === "menores" ? (a.includes("ninos") || a.includes("adolescentes")) : a.includes(clave);
+      const okS = !sede || p.dataset.sedes.split(" ").includes(sede);
+      p.classList.remove("top");
+      if (!(okQ && okS)) { p.hidden = true; if (input.checked) input.checked = false; return; }
+      p.hidden = false;
+      const coinc = pedidos.filter((t) => datos.temas.includes(t));
+      const ratio = pedidos.length ? coinc.length / pedidos.length : .5;
+      const okG = !gen || gen === "me da igual" || gen === datos.genero;
+      const pct = Math.min(98, Math.round(62 + ratio * 28 + (okG ? 8 : 0)));
+      const razones = [`<li>Atiende a ${textoQuien}</li>`];
+      if (coinc.length) razones.push(`<li>Trabaja ${lista(coinc.map((t) => NOMBRE_TEMA[t]))}</li>`);
+      else razones.push(`<li class="suave">Te orienta con lo que nos cuentes</li>`);
+      razones.push(`<li>${sede === "virtual" ? "Atiende virtual" : `Atiende en ${NOMBRE_SEDE[sede]}`}</li>`);
+      if (gen && gen !== "me da igual" && okG) razones.push(`<li>${gen.charAt(0).toUpperCase() + gen.slice(1)}</li>`);
+      const label = p.querySelector("label");
+      label.querySelectorAll(".match-pct, .match-razones").forEach((el) => el.remove());
+      label.insertAdjacentHTML("beforeend", `<span class="match-pct" style="--meta:${pct}"><span><b>${pct} %</b><small>match</small></span></span><ul class="match-razones">${razones.join("")}</ul>`);
+      filas.push({ p, pct, orden });
+    });
+    filas.sort((x, y) => y.pct - x.pct || x.orden - y.orden);
+    ultimoMatch = {};
+    filas.forEach(({ p, pct }, i) => { cont.appendChild(p); p.style.setProperty("--i", i); ultimoMatch[p.querySelector("input").value] = pct; });
+    const central = $(".persona.central", cont);
+    cont.appendChild(central); central.style.setProperty("--i", filas.length);
+    $("small", central).textContent = filas.length ? "¿Ninguno te convence? Te sugerimos a quien mejor encaje con tu caso" : "Te sugerimos a quien mejor encaje con tu caso";
+    if (filas[0]) filas[0].p.classList.add("top");
+    cont.classList.add("con-match");
+    const donde = sede && sede !== "virtual" ? ` en ${NOMBRE_SEDE[sede]}` : " en modalidad virtual";
+    $("#ayuda-personas").textContent = filas.length
+      ? `Según lo que nos contaste, ${filas.length === 1 ? "esta es la persona que mejor encaja" : `estos son los ${filas.length} profesionales que mejor encajan`} contigo${donde}. El porcentaje muestra cuánto coincide con tus respuestas.`
+      : `Nadie del equipo coincide con todo lo que elegiste${donde}. La central puede recomendarte a alguien o proponerte otra modalidad.`;
+    if (!filas.length) $("#p0").checked = true;
+    requestAnimationFrame(() => requestAnimationFrame(() => $$(".match-pct", cont).forEach((el) => el.classList.add("lleno"))));
+  }
+
   function irA(n, opciones = {}) {
-    if (n === 3) filtrarPersonas();
-    if (n === 4) filtrarLugares();
+    if (n === 3) filtrarLugares();
+    if (n === 4) pintarMatch();
     const atras = n < actual;
     pasos.forEach((p) => { p.hidden = Number(p.dataset.paso) !== n; p.classList.remove("entrando", "entrando-atras"); });
     const visible = pasos[n - 1];
@@ -2270,7 +2368,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     }
   }
 
-  const FALTA = { 1: "Elige para quién buscas ayuda.", 2: "Elige al menos un tema.", 3: "Elige un profesional o la recomendación de la central.", 4: "Elige modalidad y horario." };
+  const FALTA = { 1: "Elige para quién buscas ayuda.", 2: "Elige al menos un tema.", 3: "Elige la modalidad y tu preferencia.", 4: "Elige un profesional o la recomendación de la central.", 5: "Elige un horario." };
   btnSig.addEventListener("click", () => {
     if (pasoCompleto(actual)) { $("#falta").hidden = true; irA(actual + 1); }
     else { const f = $("#falta"); f.textContent = FALTA[actual]; f.hidden = false; }
@@ -2284,6 +2382,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
   form.addEventListener("change", (e) => {
     const nombre = e.target.name;
+    if (nombre === "profesional") desdeTarjeta = false;
     // Sugerencias suaves según para quién
     if (nombre === "quien") {
       const sugerido = { "mi pareja y yo": "mo6", "mi hijo o hija": "mo7" }[e.target.value];
@@ -2302,8 +2401,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
     const radio = $("#" + b.dataset.elegir);
     radio.closest(".persona").hidden = false;
     radio.checked = true;
+    desdeTarjeta = true;
     irVista("encuentra");
-    const destino = !valor("quien") ? 1 : !valores("motivo").length ? 2 : 4;
+    const destino = !valor("quien") ? 1 : !valores("motivo").length ? 2 : 3;
     setTimeout(() => irA(destino), reducido ? 0 : 500);
   }));
 
