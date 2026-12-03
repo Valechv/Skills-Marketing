@@ -150,7 +150,7 @@ p { margin: 0; }
 .logo svg { width: 38px; height: 38px; }
 .logo span { white-space: nowrap; font-weight: 600; font-size: 1.2rem; letter-spacing: -0.03em; padding: 7px 0 7px 12px; border-left: 2px solid currentColor; line-height: 1.1; }
 .menu { display: flex; gap: clamp(18px, 2vw, 28px); list-style: none; margin: 0; padding: 0; white-space: nowrap; }
-@media (min-width: 1341px) { .menu li:first-child { display: none; } }
+@media (min-width: 1341px) { .menu > li:first-child { display: none; } }
 .menu a { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--texto); text-decoration: none; font-weight: 400; font-size: .95rem; }
 .menu a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 2px; border-radius: 2px; background: var(--marea); transform: scaleX(0); transform-origin: left; transition: transform var(--t-medio) var(--ease-salida); }
 @media (hover: hover) and (pointer: fine) { .menu a:hover::after { transform: scaleX(1); } }
@@ -1005,6 +1005,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 .quienes ul { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px 14px; }
 .quienes li { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--petroleo); animation: pop 420ms var(--ease-salida) both; }
 .quienes li:nth-child(2) { animation-delay: 60ms; } .quienes li:nth-child(3) { animation-delay: 120ms; } .quienes li:nth-child(4) { animation-delay: 180ms; } .quienes li:nth-child(5) { animation-delay: 240ms; } .quienes li:nth-child(6) { animation-delay: 300ms; }
+.quien-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 2px 12px 2px 2px; border-radius: 999px; color: var(--petroleo); text-decoration: none; transition: background-color .2s ease; }
+.quien-link span { text-decoration: underline; text-decoration-color: rgba(15,69,83,.3); text-underline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .quien-link:hover { background: var(--bruma); } .quien-link:hover span { text-decoration-color: currentColor; } }
 .quienes img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blanco); box-shadow: 0 4px 10px -4px rgba(15,69,83,.5); }
 .aviso-horario { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--texto-suave); font-size: .97rem; }
 .aviso-horario strong { color: var(--petroleo); font-weight: 500; }
@@ -1228,10 +1231,15 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   .submenu a:hover, .submenu a:focus-visible { background: var(--bruma); color: var(--petroleo); }
   .con-sub > a::before { content: ""; order: 2; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); opacity: .6; }
 }
-.subnav-nosotros { padding-top: 22px; }
-.subnav-nosotros .envoltura { display: flex; flex-wrap: wrap; gap: 10px; }
-.subnav-nosotros a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--blanco); box-shadow: 0 0 0 1px rgba(15,69,83,.12); color: var(--petroleo); text-decoration: none; font-size: .92rem; }
-.subnav-nosotros a:hover { background: var(--bruma); }
+.subnav-nosotros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 0 0 clamp(36px, 5vw, 56px); }
+.subnav-nosotros a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--radio-s, 14px); background: var(--bruma); color: var(--petroleo); text-decoration: none; transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.subnav-nosotros .sn-num { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--blanco); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--marea); }
+.subnav-nosotros .sn-txt { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.subnav-nosotros strong { font-weight: 600; font-size: .98rem; line-height: 1.25; }
+.subnav-nosotros small { font-size: .84rem; color: var(--texto-suave); line-height: 1.3; }
+.subnav-nosotros .sn-flecha { flex: none; width: 18px; height: 18px; opacity: .5; transition: transform .2s ease, opacity .2s ease; }
+@media (hover: hover) and (pointer: fine) { .subnav-nosotros a:hover { background: var(--blanco); box-shadow: 0 0 0 1px rgba(15,69,83,.12), 0 18px 30px -22px rgba(15,69,83,.5); transform: translateY(-2px); } .subnav-nosotros a:hover .sn-flecha { transform: translateY(3px); opacity: 1; } }
+@media (max-width: 560px) { .subnav-nosotros { grid-template-columns: 1fr; gap: 8px; } }
 /* Formulario: edad, "no lo sé" y campo abierto */
 .grupo-edad { margin-top: 26px; }
 .nota-menor { margin-top: 12px; font-size: .9rem; color: var(--texto-suave); padding: 10px 14px; border-radius: 12px; background: var(--bruma); }
@@ -1521,7 +1529,6 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         <li style="--v:13"><div class="fila"><span>Identificar lo que valoras</span><span>68 %</span></div><div class="riel"><div class="relleno"></div></div></li>
         <li style="--v:12"><div class="fila"><span>Practicar habilidades nuevas</span><span>63 %</span></div><div class="riel"><div class="relleno"></div></div></li>
         <li style="--v:11"><div class="fila"><span>Llevar registros entre sesiones</span><span>58 %</span></div><div class="riel"><div class="relleno"></div></div></li>
-        <li style="--v:10"><div class="fila"><span>Enfrentar poco a poco lo que evitas</span><span>53 %</span></div><div class="riel"><div class="relleno"></div></div></li>
         <li class="otro" style="--v:7"><div class="fila"><span>Principalmente conversar</span><span>37 %</span></div><div class="riel"><div class="relleno"></div></div></li>
       </ul>
     </div>
@@ -1819,10 +1826,13 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
 <div class="vista" data-vista="equipo" data-titulo="Nosotros" hidden>
 <!-- ============ PROPÓSITO, MISIÓN, VISIÓN ============ -->
-<nav class="subnav-nosotros" aria-label="En esta página"><div class="envoltura"><a href="#proposito">Propósito, misión y visión</a><a href="#psicologos">Nuestro equipo</a></div></nav>
 <section class="esencia bloque" id="s-nosotros" aria-labelledby="titulo-esencia">
   <div class="envoltura">
     <h1 class="como-h2 esencia-titulo" id="titulo-esencia">Nosotros</h1>
+    <nav class="subnav-nosotros" aria-label="En esta página">
+      <a href="#proposito"><span class="sn-num" aria-hidden="true">01</span><span class="sn-txt"><strong>Propósito, misión y visión</strong><small>Por qué hacemos lo que hacemos</small></span><svg class="sn-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#psicologos"><span class="sn-num" aria-hidden="true">02</span><span class="sn-txt"><strong>Nuestro equipo</strong><small>Conoce a quién te va a acompañar</small></span><svg class="sn-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </nav>
     <div class="proposito aparece">
       <p class="etiqueta-esencia">Nuestro propósito</p>
       <p class="proposito-texto"><span>Que las personas en Lima accedan a salud mental de calidad sin estigma ni burocracia, en un espacio donde el bienestar mental se trata con la misma seriedad que la salud física.</span></p>
@@ -2677,7 +2687,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       </ul>
       ${!d.equipo.length ? `<div class="quienes"><p>La central te confirma qué psicólogo/a atiende en esta sede.</p></div>` : `<div class="quienes">
         <p>${d.equipo.length === 1 ? "Atiende aquí" : clave === "virtual" ? "Todo el equipo atiende en línea" : "Atienden aquí"}</p>
-        <ul>${d.equipo.map((id) => { const r = $("#" + id); const nom = r.value.split(" ").slice(0, 2).join(" "); return `<li><img src="${r.closest(".persona").querySelector("img").getAttribute("src")}" alt="" width="44" height="44"><span>${nom}</span></li>`; }).join("")}</ul>
+        <ul>${d.equipo.map((id) => { const r = $("#" + id); const nom = r.value.split(" ").slice(0, 2).join(" "); const slug = $(`.terapeuta[data-id="${id}"]`).dataset.slug; return `<li><a class="quien-link" href="#terapeuta-${slug}" aria-label="Ver perfil de ${r.value}"><img src="${r.closest(".persona").querySelector("img").getAttribute("src")}" alt="" width="44" height="44"><span>${nom}</span></a></li>`; }).join("")}</ul>
       </div>`}
       <div class="acciones-ficha">
         <button class="boton boton-principal" type="button" data-agendar="${lugar}">Agendar aquí</button>
