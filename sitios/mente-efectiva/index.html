@@ -1039,17 +1039,47 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
 /* ---------- Pie ---------- */
 .pie { background: var(--petroleo-hondo); color: #B9D2D1; font-size: .95rem; padding-block: 56px calc(40px + env(safe-area-inset-bottom, 0px)); }
-.pie .envoltura { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+.pie .envoltura { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px 48px; }
 .pie .logo { color: #fff; }
-.pie h3, .pie .pie-titulo { color: #fff; font-size: 1rem; font-weight: 500; margin-bottom: 12px; }
+.pie h3, .pie .pie-titulo { color: #fff; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 18px; }
+.pie .pie-titulo a, .pie-wa, .boton-113 { color: inherit; text-decoration: none; }
 .pie a { color: #DCEBEA; }
 @media (hover: hover) and (pointer: fine) { .pie a:hover { color: #fff; } }
-.pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.pie li { min-height: 32px; display: flex; align-items: center; }
-.pie li a { display: inline-flex; align-items: center; min-height: 44px; }
-.ayuda-urgente { grid-column: 1 / -1; margin-top: 8px; padding: 18px 20px; border-radius: var(--radio-s); background: rgba(255,255,255,.07); color: #E4EFEE; }
-.legal { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; color: #8FB0B1; }
-@media (max-width: 800px) { .pie .envoltura { grid-template-columns: 1fr; } }
+.pie ul { list-style: none; margin: 0; padding: 0; }
+.pie-lema { margin: 14px 0 16px; max-width: 24rem; color: #CFE1E0; }
+.pie-publicos { display: flex; flex-wrap: wrap; gap: 6px; }
+.pie-publicos li { padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); font-size: .82rem; color: #DCEBEA; }
+.pie-acciones { display: flex; align-items: center; gap: 10px; margin-top: 22px; }
+.pie-wa { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: #F4C08A; color: var(--petroleo-hondo) !important; font-weight: 600; transition: transform .2s ease, background-color .2s ease; }
+.pie-wa svg { width: 18px; height: 18px; }
+.pie-ig { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); transition: background-color .2s ease, border-color .2s ease; }
+.pie-ig svg { width: 20px; height: 20px; }
+@media (hover: hover) and (pointer: fine) { .pie-wa:hover { background: #F7CFA3; transform: translateY(-2px); } .pie-ig:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.35); } }
+.pie-datos { display: grid; gap: 16px; }
+.pie-datos li { display: flex; gap: 12px; align-items: flex-start; }
+.pie-datos li > span:last-child { display: grid; gap: 1px; min-width: 0; }
+.pie-datos small { font-size: .76rem; color: #8FB0B1; letter-spacing: .02em; }
+.pie-datos strong { color: #fff; font-weight: 500; }
+.pie-datos em { font-style: normal; font-size: .84rem; color: #9FC0C0; }
+.pie-datos a { overflow-wrap: anywhere; }
+.pie-ico { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.07); color: #F4C08A; }
+.pie-ico svg { width: 18px; height: 18px; }
+.pie-ico.grande { width: 44px; height: 44px; border-radius: 50%; background: rgba(244,192,138,.14); }
+.pie-ico.grande svg { width: 22px; height: 22px; }
+.pie-sedes { display: grid; gap: 10px; }
+.pie-sedes li { display: grid; grid-template-columns: 10px 1fr; column-gap: 12px; }
+.pie-sedes li::before { content: ""; grid-row: 1 / 3; width: 8px; height: 8px; margin-top: .5em; border-radius: 50%; background: #8EC3C9; }
+.pie-sedes li.virtual::before { background: transparent; border: 1.5px solid #8EC3C9; }
+.pie-sedes strong { color: #fff; font-weight: 500; line-height: 1.35; }
+.pie-sedes span { font-size: .85rem; color: #9FC0C0; line-height: 1.35; }
+.ayuda-urgente { grid-column: 1 / -1; margin-top: 8px; padding: 18px 20px; border-radius: var(--radio-s); background: rgba(255,255,255,.06); border: 1px solid rgba(244,192,138,.25); color: #E4EFEE; display: flex; align-items: center; gap: 16px; }
+.ayuda-urgente p { margin: 0; flex: 1; }
+.ayuda-urgente strong { color: #fff; }
+.boton-113 { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #F4C08A; color: #F4C08A !important; font-weight: 600; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .boton-113:hover { background: #F4C08A; color: var(--petroleo-hondo) !important; } }
+.legal { grid-column: 1 / -1; margin: 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); font-size: .85rem; color: #8FB0B1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+@media (max-width: 960px) { .pie .envoltura { grid-template-columns: 1fr 1fr; } .pie-marca-col { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .pie .envoltura { grid-template-columns: 1fr; gap: 36px; } .ayuda-urgente { flex-wrap: wrap; } .ayuda-urgente p { flex-basis: calc(100% - 60px); } .boton-113 { margin-left: 60px; } }
 
 /* ---------- WhatsApp flotante ---------- */
 .flotante {
@@ -2089,32 +2119,42 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 
 <footer class="pie">
   <div class="envoltura">
-    <div>
+    <div class="pie-marca-col">
       <a class="logo" href="#inicio" aria-label="Mente Efectiva, inicio"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>mente efectiva</span></a>
-      <p style="margin-top:16px;max-width:28rem">Centro de psicología en Lima. Atención presencial y virtual para niños, adolescentes, adultos y parejas.</p>
+      <p class="pie-lema">Centro de psicología en Lima, presencial y virtual.</p>
+      <ul class="pie-publicos" aria-label="A quién atendemos">
+        <li>Niños</li><li>Adolescentes</li><li>Adultos</li><li>Parejas</li>
+      </ul>
+      <div class="pie-acciones">
+        <a class="pie-wa" data-wa href="https://wa.me/51901309473"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbenos</a>
+        <a class="pie-ig" href="https://www.instagram.com/centro.mentefectiva/" target="_blank" rel="noopener" aria-label="Instagram de Mente Efectiva"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+      </div>
     </div>
     <div>
       <h2 class="pie-titulo">Contacto</h2>
-      <ul>
-        <li><a data-wa href="https://wa.me/51901309473">WhatsApp: +51 901 309 473</a></li>
-        <li>De 8:00 a. m. a 9:00 p. m.</li>
-        <li>En feriados, escríbenos por WhatsApp para confirmar la atención.</li>
-        <li>Prácticas y trabajo: <a href="mailto:centro.mentefectiva@gmail.com">centro.mentefectiva@gmail.com</a></li>
+      <ul class="pie-datos">
+        <li><span class="pie-ico" aria-hidden="true"><svg><use href="#i-wa"/></svg></span><span><small>WhatsApp</small><a data-wa href="https://wa.me/51901309473">+51 901 309 473</a></span></li>
+        <li><span class="pie-ico" aria-hidden="true"><svg><use href="#i-reloj"/></svg></span><span><small>Horario, todos los días</small><strong>8:00 a. m. a 9:00 p. m.</strong><em>En feriados, confírmalo por WhatsApp.</em></span></li>
+        <li><span class="pie-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7.5 8 5.5 8-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span><small>Prácticas y trabajo</small><a href="mailto:centro.mentefectiva@gmail.com">centro.mentefectiva@gmail.com</a></span></li>
       </ul>
     </div>
     <div>
-      <h2 class="pie-titulo">Sedes</h2>
-      <ul>
-        <li>Barranco: Jr. Libertad 198B</li>
-        <li>Jesús María: Av. 6 de Agosto 1137 (alt. cuadra 12 de la Av. Brasil)</li>
-        <li>San Borja: Jr. Leonardo da Vinci 249</li>
-        <li>Miraflores: Calle Juan de la Fuente 625</li>
-        <li>Surco: Av. Circunvalación 595</li>
-        <li>Virtual por Google Meet</li>
+      <h2 class="pie-titulo"><a href="#sedes">Sedes</a></h2>
+      <ul class="pie-sedes">
+        <li><strong>Barranco</strong><span>Jr. Libertad 198B</span></li>
+        <li><strong>Jesús María</strong><span>Av. 6 de Agosto 1137</span></li>
+        <li><strong>Miraflores</strong><span>Calle Juan de la Fuente 625</span></li>
+        <li><strong>San Borja</strong><span>Jr. Leonardo da Vinci 249</span></li>
+        <li><strong>Surco</strong><span>Av. Circunvalación 595</span></li>
+        <li class="virtual"><strong>Virtual</strong><span>Por Google Meet</span></li>
       </ul>
     </div>
-    <p class="ayuda-urgente">Si estás pasando por un momento muy difícil o sientes que tu vida está en riesgo, no esperes una cita: llama gratis a la Línea 113, opción 5 (MINSA), las 24 horas.</p>
-    <p class="legal">© <span id="anio">2026</span> Mente Efectiva. Tu información se trata con total confidencialidad.</p>
+    <div class="ayuda-urgente">
+      <span class="pie-ico grande" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+      <p><strong>¿Tu vida está en riesgo?</strong> No esperes una cita: llama gratis a la Línea 113, opción 5 (MINSA), las 24 horas.</p>
+      <a class="boton-113" href="tel:113">Llamar al 113</a>
+    </div>
+    <p class="legal"><span>© <span id="anio">2026</span> Mente Efectiva.</span><span>Tu información se trata con total confidencialidad.</span></p>
   </div>
   <p class="pie-marca" aria-hidden="true">mente efectiva</p>
 </footer>
