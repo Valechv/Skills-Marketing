@@ -1280,8 +1280,37 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 .promo-motivo { margin: 0; font-size: .95rem; color: var(--texto-suave); }
 .promo-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+.video-espacio, .video-marco { position: relative; margin-top: 18px; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; }
+.video-marco iframe, .video-marco video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0A3340; }
+.video-espacio { display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 16px 18px; color: #fff; background: radial-gradient(120% 90% at 85% 15%, rgba(244,192,138,.55), transparent 55%), linear-gradient(150deg, #0F4553 0%, #2A7484 100%); }
+.video-espacio::after { content: ""; position: absolute; inset: auto -10% -30% -10%; height: 55%; background: rgba(142,195,201,.25); border-radius: 50% 50% 0 0; pointer-events: none; }
+.video-play { position: absolute; left: 50%; top: 42%; translate: -50% -50%; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.95); color: #0F4553; box-shadow: 0 12px 30px -10px rgba(0,0,0,.45); }
+.video-play svg { width: 24px; height: 24px; margin-left: 3px; }
+.video-play::before { content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.45); }
+@media (prefers-reduced-motion: no-preference) { .video-play::before { animation: latido-video 2.4s ease-out infinite; } }
+@keyframes latido-video { from { scale: 1; opacity: 1; } to { scale: 1.35; opacity: 0; } }
+.video-txt { position: relative; z-index: 1; display: grid; gap: 2px; }
+.video-txt strong { font-weight: 600; font-size: 1rem; }
+.video-txt small { font-size: .84rem; opacity: .85; }
+@media (max-width: 600px) { .video-espacio { aspect-ratio: 4 / 3; padding: 14px; } .video-play { width: 46px; height: 46px; top: 36%; } .video-play svg { width: 20px; height: 20px; } .video-txt small { display: none; } .video-txt strong { font-size: .95rem; } }
+.video-pronto { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.18); backdrop-filter: blur(4px); font-size: .75rem; letter-spacing: .04em; }
 .momento-acciones { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 .momento-acciones .boton { min-height: 44px; font-size: .95rem; }
+
+/* Portada compacta: todo (titular, botón, datos y mar) entra en la primera vista en laptops */
+@media (min-width: 901px) {
+  .hero h1 { font-size: clamp(2.1rem, min(3.9vw, 6.6vh), 3.6rem); max-width: 15ch; }
+  .hero .envoltura { padding-top: clamp(20px, 4.5vh, 64px); padding-bottom: clamp(110px, 19vh, 200px); gap: 32px; }
+  .hero .bajada { margin-top: clamp(10px, 1.8vh, 20px); font-size: clamp(1rem, min(1.25vw, 2.3vh), 1.18rem); max-width: 32rem; }
+  .hero .acciones { margin-top: clamp(14px, 2.6vh, 28px); gap: 12px 24px; }
+  .hero .boton-grande { min-height: 52px; padding-inline: 28px; font-size: 1rem; }
+  .hechos { margin-top: clamp(14px, 2.4vh, 26px); gap: 6px 20px; font-size: .88rem; }
+  .respira { gap: clamp(8px, 1.4vh, 16px); }
+  .respira .aro-caja { --tam: clamp(250px, min(27vw, 46vh), 400px); --foto: clamp(48px, min(4.6vw, 7.6vh), 72px); }
+  .respira .palabra-guia { font-size: clamp(1.05rem, 2.6vh, 1.4rem); }
+  .respira p { font-size: .9rem; }
+  .horizonte svg { height: clamp(120px, 22vh, 260px); }
+}
 </style>
 <noscript><style>.cargando .palabra > span, .cargando .entra, .cargando .decora, .cargando .orbita-entrada, .cargando .aro-caja .aro { opacity: 1; transform: none; } .cargando .orbita .cara-eq img { scale: 1; }</style></noscript>
 </head>
@@ -1432,7 +1461,15 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <span class="rec-sol" aria-hidden="true"></span>
       <ol class="momentos">
         <li class="momento"><span class="nota-mano" aria-hidden="true">sin compromiso</span><span class="momento-num" aria-hidden="true">01</span><h3>Nos escribes</h3><p>Llenas nuestro formulario de cinco pasos cortos o nos escribes por WhatsApp. Te respondemos de 8 a. m. a 9 p. m. con horarios y tarifas.</p><div class="momento-acciones"><a class="boton boton-principal" href="#encuentra">Ir al formulario</a><a class="enlace-wa" data-wa href="https://wa.me/51901309473"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a></div></li>
-        <li class="momento"><span class="nota-mano" aria-hidden="true">50 minutos</span><span class="momento-num" aria-hidden="true">02</span><h3>Tu primera sesión</h3><p>Una entrevista para conocerte y entender qué te trae. Ahí definen juntos los objetivos de tu terapia.</p></li>
+        <li class="momento"><span class="nota-mano" aria-hidden="true">50 minutos</span><span class="momento-num" aria-hidden="true">02</span><h3>Tu primera sesión</h3><p>Una entrevista para conocerte y entender qué te trae. Ahí definen juntos los objetivos de tu terapia.</p>
+          <!-- Video informativo: cuando esté listo, reemplaza el <div class="video-espacio">…</div> por
+               <div class="video-marco"><iframe src="https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO" title="Consulta y sesión de terapia: la diferencia" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+               o por <div class="video-marco"><video src="video/consulta-vs-terapia.mp4" controls preload="none" poster="img/portada-video.webp"></video></div> -->
+          <div class="video-espacio" role="img" aria-label="Espacio para el video: la diferencia entre una sesión de consulta y una sesión de terapia (próximamente)">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg></span>
+            <span class="video-txt" aria-hidden="true"><strong>¿Consulta o sesión de terapia?</strong><small>Te explicamos la diferencia en un video corto</small></span>
+            <span class="video-pronto" aria-hidden="true">Próximamente</span>
+          </div></li>
         <li class="momento"><span class="nota-mano" aria-hidden="true">no solo conversar</span><span class="momento-num" aria-hidden="true">03</span><h3>Trabajas entre sesiones</h3><p>Practicas habilidades nuevas y te llevas registros o tareas para tu semana, para que el avance siga entre una sesión y otra.</p></li>
         <li class="momento"><span class="nota-mano" aria-hidden="true">a tu ritmo</span><span class="momento-num" aria-hidden="true">04</span><h3>Avanzas a tu ritmo</h3><p>Cada proceso tiene su ritmo. Y si necesitas a alguien con otro estilo, puedes cambiar de terapeuta.</p></li>
       </ol>
