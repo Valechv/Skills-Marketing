@@ -1264,6 +1264,16 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
 .foto-sede { margin: 0 0 18px; border-radius: 16px; overflow: hidden; position: relative; aspect-ratio: 40 / 17; background: var(--bruma); }
 .foto-sede img, .foto-sede svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .foto-sede figcaption { position: absolute; left: 12px; top: 12px; font-size: .8rem; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.85); color: var(--petroleo); }
+
+/* Promos: beneficio destacado e imagen oficial */
+.promo-beneficio { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.promo-beneficio strong { font-size: clamp(2.6rem, 6vw, 3.8rem); line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: #D4813C; }
+.promo-beneficio span { font-size: 1.1rem; font-weight: 500; color: var(--petroleo); }
+.promo-motivo { margin: 0; font-size: .95rem; color: var(--texto-suave); }
+.promo-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.momento-acciones { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.momento-acciones .boton { min-height: 44px; font-size: .95rem; }
 </style>
 <noscript><style>.cargando .palabra > span, .cargando .entra, .cargando .decora, .cargando .orbita-entrada, .cargando .aro-caja .aro { opacity: 1; transform: none; } .cargando .orbita .cara-eq img { scale: 1; }</style></noscript>
 </head>
@@ -1413,7 +1423,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       <svg class="recorrido-linea" aria-hidden="true"><path class="rec-guia"/><path class="rec-trazo"/></svg>
       <span class="rec-sol" aria-hidden="true"></span>
       <ol class="momentos">
-        <li class="momento"><span class="nota-mano" aria-hidden="true">sin compromiso</span><span class="momento-num" aria-hidden="true">01</span><h3>Nos escribes</h3><p>Respondes cinco preguntas cortas o nos escribes por WhatsApp. Te respondemos de 8 a. m. a 9 p. m. con horarios y tarifas.</p></li>
+        <li class="momento"><span class="nota-mano" aria-hidden="true">sin compromiso</span><span class="momento-num" aria-hidden="true">01</span><h3>Nos escribes</h3><p>Llenas nuestro formulario de cinco pasos cortos o nos escribes por WhatsApp. Te respondemos de 8 a. m. a 9 p. m. con horarios y tarifas.</p><div class="momento-acciones"><a class="boton boton-principal" href="#encuentra">Ir al formulario</a><a class="enlace-wa" data-wa href="https://wa.me/51901309473"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escribir por WhatsApp</a></div></li>
         <li class="momento"><span class="nota-mano" aria-hidden="true">50 minutos</span><span class="momento-num" aria-hidden="true">02</span><h3>Tu primera sesión</h3><p>Una entrevista para conocerte y entender qué te trae. Ahí definen juntos los objetivos de tu terapia.</p></li>
         <li class="momento"><span class="nota-mano" aria-hidden="true">no solo conversar</span><span class="momento-num" aria-hidden="true">03</span><h3>Trabajas entre sesiones</h3><p>Practicas habilidades nuevas y te llevas registros o tareas para tu semana, para que el avance siga entre una sesión y otra.</p></li>
         <li class="momento"><span class="nota-mano" aria-hidden="true">a tu ritmo</span><span class="momento-num" aria-hidden="true">04</span><h3>Avanzas a tu ritmo</h3><p>Cada proceso tiene su ritmo. Y si necesitas a alguien con otro estilo, puedes cambiar de terapeuta.</p></li>
@@ -1669,7 +1679,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   <div class="envoltura">
     <div class="intro aparece">
       <h1 class="como-h2" id="titulo-encuentra">Encuentra a tu psicólogo/a</h1>
-      <p>Unas pocas preguntas cortas. Al final armamos un mensaje con tus respuestas y tú decides si lo envías.</p>
+      <p>Cinco pasos cortos. Al final armamos un mensaje con tus respuestas y tú decides si lo envías.</p>
       <ul class="promesa">
         <li><svg aria-hidden="true"><use href="#i-candado"/></svg><span>No guardamos tus respuestas. Todo queda en tu pantalla hasta que lo envíes.</span></li>
         <li><svg aria-hidden="true"><use href="#i-elegir"/></svg><span>Te mostramos tu match con el equipo. Tú eliges, o dejas que la central te recomiende.</span></li>
@@ -2718,18 +2728,24 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
   }));
 
 
-  /* ---------- Carrusel de promociones (contenido provisional: reemplazar con textos, códigos e imágenes oficiales) ---------- */
+  /* ---------- Carrusel de promociones ----------
+     Para cada promo puedes completar:
+       beneficio: { valor: "20 %", detalle: "de descuento en tu primera consulta" }  -> se muestra grande, arriba del título
+       motivo: "Por el Día de la Salud Mental"                                       -> por qué existe la promo
+       imagen: "img/promos/primera.webp"                                             -> reemplaza la ilustración
+     Si un campo queda vacío (null), simplemente no se muestra. */
   const PROMOS = [
-    { etiqueta: "Promoción vigente", titulo: "Tu primera consulta con beneficio especial", descripcion: "Escríbenos por WhatsApp con tu código y te contamos el beneficio vigente para empezar tu proceso.", codigo: "CODIGOPROMO", legal: "Válido para nuevos consultantes. Consulta condiciones y vigencia por WhatsApp.", icono: "regalo", tono: ["#0A3340", "#0F4553", "#2A7484"] },
-    { etiqueta: "Terapia de pareja", titulo: "Un beneficio para empezar juntos", descripcion: "Si están pensando en terapia de pareja, usen este código al escribirnos y les contamos el beneficio de este mes.", codigo: "CODIGOPAREJA", legal: "Válido para la primera consulta de pareja. Consulta condiciones por WhatsApp.", icono: "pareja", tono: ["#2A1E3D", "#3B4A6B", "#2A7484"] },
-    { etiqueta: "Para quienes continúan", titulo: "Beneficio por continuidad en tu proceso", descripcion: "Si ya empezaste tu terapia con nosotros, pregúntanos por el beneficio para seguir avanzando con tu terapeuta.", codigo: "CODIGOCONTINUA", legal: "Válido para pacientes en proceso. Consulta condiciones por WhatsApp.", icono: "brote", tono: ["#123A33", "#1F5A4E", "#3D8A8F"] }
+    { etiqueta: "Promoción vigente", titulo: "Tu primera consulta con beneficio especial", descripcion: "Escríbenos por WhatsApp con tu código y te contamos el beneficio vigente para empezar tu proceso.", codigo: "CODIGOPROMO", beneficio: null, motivo: null, imagen: null, legal: "Válido para nuevos consultantes. Consulta condiciones y vigencia por WhatsApp.", icono: "regalo", tono: ["#0A3340", "#0F4553", "#2A7484"] },
+    { etiqueta: "Terapia de pareja", titulo: "Un beneficio para empezar juntos", descripcion: "Si están pensando en terapia de pareja, usen este código al escribirnos y les contamos el beneficio de este mes.", codigo: "CODIGOPAREJA", beneficio: null, motivo: null, imagen: null, legal: "Válido para la primera consulta de pareja. Consulta condiciones por WhatsApp.", icono: "pareja", tono: ["#2A1E3D", "#3B4A6B", "#2A7484"] },
+    { etiqueta: "Para quienes continúan", titulo: "Beneficio por continuidad en tu proceso", descripcion: "Si ya empezaste tu terapia con nosotros, pregúntanos por el beneficio para seguir avanzando con tu terapeuta.", codigo: "CODIGOCONTINUA", beneficio: null, motivo: null, imagen: null, legal: "Válido para pacientes en proceso. Consulta condiciones por WhatsApp.", icono: "brote", tono: ["#123A33", "#1F5A4E", "#3D8A8F"] }
   ];
   const ICONOS_PROMO = {
     regalo: '<rect x="0" y="40" width="96" height="70" rx="10"/><rect x="-8" y="22" width="112" height="24" rx="8"/><path d="M48 22v88"/><path d="M48 22c-10-20-38-22-38-6 0 10 22 8 38 6Zm0 0c10-20 38-22 38-6 0 10-22 8-38 6Z"/>',
     pareja: '<path d="M30 92C6 74 0 58 4 44c4-14 22-18 30-4 8-14 26-10 30 4 4 14-2 30-34 48Z"/><path d="M66 102c-18-14-22-26-19-36 3-10 16-13 22-3 6-10 19-7 22 3 3 10-2 22-25 36Z"/>',
     brote: '<path d="M48 112V54"/><path d="M48 70C48 44 30 30 6 30c0 26 16 40 42 40Z"/><path d="M48 58c0-22 16-36 40-36 0 24-14 36-40 36Z"/><path d="M20 112h56"/>'
   };
-  const visualPromo = (p, i) => `
+  const visualPromo = (p, i) => p.imagen ? `
+    <div class="promo-visual promo-foto" aria-hidden="true"><img src="${p.imagen}" alt="" loading="lazy"></div>` : `
     <div class="promo-visual" aria-hidden="true">
       <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice">
         <defs>
@@ -2742,7 +2758,6 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
         <g class="mar-der" style="--p:160;--dur:9s"><path d="M-320 262 q 40 -9 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 V320 H-320Z" fill="${p.tono[2]}"/></g>
         <g transform="translate(150 66)" fill="none" stroke="#FCE3C2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${ICONOS_PROMO[p.icono] || ICONOS_PROMO.regalo}</g>
       </svg>
-      <span class="promo-provisional">Imagen provisional</span>
     </div>`;
   const pista = $("#promo-pista");
   pista.innerHTML = PROMOS.map((p, i) => `
@@ -2750,7 +2765,9 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
       ${visualPromo(p, i)}
       <div class="promo-texto">
         <p class="promo-etiqueta"><span class="punto-vivo"></span><span>${p.etiqueta}</span></p>
+        ${p.beneficio ? `<p class="promo-beneficio"><strong>${p.beneficio.valor}</strong><span>${p.beneficio.detalle}</span></p>` : ""}
         <h3 class="promo-titulo">${p.titulo}</h3>
+        ${p.motivo ? `<p class="promo-motivo">${p.motivo}</p>` : ""}
         <p class="promo-desc">${p.descripcion}</p>
         <div class="promo-codigo">
           <span class="promo-codigo-label">Tu código</span>
@@ -2758,7 +2775,7 @@ img.inicial.foto { object-fit: cover; background: var(--bruma); }
           <button class="boton boton-claro" type="button" data-copiar="${p.codigo}">Copiar código</button>
         </div>
         <div class="promo-acciones"><a class="boton boton-principal" href="${wa(`👋 ¡Hola, Mente Efectiva! Quiero usar mi código *${p.codigo}* 🎁 que vi en su web.`)}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Usar mi código por WhatsApp</a></div>
-        <p class="promo-legal">${p.legal} Texto y código provisionales.</p>
+        <p class="promo-legal">${p.legal}</p>
       </div>
     </div>`).join("");
   const slides = $$(".promo", pista);
